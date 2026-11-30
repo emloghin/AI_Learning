@@ -8,7 +8,7 @@ Navigation: [Home](index.md) · [D1](domain-1.md) · [D2](domain-2.md) · [D3](d
 
 ## 1. Official Microsoft Learn Modules
 
-These six modules form the core Learn training for GH-600. **Start here.** Note: the official study guide's "Get trained" section links only the first three; the other three are live on Microsoft Learn and cover Domains 3–6.
+These six modules form the official Learn training for GH-600. **Start here.** The certification page links the official course [GH-600T00-A: Developing in Agentic AI Systems](https://learn.microsoft.com/en-us/training/courses/gh-600t00), which bundles them into two learning paths: [Part 1 of 2](https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1/) (Foundations, Architecture, Tooling) and [Part 2 of 2](https://learn.microsoft.com/en-us/training/paths/github-agentic-systems-part-two/github-agentic-systems-part-two/) (Multi-Agent, Memory/State/Evaluation, Governance). The study guide's "Get trained" section still links only the first three modules.
 
 ### Foundations of Agentic AI in GitHub
 *Module · All domains*
@@ -102,7 +102,7 @@ Official GitHub Docs pages covering the implementation details the exam tests. T
 |---|---|---|
 | D1 – Agent architecture & SDLC | [Preparing to use custom agents in your organization](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/prepare-for-custom-agents) | Org-level custom agents stored in `agents/` of the org `.github` / `.github-private` repo |
 | D2 – Tool use & environment / D5 – Multi-agent | [Custom agents and sub-agent orchestration (Copilot SDK)](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/custom-agents) | Per-agent prompts, scoped `tools`, MCP servers, sub-agent delegation and lifecycle events |
-| D3 – Memory, state & execution | [About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory) | Repository facts vs user preferences, citation validation, 28-day deletion of unused entries |
+| D3 – Memory, state & execution | [About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) | Repository facts vs user preferences, citation validation, expiry after 90 days without reinforcement (default; configurable 7–180 days for repository facts) |
 | D4 – Evaluation, error analysis & tuning | [Implementation planner (customization library)](https://docs.github.com/en/copilot/tutorials/customization-library/custom-agents/implementation-planner) | Example custom agent profile (`tools: ["read", "search", "edit"]`) that writes Markdown implementation plans |
 | D6 – Guardrails & accountability | [Building guardrails for Copilot cloud agent](https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails) | Policies, rulesets, CODEOWNERS for Copilot/MCP config, runners, secrets |
 | D6 – Guardrails & accountability | [Risks and mitigations for Copilot cloud agent](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations) | Built-in protections of Copilot cloud agent |
@@ -114,7 +114,7 @@ How Copilot Memory stores, validates, and expires memories, and how to enable/ma
 
 **Good for:** Domain 3 memory configuration details.
 
-[Concept](https://docs.github.com/en/copilot/concepts/agents/copilot-memory) · [Manage for yourself](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself)
+[Concept](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) · [Manage for yourself](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself)
 
 ### Custom agent configuration
 How to define custom agents in `.github/agents/*.agent.md` — frontmatter (`description` required, `name`, `target`, `tools`, `model`, `disable-model-invocation`, `user-invocable`, `mcp-servers`, `metadata`), tool aliases, and MCP server configuration. (Agent profiles have no "autonomy level" field; autonomy is controlled through tools, MCP, and repository controls.)
@@ -199,7 +199,7 @@ For hands-on practice with real agent configuration, use your own test repositor
 ### GitHub Certified: Agentic AI Developer — certification page
 *Official*
 
-Hosted on Microsoft Learn. Exam overview, skills measured, preparation resources, and registration. Key facts: **120 minutes**, proctored, scheduled **through Pearson VUE**, passing score **700**, offered in **English** only. GitHub certifications are **valid for 2 years**. GitHub is transitioning to Microsoft's recertification process: certifications expiring before the new process is available are **extended by 6 months**, and already-expired certs can get **one free renewal-attempt voucher** by emailing **learn@github.com**. The number of questions and case studies is **not published** by Microsoft; "56 questions + 2 case studies" is unverified community info (still the post-GA consensus on Reddit as of October 2026).
+Hosted on Microsoft Learn. Exam overview, skills measured, preparation resources (official course GH-600T00-A), and registration. Key facts: **120 minutes**, proctored, scheduled **through Pearson VUE**, passing score **700**, offered in **English** only, price based on the country or region where the exam is proctored. Renewal (stated on the other GitHub certification pages, e.g. [GitHub Copilot](https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/); the GH-600 page no longer shows it since its 2026-10-22 update): GitHub certifications are **valid for 2 years**. GitHub is transitioning to Microsoft's recertification process: certifications expiring before the new process is available are **extended by 6 months**, and already-expired certs can get **one free renewal-attempt voucher** by emailing **learn@github.com**. The number of questions and case studies is **not published** by Microsoft; "56 questions + 2 case studies" is unverified community info (still the post-GA consensus on Reddit as of October 2026).
 
 **Good for:** Exam registration, official details, skill domain breakdown.
 

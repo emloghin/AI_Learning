@@ -1,52 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="gh600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Start Here: Fundamentals for GH-600 — GH-600 Study</title>
+<script>try{var t=localStorage.getItem('gh600:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.section td code,.callout code,.diagram-caption code{background:var(--primary-light);color:var(--primary);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:13px}.callout p+p{margin-top:8px}.callout ul{margin:8px 0 0 20px}</style>
 </head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo"><span>GH-</span>600</div>
-    <nav class="header-nav">
-      <a href="index.html">Home</a>
-      <a href="basics.html" class="active">Start Here</a>
-      <a href="domain-1.html">D1: Architecture</a>
-      <a href="domain-2.html">D2: Tooling &amp; MCP</a>
-      <a href="domain-3.html">D3: Memory &amp; State</a>
-      <a href="domain-4.html">D4: Evaluation</a>
-      <a href="domain-5.html">D5: Multi-Agent</a>
-      <a href="domain-6.html">D6: Guardrails</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="resources.html">Resources</a>
-    </nav>
-  </div>
+<body data-page="basics">
+<div class="read-progress" aria-hidden="true"><div></div></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="header-logo" href="index.html"><span>GH-</span>600</a>
+  <span class="topbar-crumb">Start here <b>›</b> Fundamentals</span>
+  <span class="topbar-progress" title="Pages you marked as done"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">◐</button>
 </header>
-
+<div class="shell">
+<aside class="sidebar" aria-label="Site navigation">
+<nav>
+<div class="nav-group current">
+<div class="nav-group-title">Start here<span class="nav-count"></span></div>
+<a href="index.html" data-page="index">Home</a>
+<a href="basics.html" data-page="basics" class="active" aria-current="page">Fundamentals</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Exam domains<span class="nav-count"></span></div>
+<a href="domain-1.html" data-page="domain-1">D1 · Architecture &amp; SDLC</a>
+<a href="domain-2.html" data-page="domain-2">D2 · Tools &amp; MCP</a>
+<a href="domain-3.html" data-page="domain-3">D3 · Memory &amp; State</a>
+<a href="domain-4.html" data-page="domain-4">D4 · Evaluation &amp; Tuning</a>
+<a href="domain-5.html" data-page="domain-5">D5 · Multi-Agent</a>
+<a href="domain-6.html" data-page="domain-6">D6 · Guardrails</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Reference<span class="nav-count"></span></div>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+<a href="resources.html" data-page="resources">Resources</a>
+</div>
+</nav>
+</aside>
+<div class="content">
 <section class="hero">
   <div class="hero-badge">Beginner primer · Read this first</div>
   <h1>Start Here: Fundamentals for GH-600</h1>
   <p>The six domain pages assume you already speak the language of AI agents, Git, GitHub Actions, and Copilot. This page teaches that language from zero. Each section is short, uses plain words and small examples, and links to the official source. Read it once end to end, then come back to any section when a domain page uses a term you don&#39;t recognize. Section 11 gives you a 2–4 week study plan with hands-on labs.</p>
+  <div class="hero-meta"><span>⏱ about 21 min of reading</span><span>Page 2 of 10</span></div>
 </section>
-
 <main class="main">
+<details class="toc-inline"><summary>On this page</summary><nav><a href="#1-llms-prompts-tokens-and-the-context-window">1. LLMs, Prompts, Tokens, and the Context Window</a>
+<a href="#2-assistant-vs-agent-and-the-plan-act-evaluate-loop">2. Assistant vs Agent, and the Plan → Act → Evaluate Loop</a>
+<a href="#3-git-and-github-basics">3. Git and GitHub Basics</a>
+<a href="#4-github-actions-basics">4. GitHub Actions Basics</a>
+<a href="#5-yaml-and-markdown-front-matter">5. YAML and Markdown Front Matter</a>
+<a href="#6-governance-building-blocks">6. Governance Building Blocks</a>
+<a href="#7-the-copilot-surfaces">7. The Copilot Surfaces</a>
+<a href="#8-customization-map">8. Customization Map</a>
+<a href="#9-mcp-in-one-minute">9. MCP in One Minute</a>
+<a href="#10-how-the-six-domains-fit-together">10. How the Six Domains Fit Together</a>
+<a href="#11-suggested-beginner-study-plan-24-weeks">11. Suggested Beginner Study Plan (2–4 Weeks)</a></nav></details>
 <div class="section">
 <h2 id="1-llms-prompts-tokens-and-the-context-window">1. LLMs, Prompts, Tokens, and the Context Window</h2>
-<p>A <strong>large language model (LLM)</strong> is the &quot;brain&quot; behind Copilot. It reads text and predicts the most likely text that comes next. When you ask a question, the model isn&#39;t looking up an answer in a database; it produces the response that best continues your input (<a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering" target="_blank" rel="noopener">Microsoft Learn: prompt engineering basics</a>).</p>
+<p>A <strong>large language model (LLM)</strong> is the &quot;brain&quot; behind Copilot. It reads text and predicts the most likely text that comes next. When you ask a question, the model isn&#39;t looking up an answer in a database; it produces the response that best continues your input (<a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering" target="_blank" rel="noopener">Microsoft Learn: prompt engineering basics</a>).</p>
 <p>A <strong>prompt</strong> is everything the model receives for one request: your question, plus instructions, chat history, file contents, and tool results that the app adds behind the scenes.</p>
-<p>Models read text as <strong>tokens</strong>, small chunks of text. A common word is often one token; rare words get split into several pieces (<a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering#space-efficiency" target="_blank" rel="noopener">Microsoft Learn</a>). Tokens matter because limits and cost are counted in tokens.</p>
+<p>Models read text as <strong>tokens</strong>, small chunks of text. A common word is often one token; rare words get split into several pieces (<a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering#space-efficiency" target="_blank" rel="noopener">Microsoft Learn</a>). Tokens matter because limits and cost are counted in tokens.</p>
 <p>The <strong>context window</strong> is the maximum number of tokens the model can look at in one request. Think of it as the model&#39;s desk: everything it needs must fit on the desk at once. Anything that falls off the desk is simply not seen.</p>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> The model has no memory between requests. Each time, the app re-sends the important parts of the conversation. &quot;Memory&quot; in an AI tool is really &quot;what the tool chooses to put back on the desk&quot;.</p></div>
-<div class="callout tip"><p><strong>💡 Example:</strong> A Copilot CLI session keeps growing as you chat and as it reads files. When it reaches about 95% of the token limit, Copilot CLI automatically compresses older history; <code>/context</code> shows how the window is being used and <code>/compact</code> compresses on demand (<a href="https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli#automatic-context-management" target="_blank" rel="noopener">GitHub Docs: Copilot CLI</a>).</p></div>
+<div class="callout tip"><p><strong>💡 Example:</strong> A Copilot CLI session keeps growing as you chat and as it reads files. When it reaches about 95% of the token limit, Copilot CLI automatically compresses older history; <code>/context</code> shows how the window is being used and <code>/compact</code> compresses on demand (<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli#automatic-context-management" target="_blank" rel="noopener">GitHub Docs: Copilot CLI</a>).</p></div>
 <p><strong>Context drift</strong> is what happens in long sessions: the original goal and early instructions get buried or summarized away, so the agent slowly wanders off-task. The fixes you will meet in <a href="domain-3.html">Domain 3</a> all come from this section: keep tasks short, write plans and progress into files or pull requests (so they can be re-read), and put rules that must always apply into instruction files instead of chat.</p>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Assuming that something you told the agent an hour ago is still &quot;remembered&quot;. If it matters, write it into a file the agent re-reads (instructions, a plan, an issue).</p></div>
-
 </div>
 <div class="section">
 <h2 id="2-assistant-vs-agent-and-the-plan-act-evaluate-loop">2. Assistant vs Agent, and the Plan → Act → Evaluate Loop</h2>
@@ -62,7 +86,6 @@
 <div class="callout tip"><p><strong>📘 In plain words:</strong> An assistant is a calculator; an agent is an intern with a to-do list. You check the intern&#39;s work with tests and reviews, not by asking &quot;are you sure?&quot;</p></div>
 <div class="callout tip"><p><strong>💡 Example:</strong> Goal: &quot;Upgrade the <code>lodash</code> package to fix a vulnerability.&quot; Plan: issue checklist says which package, which version, and &quot;CI green + alert closed&quot; as success. Act: the agent edits <code>package.json</code>, commits on a branch, opens a PR. Evaluate: CI fails on one test, so the agent fixes the test and pushes again; the alert closes and checks turn green.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Treating the agent&#39;s confidence (&quot;All done, everything works!&quot;) as evaluation. The Learn module is explicit: evaluation must be grounded in system signals, not in the agent&#39;s confidence.</p></div>
-
 </div>
 <div class="section">
 <h2 id="3-git-and-github-basics">3. Git and GitHub Basics</h2>
@@ -76,15 +99,14 @@
 <li><strong>Merge:</strong> applies the PR&#39;s commits to the target branch. After merging, the change is part of <code>main</code>.</li>
 </ul>
 <div class="callout tip"><p><strong>💡 Example:</strong> A tiny flow from your terminal:</p>
-<div class="code-block">git switch -c fix-typo          # create and switch to a new branch
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">git switch -c fix-typo          # create and switch to a new branch
 # ...edit README.md...
 git add README.md               # stage the change
 git commit -m &quot;Fix typo in README&quot;  # save a snapshot
-git push -u origin fix-typo     # upload the branch to GitHub</div>
+git push -u origin fix-typo     # upload the branch to GitHub</div></div>
 <p>Then on GitHub: open a PR from <code>fix-typo</code> into <code>main</code>, wait for checks, get one approval, and merge.</p></div>
-<p><strong>Why the PR is the unit of change agents produce.</strong> An agent works on its own branch and proposes its work as a pull request. That gives you one place to see exactly what changed, run automated checks, require human review, and keep a permanent record of who (or what) changed what and why. Copilot cloud agent works exactly this way: it pushes to a <code>copilot/</code> branch and opens a PR for a human to review; it can&#39;t approve or merge its own work (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs: risks and mitigations</a>).</p>
+<p><strong>Why the PR is the unit of change agents produce.</strong> An agent works on its own branch and proposes its work as a pull request. That gives you one place to see exactly what changed, run automated checks, require human review, and keep a permanent record of who (or what) changed what and why. Copilot cloud agent works exactly this way: it pushes to a <code>copilot/</code> branch and opens a PR for a human to review; it can&#39;t approve or merge its own work (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs: risks and mitigations</a>).</p>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Agents propose; humans and policy accept. The PR is the &quot;proposal form&quot;.</p></div>
-
 </div>
 <div class="section">
 <h2 id="4-github-actions-basics">4. GitHub Actions Basics</h2>
@@ -104,7 +126,7 @@ git push -u origin fix-typo     # upload the branch to GitHub</div>
 <li><strong>Logs:</strong> every run has step-by-step logs on the repo&#39;s <strong>Actions</strong> tab — the first place to look when a check fails.</li>
 </ul>
 <div class="callout tip"><p><strong>💡 Example:</strong> A minimal workflow, one comment per line:</p>
-<div class="code-block">name: CI                                   # Name shown on the Actions tab
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: CI                                   # Name shown on the Actions tab
 on:                                        # Events that start this workflow
   push:                                    # Run on pushes...
     branches: [main]                       # ...to main (that is, after a merge)
@@ -116,9 +138,9 @@ jobs:                                      # The work, split into jobs
   test:                                    # Job ID; also the check name on PRs
     runs-on: ubuntu-latest                 # Runner: fresh GitHub-hosted Linux VM
     steps:                                 # Steps run in order on that runner
-      - uses: actions/checkout@v4          # Reusable action: clone the repo
+      - uses: actions/checkout@v7          # Reusable action: clone the repo
       - run: npm ci &amp;&amp; npm test            # Shell command; a non-zero exit fails the check
-      - uses: actions/upload-artifact@v4   # Reusable action: save files from this run
+      - uses: actions/upload-artifact@v7   # Reusable action: save files from this run
         with:                              # Inputs for that action
           name: test-report                # Artifact name on the run page
           path: report/                    # Folder to upload
@@ -128,10 +150,10 @@ jobs:                                      # The work, split into jobs
     runs-on: ubuntu-latest                 # Its own fresh runner
     environment: production                # Waits here for a required reviewer
     steps:                                 # Deploy steps
-      - uses: actions/checkout@v4          # Clone the repo again (new machine)
+      - uses: actions/checkout@v7          # Clone the repo again (new machine)
       - run: ./deploy.sh                   # Run the deploy script
         env:                               # Environment variables for this step
-          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}  # Secret injected and masked in logs</div></div>
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}  # Secret injected and masked in logs</div></div></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Writing <code>permissions: write-all</code> &quot;to make it work&quot;. Grant only the scopes a job needs; <a href="domain-6.html">Domain 6</a> tests least privilege heavily.</p></div>
 <h3 id="github-actions-vs-azure-devops">GitHub Actions vs Azure DevOps</h3>
 <p>If you know Azure DevOps, its CI/CD service is <strong>Azure Pipelines</strong>; GitHub&#39;s equivalent is <strong>Actions</strong>. The concepts map almost one-to-one, but the YAML vocabulary differs:</p>
@@ -197,12 +219,11 @@ jobs:                                      # The work, split into jobs
 </tbody></table></div>
 <p>The muscle memory that transfers: YAML jobs on fresh hosted machines, environments with human approvals, least-privilege credentials, and artifacts for passing files between jobs. The syntax you must relearn: <code>on:</code> triggers, <code>needs:</code> ordering, <code>permissions:</code> scoping, and <code>uses:</code> actions.</p>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> GH-600 tests <strong>GitHub Actions only</strong> — never Azure Pipelines syntax. If you come from Azure DevOps, use the mapping above to translate concepts, then drill the Actions-specific keywords (<code>on:</code>, <code>needs:</code>, <code>permissions:</code>, <code>uses:</code>, <code>environment:</code>) that the exam expects.</p></div>
-
 </div>
 <div class="section">
 <h2 id="5-yaml-and-markdown-front-matter">5. YAML and Markdown Front Matter</h2>
 <p><strong>YAML</strong> is a plain-text format for settings. You need to read it for workflows and for agent profiles.</p>
-<div class="code-block">name: planner                 # key: value
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: planner                 # key: value
 tools: [&quot;read&quot;, &quot;search&quot;]     # a list, inline style
 labels:                       # a list, block style (each item starts with &quot;- &quot;)
   - docs
@@ -211,49 +232,47 @@ timeout-minutes: 30           # a number
 enabled: true                 # a boolean
 description: |                # &quot;|&quot; keeps the following lines as multi-line text
   Line one.
-  Line two.</div>
+  Line two.</div></div>
 <p>Rules that matter: indentation uses <strong>spaces</strong> (never tabs) and shows nesting; <code>#</code> starts a comment; strings usually need no quotes, but quote them if they contain <code>:</code> or start with special characters.</p>
 <p><strong>Front matter</strong> is a YAML block at the very top of a Markdown file, between two <code>---</code> lines. The tool reads the YAML as settings and the Markdown below as instructions. This is how <code>.agent.md</code>, <code>.instructions.md</code>, <code>.prompt.md</code>, and <code>SKILL.md</code> files work.</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> A custom agent profile, <code>.github/agents/planner.agent.md</code>:</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 name: planner
 description: Researches the codebase and writes an implementation plan. Never edits code.
 tools: [&quot;read&quot;, &quot;search&quot;]
 ---
 
 You are a planning agent. Read the relevant files, then write a step-by-step
-plan with scope, success criteria, and risks. Stop after the plan.</div>
+plan with scope, success criteria, and risks. Stop after the plan.</div></div>
 <p><code>description</code> is the only required key; <code>tools</code> is the enforced limit; the Markdown body is guidance (<a href="https://docs.github.com/en/copilot/reference/custom-agents-configuration" target="_blank" rel="noopener">custom agents configuration</a>).</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Leaving out <code>tools</code> to be &quot;safe&quot;. Omitting <code>tools</code> gives the agent <strong>all</strong> tools; use <code>tools: []</code> for none. See <a href="domain-2.html">Domain 2</a>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="6-governance-building-blocks">6. Governance Building Blocks</h2>
 <p>These are the GitHub controls that keep agents (and people) in check no matter what an agent &quot;decides&quot;. <a href="domain-6.html">Domain 6</a> goes deep; here is the one-paragraph version of each.</p>
 <h3 id="branch-protection-vs-rulesets">Branch protection vs rulesets</h3>
-<p>Both protect branches, for example &quot;no direct pushes to <code>main</code>&quot; or &quot;PRs need one approval&quot;. A <strong>branch protection rule</strong> is the older mechanism: one rule per branch pattern, managed by admins. A <strong>ruleset</strong> is the newer, more flexible one: several rulesets can apply to the same branch, you can turn a ruleset off (or, on GitHub Enterprise, to &quot;evaluate&quot; test mode) without deleting it, anyone with read access can see which rulesets apply, and a <strong>bypass list</strong> names who may skip the rules. When both exist, all rules apply and the strictest version wins (<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets" target="_blank" rel="noopener">GitHub Docs: about rulesets</a>).</p>
+<p>Both protect branches, for example &quot;no direct pushes to <code>main</code>&quot; or &quot;PRs need one approval&quot;. A <strong>branch protection rule</strong> is the older mechanism: one rule per branch pattern, managed by admins. A <strong>ruleset</strong> is the newer, more flexible one: several rulesets can apply to the same branch, you can turn a ruleset off (or, on GitHub Enterprise, set it to &quot;Evaluate&quot; test mode) without deleting it, anyone with read access can see which rulesets apply, and a <strong>bypass list</strong> names who may skip the rules. When both exist, all rules apply and the strictest version wins (<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets" target="_blank" rel="noopener">GitHub Docs: about rulesets</a>).</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> Ruleset &quot;protect-main&quot; targets the default branch: block force pushes, require a pull request with 1 approval, require the <code>test</code> check to pass. Bypass list: repository admins only.</p></div>
 <h3 id="required-status-checks">Required status checks</h3>
 <p>A required status check is a CI job that must pass before a PR can merge. It turns &quot;tests should pass&quot; into &quot;tests must pass&quot;.</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> Require the <code>test</code> job from the workflow in section 4. A PR with a failing test shows a red ❌ and the merge button stays disabled.</p></div>
 <h3 id="required-reviews">Required reviews</h3>
-<p>A required review means a set number of approvals before merge. You can also dismiss old approvals when new commits arrive and require approval of the most recent push. For PRs that Copilot authors, the person who asked Copilot to create the PR can&#39;t approve it (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">risks and mitigations</a>).</p>
+<p>A required review means a set number of approvals before merge. You can also dismiss old approvals when new commits arrive and require approval of the most recent push. For PRs that Copilot authors, the person who asked Copilot to create the PR can&#39;t approve it (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">risks and mitigations</a>).</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> &quot;Require 1 approval&quot; + &quot;Dismiss stale approvals&quot;. An agent pushes a fix after approval, so a human must look again.</p></div>
 <h3 id="codeowners">CODEOWNERS</h3>
 <p>A <code>CODEOWNERS</code> file (in <code>.github/</code>, the repo root, or <code>docs/</code>) maps paths to people or teams who are automatically requested as reviewers when those paths change. It only <strong>blocks</strong> merges when &quot;Require review from Code Owners&quot; is turned on in branch protection or a ruleset (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener">GitHub Docs: about code owners</a>).</p>
 <div class="callout tip"><p><strong>💡 Example:</strong></p>
-<div class="code-block"># .github/CODEOWNERS
+<div class="code-wrap plain"><div class="code-head"><span class="code-label"></span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># .github/CODEOWNERS
 *                     @org/developers
 /.github/workflows/   @org/platform-team
 /.github/agents/      @org/ai-governance
-/.github/CODEOWNERS   @org/repo-admins</div></div>
+/.github/CODEOWNERS   @org/repo-admins</div></div></div>
 <h3 id="environments-with-required-reviewers">Environments with required reviewers</h3>
 <p>An environment (like <code>production</code>) can list required reviewers. A job that uses <code>environment: production</code> pauses until one of them approves. It is the &quot;second key&quot; for irreversible actions such as deploying (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments" target="_blank" rel="noopener">Deployments and environments</a>).</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> The <code>deploy</code> job in section 4 waits with the status &quot;Waiting for review&quot;. A release manager clicks <strong>Approve and deploy</strong>, and only then does <code>deploy.sh</code> run.</p></div>
 <h3 id="audit-log">Audit log</h3>
-<p>The audit log records who did what in an organization or enterprise: settings changes, permission changes, and agent activity. Filtering with <code>actor:Copilot</code> shows Copilot agent events, and each one links back to the person who started the session (<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events" target="_blank" rel="noopener">agentic audit log events</a>).</p>
+<p>The enterprise audit log records who did what across an enterprise: settings changes, permission changes, and agent activity. Enterprise owners can filter with <code>actor:Copilot</code> to see Copilot agent events from the last 180 days; each one records the agent session ID and the user who started the session (<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events" target="_blank" rel="noopener">agentic audit log events</a>).</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> After an unexpected change, an admin filters the audit log by <code>actor:Copilot</code> and finds the <code>pull_request.create</code> event, the agent session ID, and the user who triggered it.</p></div>
-
 </div>
 <div class="section">
 <h2 id="7-the-copilot-surfaces">7. The Copilot Surfaces</h2>
@@ -279,27 +298,26 @@ plan with scope, success criteria, and risks. Stop after the plan.</div>
 <td><strong>Copilot CLI</strong></td>
 <td>On your machine, in the terminal (<code>copilot</code>)</td>
 <td>You, interactively or with <code>copilot -p &quot;...&quot;</code></td>
-<td>Files and shell commands in trusted directories; can create issues and PRs as you (<a href="https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli" target="_blank" rel="noopener">about Copilot CLI</a>)</td>
+<td>Files and shell commands in trusted directories; can create issues and PRs as you (<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli" target="_blank" rel="noopener">about Copilot CLI</a>)</td>
 <td>Custom instructions, <code>.github/agents/</code>, skills, hooks in <code>.github/hooks/</code>, MCP servers via <code>/mcp</code></td>
 </tr>
 <tr>
 <td><strong>Copilot cloud agent</strong> (formerly &quot;coding agent&quot;)</td>
-<td>On GitHub, in an ephemeral GitHub Actions–powered environment</td>
+<td>On GitHub, in an ephemeral environment (a GitHub Actions runner or a cloud sandbox)</td>
 <td>A user with write access: assign an issue, use the agents panel, chat, or <code>@copilot</code> on a PR</td>
-<td>Only its own <code>copilot/</code> branch (or the PR branch when mentioned) in one repo; opens a PR for human review; max 59 minutes per session (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener">about cloud agent</a>)</td>
+<td>Only its own <code>copilot/</code> branch (or the PR branch when mentioned) in one repo; opens a PR for human review; max 59 minutes per session on Actions (<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github" target="_blank" rel="noopener">Copilot on GitHub</a>)</td>
 <td>Instructions, <code>AGENTS.md</code>, <code>.github/agents/</code>, skills, hooks, <code>.github/workflows/copilot-setup-steps.yml</code>, repository settings (MCP, firewall)</td>
 </tr>
 <tr>
 <td><strong>Copilot code review</strong></td>
 <td>On GitHub.com PRs (agentic parts run on Actions) and in IDEs</td>
 <td>Requesting Copilot as a reviewer, or automatic reviews set by a user, repo, or ruleset</td>
-<td>Leaves review comments and suggested changes; it doesn&#39;t push to your branch, but it can hand suggestions to cloud agent, which opens a separate PR (<a href="https://docs.github.com/en/copilot/concepts/agents/code-review" target="_blank" rel="noopener">about code review</a>)</td>
+<td>Leaves review comments and suggested changes; it doesn&#39;t push to your branch, but it can hand suggestions to cloud agent, which opens a separate PR (<a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review" target="_blank" rel="noopener">about code review</a>)</td>
 <td><code>.github/copilot-instructions.md</code>, <code>.github/instructions/</code>, <code>AGENTS.md</code>, skills (read from the PR&#39;s head branch), repository MCP settings</td>
 </tr>
 </tbody></table></div>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> IDE and CLI are &quot;agent at your desk&quot; — you watch it work live. Cloud agent is &quot;agent in the office down the hall&quot; — you hand it an issue and get a PR back. Code review is &quot;a reviewer who comments&quot; rather than an author.</p></div>
-<div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Assuming Copilot&#39;s review counts as the required approval. By default, Copilot&#39;s reviews don&#39;t count toward required approvals.</p></div>
-
+<div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Assuming Copilot&#39;s review counts as the required approval. By default, Copilot&#39;s reviews don&#39;t count toward required approvals (unless Copilot approvals are enabled in settings; see <a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review" target="_blank" rel="noopener">about code review</a>).</p></div>
 </div>
 <div class="section">
 <h2 id="8-customization-map">8. Customization Map</h2>
@@ -340,12 +358,12 @@ plan with scope, success criteria, and risks. Stop after the plan.</div>
 <tr>
 <td><strong>Prompt files</strong></td>
 <td><code>.github/prompts/*.prompt.md</code></td>
-<td>Only when a user runs it manually in VS Code chat by typing <code>/</code> + its name</td>
+<td>Only when a user runs it manually from chat (VS Code, Visual Studio, JetBrains IDEs, Xcode), e.g. by typing <code>/</code> + its name in VS Code (<a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files" target="_blank" rel="noopener">about prompt files</a>)</td>
 </tr>
 <tr>
 <td><strong>Hooks</strong></td>
 <td><code>.github/hooks/*.json</code></td>
-<td>At lifecycle events in Copilot CLI and cloud agent (for example <code>preToolUse</code> can allow or deny a tool call); must be on the default branch for cloud agent (<a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-hooks" target="_blank" rel="noopener">use hooks</a>)</td>
+<td>At lifecycle events in Copilot CLI and cloud agent (for example <code>preToolUse</code> can allow or deny a tool call); must be on the default branch for cloud agent (<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks" target="_blank" rel="noopener">use hooks</a>)</td>
 </tr>
 <tr>
 <td><strong>MCP servers</strong></td>
@@ -360,12 +378,11 @@ plan with scope, success criteria, and risks. Stop after the plan.</div>
 <tr>
 <td><strong>Copilot Memory</strong></td>
 <td>Stored by GitHub, managed in settings (no file)</td>
-<td>Learned automatically as Copilot works; each memory is checked against the current code before use and deleted after 28 days unused (<a href="https://docs.github.com/en/copilot/concepts/agents/copilot-memory" target="_blank" rel="noopener">about Copilot Memory</a>)</td>
+<td>Learned automatically as Copilot works; each memory is checked against the current code before use and, by default, expires after 90 days unless Copilot reinforces it (older docs said deleted after 28 days unused) (<a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory" target="_blank" rel="noopener">about Copilot Memory</a>)</td>
 </tr>
 </tbody></table></div>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Instructions are the house rules (always on). Agents are job descriptions (who does what, with which tools). Skills are recipes (used when needed). Prompt files are saved requests (you press the button). Hooks are security guards (they check actions as they happen). Memory is notes Copilot takes on its own.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Putting a custom agent definition in <code>AGENTS.md</code>. <code>AGENTS.md</code> holds instructions; agent definitions go in <code>.github/agents/</code>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="9-mcp-in-one-minute">9. MCP in One Minute</h2>
@@ -384,7 +401,6 @@ plan with scope, success criteria, and risks. Stop after the plan.</div>
 <p>Messages use <strong>JSON-RPC 2.0</strong> (&quot;call this method with these arguments&quot;). They travel over <strong>stdio</strong> (the host starts the server as a local process) or <strong>HTTP</strong> (Streamable HTTP, for remote servers reached by URL).</p>
 <div class="callout tip"><p><strong>💡 Example:</strong> You ask Copilot &quot;find good first issues in this repo&quot;. The host sees that the GitHub MCP server offers a search tool, the client sends a <code>tools/call</code> JSON-RPC request, the server queries GitHub, and the result goes back into the model&#39;s context.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Enabling every tool a server offers. Each tool is a capability the agent can use; allow only the ones the task needs.</p></div>
-
 </div>
 <div class="section">
 <h2 id="10-how-the-six-domains-fit-together">10. How the Six Domains Fit Together</h2>
@@ -402,7 +418,6 @@ plan with scope, success criteria, and risks. Stop after the plan.</div>
 <li><strong>Deploy with approval.</strong> The deploy job targets the <code>production</code> environment and waits for a required reviewer. The audit log records every step. → <a href="domain-6.html">Domain 6</a>.</li>
 </ol>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Domains 1–2 set up the work, Domain 3 keeps it on track, Domain 4 checks it, Domain 5 scales it to many agents, and Domain 6 makes sure nothing unsafe gets through.</p></div>
-
 </div>
 <div class="section">
 <h2 id="11-suggested-beginner-study-plan-24-weeks">11. Suggested Beginner Study Plan (2–4 Weeks)</h2>
@@ -457,10 +472,30 @@ plan with scope, success criteria, and risks. Stop after the plan.</div>
 </ul>
 <div class="callout tip"><p><strong>💡 Example:</strong> A 30-minute daily routine: 15 minutes reading one section of a domain page, 15 minutes in a lab. At the end of each week, take that week&#39;s Learn knowledge checks and note every term you couldn&#39;t explain in your own words.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Only reading. The exam is scenario-based; you remember &quot;which control stops this?&quot; much better after you have watched a required check block your own PR.</p></div>
-<div class="nav-links"><a href="index.html">← Home</a><a href="domain-1.html">Domain 1: Architecture →</a></div>
+</div>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark this page as done</button></div>
+<div class="pager">
+<a class="pager-prev" href="index.html"><span>← Previous</span><strong>Home</strong></a>
+<a class="pager-next" href="domain-1.html"><span>Next →</span><strong>D1 · Architecture &amp; SDLC</strong></a>
 </div>
 </main>
-
 <footer class="site-footer">GH-600 Study Guide (corrected) · Based on official Microsoft Learn modules and GitHub Docs · Not affiliated with GitHub or Microsoft</footer>
+</div>
+<aside class="toc-rail" aria-label="On this page">
+<div class="toc-title">On this page</div><nav><a href="#1-llms-prompts-tokens-and-the-context-window">1. LLMs, Prompts, Tokens, and the Context Window</a>
+<a href="#2-assistant-vs-agent-and-the-plan-act-evaluate-loop">2. Assistant vs Agent, and the Plan → Act → Evaluate Loop</a>
+<a href="#3-git-and-github-basics">3. Git and GitHub Basics</a>
+<a href="#4-github-actions-basics">4. GitHub Actions Basics</a>
+<a href="#5-yaml-and-markdown-front-matter">5. YAML and Markdown Front Matter</a>
+<a href="#6-governance-building-blocks">6. Governance Building Blocks</a>
+<a href="#7-the-copilot-surfaces">7. The Copilot Surfaces</a>
+<a href="#8-customization-map">8. Customization Map</a>
+<a href="#9-mcp-in-one-minute">9. MCP in One Minute</a>
+<a href="#10-how-the-six-domains-fit-together">10. How the Six Domains Fit Together</a>
+<a href="#11-suggested-beginner-study-plan-24-weeks">11. Suggested Beginner Study Plan (2–4 Weeks)</a></nav>
+</aside>
+</div>
+<div class="scrim"></div>
+<script src="site.js"></script>
 </body>
 </html>

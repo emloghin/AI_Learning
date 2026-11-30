@@ -1,9 +1,10 @@
 // AI Learn — small progressive enhancements. The pages read fine without this file.
 (function () {
   var root = document.documentElement, body = document.body, page = body.dataset.page;
+  var ns = (root.dataset.store || 'ailearn') + ':';
   var store = {
-    get: function (k) { try { return localStorage.getItem('ailearn:' + k); } catch (e) { return null; } },
-    set: function (k, v) { try { v === null ? localStorage.removeItem('ailearn:' + k) : localStorage.setItem('ailearn:' + k, v); } catch (e) {} }
+    get: function (k) { try { return localStorage.getItem(ns + k); } catch (e) { return null; } },
+    set: function (k, v) { try { v === null ? localStorage.removeItem(ns + k) : localStorage.setItem(ns + k, v); } catch (e) {} }
   };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };

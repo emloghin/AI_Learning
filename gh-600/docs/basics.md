@@ -8,17 +8,17 @@ The six domain pages assume you already speak the language of AI agents, Git, Gi
 
 ## 1. LLMs, Prompts, Tokens, and the Context Window
 
-A **large language model (LLM)** is the "brain" behind Copilot. It reads text and predicts the most likely text that comes next. When you ask a question, the model isn't looking up an answer in a database; it produces the response that best continues your input ([Microsoft Learn: prompt engineering basics](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering)).
+A **large language model (LLM)** is the "brain" behind Copilot. It reads text and predicts the most likely text that comes next. When you ask a question, the model isn't looking up an answer in a database; it produces the response that best continues your input ([Microsoft Learn: prompt engineering basics](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)).
 
 A **prompt** is everything the model receives for one request: your question, plus instructions, chat history, file contents, and tool results that the app adds behind the scenes.
 
-Models read text as **tokens**, small chunks of text. A common word is often one token; rare words get split into several pieces ([Microsoft Learn](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering#space-efficiency)). Tokens matter because limits and cost are counted in tokens.
+Models read text as **tokens**, small chunks of text. A common word is often one token; rare words get split into several pieces ([Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering#space-efficiency)). Tokens matter because limits and cost are counted in tokens.
 
 The **context window** is the maximum number of tokens the model can look at in one request. Think of it as the model's desk: everything it needs must fit on the desk at once. Anything that falls off the desk is simply not seen.
 
 > **📘 In plain words:** The model has no memory between requests. Each time, the app re-sends the important parts of the conversation. "Memory" in an AI tool is really "what the tool chooses to put back on the desk".
 
-> **💡 Example:** A Copilot CLI session keeps growing as you chat and as it reads files. When it reaches about 95% of the token limit, Copilot CLI automatically compresses older history; `/context` shows how the window is being used and `/compact` compresses on demand ([GitHub Docs: Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli#automatic-context-management)).
+> **💡 Example:** A Copilot CLI session keeps growing as you chat and as it reads files. When it reaches about 95% of the token limit, Copilot CLI automatically compresses older history; `/context` shows how the window is being used and `/compact` compresses on demand ([GitHub Docs: Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli#automatic-context-management)).
 
 **Context drift** is what happens in long sessions: the original goal and early instructions get buried or summarized away, so the agent slowly wanders off-task. The fixes you will meet in [Domain 3](domain-3.md) all come from this section: keep tasks short, write plans and progress into files or pull requests (so they can be re-read), and put rules that must always apply into instruction files instead of chat.
 
@@ -70,7 +70,7 @@ If evaluation fails, the loop continues: revise the plan, adjust the change, re-
 >
 > Then on GitHub: open a PR from `fix-typo` into `main`, wait for checks, get one approval, and merge.
 
-**Why the PR is the unit of change agents produce.** An agent works on its own branch and proposes its work as a pull request. That gives you one place to see exactly what changed, run automated checks, require human review, and keep a permanent record of who (or what) changed what and why. Copilot cloud agent works exactly this way: it pushes to a `copilot/` branch and opens a PR for a human to review; it can't approve or merge its own work ([GitHub Docs: risks and mitigations](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations)).
+**Why the PR is the unit of change agents produce.** An agent works on its own branch and proposes its work as a pull request. That gives you one place to see exactly what changed, run automated checks, require human review, and keep a permanent record of who (or what) changed what and why. Copilot cloud agent works exactly this way: it pushes to a `copilot/` branch and opens a PR for a human to review; it can't approve or merge its own work ([GitHub Docs: risks and mitigations](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)).
 
 > **📘 In plain words:** Agents propose; humans and policy accept. The PR is the "proposal form".
 
@@ -108,9 +108,9 @@ If evaluation fails, the loop continues: revise the plan, adjust the change, re-
 >   test:                                    # Job ID; also the check name on PRs
 >     runs-on: ubuntu-latest                 # Runner: fresh GitHub-hosted Linux VM
 >     steps:                                 # Steps run in order on that runner
->       - uses: actions/checkout@v4          # Reusable action: clone the repo
+>       - uses: actions/checkout@v7          # Reusable action: clone the repo
 >       - run: npm ci && npm test            # Shell command; a non-zero exit fails the check
->       - uses: actions/upload-artifact@v4   # Reusable action: save files from this run
+>       - uses: actions/upload-artifact@v7   # Reusable action: save files from this run
 >         with:                              # Inputs for that action
 >           name: test-report                # Artifact name on the run page
 >           path: report/                    # Folder to upload
@@ -120,7 +120,7 @@ If evaluation fails, the loop continues: revise the plan, adjust the change, re-
 >     runs-on: ubuntu-latest                 # Its own fresh runner
 >     environment: production                # Waits here for a required reviewer
 >     steps:                                 # Deploy steps
->       - uses: actions/checkout@v4          # Clone the repo again (new machine)
+>       - uses: actions/checkout@v7          # Clone the repo again (new machine)
 >       - run: ./deploy.sh                   # Run the deploy script
 >         env:                               # Environment variables for this step
 >           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}  # Secret injected and masked in logs
@@ -200,7 +200,7 @@ These are the GitHub controls that keep agents (and people) in check no matter w
 
 ### Branch protection vs rulesets
 
-Both protect branches, for example "no direct pushes to `main`" or "PRs need one approval". A **branch protection rule** is the older mechanism: one rule per branch pattern, managed by admins. A **ruleset** is the newer, more flexible one: several rulesets can apply to the same branch, you can turn a ruleset off (or, on GitHub Enterprise, to "evaluate" test mode) without deleting it, anyone with read access can see which rulesets apply, and a **bypass list** names who may skip the rules. When both exist, all rules apply and the strictest version wins ([GitHub Docs: about rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
+Both protect branches, for example "no direct pushes to `main`" or "PRs need one approval". A **branch protection rule** is the older mechanism: one rule per branch pattern, managed by admins. A **ruleset** is the newer, more flexible one: several rulesets can apply to the same branch, you can turn a ruleset off (or, on GitHub Enterprise, set it to "Evaluate" test mode) without deleting it, anyone with read access can see which rulesets apply, and a **bypass list** names who may skip the rules. When both exist, all rules apply and the strictest version wins ([GitHub Docs: about rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)).
 
 > **💡 Example:** Ruleset "protect-main" targets the default branch: block force pushes, require a pull request with 1 approval, require the `test` check to pass. Bypass list: repository admins only.
 
@@ -212,7 +212,7 @@ A required status check is a CI job that must pass before a PR can merge. It tur
 
 ### Required reviews
 
-A required review means a set number of approvals before merge. You can also dismiss old approvals when new commits arrive and require approval of the most recent push. For PRs that Copilot authors, the person who asked Copilot to create the PR can't approve it ([risks and mitigations](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations)).
+A required review means a set number of approvals before merge. You can also dismiss old approvals when new commits arrive and require approval of the most recent push. For PRs that Copilot authors, the person who asked Copilot to create the PR can't approve it ([risks and mitigations](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)).
 
 > **💡 Example:** "Require 1 approval" + "Dismiss stale approvals". An agent pushes a fix after approval, so a human must look again.
 
@@ -238,7 +238,7 @@ An environment (like `production`) can list required reviewers. A job that uses 
 
 ### Audit log
 
-The audit log records who did what in an organization or enterprise: settings changes, permission changes, and agent activity. Filtering with `actor:Copilot` shows Copilot agent events, and each one links back to the person who started the session ([agentic audit log events](https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events)).
+The enterprise audit log records who did what across an enterprise: settings changes, permission changes, and agent activity. Enterprise owners can filter with `actor:Copilot` to see Copilot agent events from the last 180 days; each one records the agent session ID and the user who started the session ([agentic audit log events](https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events)).
 
 > **💡 Example:** After an unexpected change, an admin filters the audit log by `actor:Copilot` and finds the `pull_request.create` event, the agent session ID, and the user who triggered it.
 
@@ -251,13 +251,13 @@ GitHub Copilot shows up in several places. The exam expects you to know where ea
 | Surface | Where it runs | Who triggers it | What it can change | Where config lives |
 |---|---|---|---|---|
 | **IDE — VS Code agent mode** | On your machine, inside the editor | You, in Copilot Chat (choose Agent) | Files in your workspace; runs terminal commands after your approval | `.github/copilot-instructions.md`, `.github/instructions/`, `.github/agents/`, `.github/prompts/`, `.vscode/mcp.json` |
-| **Copilot CLI** | On your machine, in the terminal (`copilot`) | You, interactively or with `copilot -p "..."` | Files and shell commands in trusted directories; can create issues and PRs as you ([about Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli)) | Custom instructions, `.github/agents/`, skills, hooks in `.github/hooks/`, MCP servers via `/mcp` |
-| **Copilot cloud agent** (formerly "coding agent") | On GitHub, in an ephemeral GitHub Actions–powered environment | A user with write access: assign an issue, use the agents panel, chat, or `@copilot` on a PR | Only its own `copilot/` branch (or the PR branch when mentioned) in one repo; opens a PR for human review; max 59 minutes per session ([about cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)) | Instructions, `AGENTS.md`, `.github/agents/`, skills, hooks, `.github/workflows/copilot-setup-steps.yml`, repository settings (MCP, firewall) |
-| **Copilot code review** | On GitHub.com PRs (agentic parts run on Actions) and in IDEs | Requesting Copilot as a reviewer, or automatic reviews set by a user, repo, or ruleset | Leaves review comments and suggested changes; it doesn't push to your branch, but it can hand suggestions to cloud agent, which opens a separate PR ([about code review](https://docs.github.com/en/copilot/concepts/agents/code-review)) | `.github/copilot-instructions.md`, `.github/instructions/`, `AGENTS.md`, skills (read from the PR's head branch), repository MCP settings |
+| **Copilot CLI** | On your machine, in the terminal (`copilot`) | You, interactively or with `copilot -p "..."` | Files and shell commands in trusted directories; can create issues and PRs as you ([about Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)) | Custom instructions, `.github/agents/`, skills, hooks in `.github/hooks/`, MCP servers via `/mcp` |
+| **Copilot cloud agent** (formerly "coding agent") | On GitHub, in an ephemeral environment (a GitHub Actions runner or a cloud sandbox) | A user with write access: assign an issue, use the agents panel, chat, or `@copilot` on a PR | Only its own `copilot/` branch (or the PR branch when mentioned) in one repo; opens a PR for human review; max 59 minutes per session on Actions ([Copilot on GitHub](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)) | Instructions, `AGENTS.md`, `.github/agents/`, skills, hooks, `.github/workflows/copilot-setup-steps.yml`, repository settings (MCP, firewall) |
+| **Copilot code review** | On GitHub.com PRs (agentic parts run on Actions) and in IDEs | Requesting Copilot as a reviewer, or automatic reviews set by a user, repo, or ruleset | Leaves review comments and suggested changes; it doesn't push to your branch, but it can hand suggestions to cloud agent, which opens a separate PR ([about code review](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review)) | `.github/copilot-instructions.md`, `.github/instructions/`, `AGENTS.md`, skills (read from the PR's head branch), repository MCP settings |
 
 > **📘 In plain words:** IDE and CLI are "agent at your desk" — you watch it work live. Cloud agent is "agent in the office down the hall" — you hand it an issue and get a PR back. Code review is "a reviewer who comments" rather than an author.
 
-> **⚠️ Common mistake:** Assuming Copilot's review counts as the required approval. By default, Copilot's reviews don't count toward required approvals.
+> **⚠️ Common mistake:** Assuming Copilot's review counts as the required approval. By default, Copilot's reviews don't count toward required approvals (unless Copilot approvals are enabled in settings; see [about code review](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review)).
 
 ---
 
@@ -272,11 +272,11 @@ Every way to shape Copilot's behavior, in one table. [Domain 2](domain-2.md) and
 | **Agent instructions** | `AGENTS.md` (root or any folder; nearest one wins) | Always; shared with other AI tools, not only Copilot |
 | **Custom agents** | `.github/agents/*.agent.md` | When you pick that agent (or another agent delegates to it); its `tools` list limits what it can do |
 | **Agent skills** | `.github/skills/<name>/SKILL.md` | On demand: when invoked (`/skill-name`) or when the agent decides the skill is relevant |
-| **Prompt files** | `.github/prompts/*.prompt.md` | Only when a user runs it manually in VS Code chat by typing `/` + its name |
-| **Hooks** | `.github/hooks/*.json` | At lifecycle events in Copilot CLI and cloud agent (for example `preToolUse` can allow or deny a tool call); must be on the default branch for cloud agent ([use hooks](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-hooks)) |
+| **Prompt files** | `.github/prompts/*.prompt.md` | Only when a user runs it manually from chat (VS Code, Visual Studio, JetBrains IDEs, Xcode), e.g. by typing `/` + its name in VS Code ([about prompt files](https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files)) |
+| **Hooks** | `.github/hooks/*.json` | At lifecycle events in Copilot CLI and cloud agent (for example `preToolUse` can allow or deny a tool call); must be on the default branch for cloud agent ([use hooks](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks)) |
 | **MCP servers** | Repository settings (cloud agent and code review), `mcp-servers` in an agent profile, `.vscode/mcp.json` (VS Code), CLI config via `/mcp` | Whenever the agent decides to call one of the server's tools |
 | **Cloud agent setup steps** | `.github/workflows/copilot-setup-steps.yml` (one job named `copilot-setup-steps`) | Before Copilot cloud agent starts working, to preinstall tools and dependencies |
-| **Copilot Memory** | Stored by GitHub, managed in settings (no file) | Learned automatically as Copilot works; each memory is checked against the current code before use and deleted after 28 days unused ([about Copilot Memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory)) |
+| **Copilot Memory** | Stored by GitHub, managed in settings (no file) | Learned automatically as Copilot works; each memory is checked against the current code before use and, by default, expires after 90 days unless Copilot reinforces it (older docs said deleted after 28 days unused) ([about Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)) |
 
 > **📘 In plain words:** Instructions are the house rules (always on). Agents are job descriptions (who does what, with which tools). Skills are recipes (used when needed). Prompt files are saved requests (you press the button). Hooks are security guards (they check actions as they happen). Memory is notes Copilot takes on its own.
 

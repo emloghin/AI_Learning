@@ -1,50 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="gh600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GH-600: GitHub Certified: Agentic AI Developer — GH-600 Study</title>
+<script>try{var t=localStorage.getItem('gh600:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.section td code,.callout code,.diagram-caption code{background:var(--primary-light);color:var(--primary);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:13px}.callout p+p{margin-top:8px}.callout ul{margin:8px 0 0 20px}</style>
 </head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo"><span>GH-</span>600</div>
-    <nav class="header-nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="basics.html">Start Here</a>
-      <a href="domain-1.html">D1: Architecture</a>
-      <a href="domain-2.html">D2: Tooling &amp; MCP</a>
-      <a href="domain-3.html">D3: Memory &amp; State</a>
-      <a href="domain-4.html">D4: Evaluation</a>
-      <a href="domain-5.html">D5: Multi-Agent</a>
-      <a href="domain-6.html">D6: Guardrails</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="resources.html">Resources</a>
-    </nav>
-  </div>
+<body data-page="index">
+<div class="read-progress" aria-hidden="true"><div></div></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="header-logo" href="index.html"><span>GH-</span>600</a>
+  <span class="topbar-crumb">Start here <b>›</b> Home</span>
+  <span class="topbar-progress" title="Pages you marked as done"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">◐</button>
 </header>
-
+<div class="shell">
+<aside class="sidebar" aria-label="Site navigation">
+<nav>
+<div class="nav-group current">
+<div class="nav-group-title">Start here<span class="nav-count"></span></div>
+<a href="index.html" data-page="index" class="active" aria-current="page">Home</a>
+<a href="basics.html" data-page="basics">Fundamentals</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Exam domains<span class="nav-count"></span></div>
+<a href="domain-1.html" data-page="domain-1">D1 · Architecture &amp; SDLC</a>
+<a href="domain-2.html" data-page="domain-2">D2 · Tools &amp; MCP</a>
+<a href="domain-3.html" data-page="domain-3">D3 · Memory &amp; State</a>
+<a href="domain-4.html" data-page="domain-4">D4 · Evaluation &amp; Tuning</a>
+<a href="domain-5.html" data-page="domain-5">D5 · Multi-Agent</a>
+<a href="domain-6.html" data-page="domain-6">D6 · Guardrails</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Reference<span class="nav-count"></span></div>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+<a href="resources.html" data-page="resources">Resources</a>
+</div>
+</nav>
+</aside>
+<div class="content">
 <section class="hero">
   <div class="hero-badge">GH-600 · Corrected study guide</div>
   <h1>GH-600: GitHub Certified: Agentic AI Developer</h1>
   <p>A comprehensive study guide built from official Microsoft Learn modules, GitHub Docs, and community resources. Designed to teach you every concept tested on the exam.</p>
+  <div class="hero-meta"><span>⏱ about 8 min of reading</span><span>Page 1 of 10</span></div>
 </section>
-
 <main class="main">
+<details class="toc-inline"><summary>On this page</summary><nav><a href="#about-this-exam">About This Exam</a>
+<a href="#exam-at-a-glance">Exam at a Glance</a>
+<a href="#the-six-exam-domains">The Six Exam Domains</a>
+<a href="#how-to-use-this-site">How to Use This Site</a>
+<a href="#official-learning-path">Official Learning Path</a>
+<a href="#community-resources">Community Resources</a>
+<a href="#microsoft-reactor-deep-dive-key-takeaways">Microsoft Reactor Deep Dive — Key Takeaways</a>
+<a href="#exam-tips-from-the-community-reddit">Exam Tips from the Community (Reddit)</a></nav></details>
 <div class="section">
 <div class="callout"><p><strong>Historical note:</strong> The original site launched during the beta (May 2026) with discount code <code>GH600Flanders</code>. As of 2026-10-13 the beta and its discount code are no longer current.</p></div>
-
 </div>
 <div class="section">
 <h2 id="about-this-exam">About This Exam</h2>
 <p>The <strong>GH-600: Developing in Agentic AI Systems</strong> exam (credential: <strong>GitHub Certified: Agentic AI Developer</strong>) validates your ability to <strong>operate, integrate, supervise, and govern AI agents</strong> inside production-grade SDLC (Software Development Lifecycle) workflows using GitHub as the system of record and control plane.</p>
 <p>Unlike feature-based certifications, GH-600 is <strong>role-based and scenario-driven</strong>. You won&#39;t be tested on memorizing documentation — you&#39;ll be asked to make architectural decisions about agent systems.</p>
-
 </div>
 <div class="section">
 <h2 id="exam-at-a-glance">Exam at a Glance</h2>
@@ -81,7 +101,7 @@
 </tr>
 <tr>
 <td>Validity / renewal</td>
-<td>GitHub certifications are valid for <strong>2 years</strong>. GitHub is transitioning to Microsoft&#39;s recertification process — certs expiring before the new process is available are <strong>extended by 6 months</strong>, and if yours already expired, email <strong><a href="mailto:learn@github.com">learn@github.com</a></strong> for a free first-renewal voucher</td>
+<td>GitHub certifications are valid for <strong>2 years</strong>. GitHub is transitioning to Microsoft&#39;s recertification process — certs expiring before the new process is available are <strong>extended by 6 months</strong>, and if yours already expired, email <strong><a href="mailto:learn@github.com">learn@github.com</a></strong> for a free first-renewal voucher <em>(stated on the other GitHub certification pages, e.g. <a href="https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/" target="_blank" rel="noopener">GitHub Copilot</a>; the GH-600 page no longer shows this note)</em></td>
 </tr>
 <tr>
 <td>Retake</td>
@@ -105,7 +125,6 @@
 </tr>
 </tbody></table></div>
 <div class="callout warning"><p><strong>⚠️ Official vs. community exam facts:</strong> Microsoft publishes only the <strong>duration (120 minutes)</strong>, the <strong>passing score (700)</strong>, that the exam is <strong>proctored</strong> and <strong>may include interactive components</strong>, and that most questions cover <strong>generally available</strong> features (commonly used preview features can appear). The <strong>number of questions</strong> and <strong>case studies</strong> are <strong>not published</strong>. &quot;56 questions + 2 case studies&quot; comes only from community reports and is <strong>unverified</strong> — the count can vary between candidates. Sources: <a href="https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/" target="_blank" rel="noopener">certification page</a>, <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600" target="_blank" rel="noopener">study guide</a>, <a href="https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience" target="_blank" rel="noopener">exam duration and experience</a>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="the-six-exam-domains">The Six Exam Domains</h2>
@@ -116,23 +135,22 @@
 <div class="domain-card"><div class="domain-num">Domain 4 · 15–20%</div><h3>Perform Evaluation, Error Analysis, and Tuning</h3><p>Define success criteria, analyze failures, tune agent behavior through instructions, tools, and environment changes.</p><span class="weight">Weight: 15–20%</span> &nbsp;<a href="domain-4.html">Study this domain →</a></div>
 <div class="domain-card"><div class="domain-num">Domain 5 · 15–20%</div><h3>Orchestrate Multi-Agent Coordination</h3><p>Operate multi-agent workflows, isolate execution, detect conflicts, ensure observability, recover from failures, and manage agent lifecycle in multi-agent systems.</p><span class="weight">Weight: 15–20%</span> &nbsp;<a href="domain-5.html">Study this domain →</a></div>
 <div class="domain-card"><div class="domain-num">Domain 6 · 10–15%</div><h3>Implement Guardrails and Accountability</h3><p>Define risk-based autonomy levels, implement guardrails and human-in-the-loop workflows, enforce least privilege, and require controlled paths for irreversible changes.</p><span class="weight">Weight: 10–15%</span> &nbsp;<a href="domain-6.html">Study this domain →</a></div>
-
 </div>
 <div class="section">
 <h2 id="how-to-use-this-site">How to Use This Site</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th></th>
-<th></th>
+<th>Step</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>� <strong>Start Here</strong></td>
+<td>🚀 <strong>Start Here</strong></td>
 <td>New to agents, Git, or GitHub Actions? Begin with <a href="basics.html">Start Here: Fundamentals</a>, then practice with the Hands-On Labs section in <a href="resources.html">Resources</a>.</td>
 </tr>
 <tr>
-<td>�📖 <strong>Read Domain Pages</strong></td>
+<td>📖 <strong>Read Domain Pages</strong></td>
 <td>Each domain has its own page with detailed explanations, diagrams, and code examples drawn from official sources.</td>
 </tr>
 <tr>
@@ -148,11 +166,10 @@
 <td>These pages are written as if an instructor is guiding you. Read, understand, then test yourself.</td>
 </tr>
 </tbody></table></div>
-
 </div>
 <div class="section">
 <h2 id="official-learning-path">Official Learning Path</h2>
-<p>The official study guide&#39;s &quot;Get trained&quot; section links the first three modules below; three more Learn modules (live, but not linked from the study guide) cover Domains 3–6. This site follows the complete six-module structure:</p>
+<p>The certification page&#39;s &quot;Prepare for the exam&quot; section points to the official course <a href="https://learn.microsoft.com/en-us/training/courses/gh-600t00" target="_blank" rel="noopener">GH-600T00-A: Developing in Agentic AI Systems</a>, made of two learning paths that contain all six modules below: <a href="https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1/" target="_blank" rel="noopener">Part 1 of 2</a> (Foundations, Architecture, Tooling) and <a href="https://learn.microsoft.com/en-us/training/paths/github-agentic-systems-part-two/github-agentic-systems-part-two/" target="_blank" rel="noopener">Part 2 of 2</a> (Multi-Agent, Memory/State/Evaluation, Governance). The study guide&#39;s &quot;Get trained&quot; section still links only the first three modules.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -193,7 +210,6 @@
 </tr>
 </tbody></table></div>
 <p>Official exam pages: <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600" target="_blank" rel="noopener">Study guide</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/" target="_blank" rel="noopener">Certification page</a></p>
-
 </div>
 <div class="section">
 <h2 id="community-resources">Community Resources</h2>
@@ -201,8 +217,8 @@
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th></th>
-<th></th>
+<th>Resource</th>
+<th>What you get</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -226,7 +242,6 @@
 <td>1-hour walkthrough by Ari Levigny (GitHub Sr. Dev Advocate) covering all 6 domains, study tips, and a (now historical) Reactor discount code. <a href="https://www.youtube.com/watch?v=bgj20o0kYKg" target="_blank" rel="noopener">Watch on YouTube</a></td>
 </tr>
 </tbody></table></div>
-
 </div>
 <div class="section">
 <h2 id="microsoft-reactor-deep-dive-key-takeaways">Microsoft Reactor Deep Dive — Key Takeaways</h2>
@@ -239,19 +254,35 @@
 <div class="callout"><p><strong>Governance = least privilege + rulesets + CODEOWNERS + environment gates:</strong> Ari emphasizes &quot;you got to understand what does least privilege mean.&quot; The agent operates in isolated branches with tightly scoped workflow permissions, branch policies, and rulesets. Required scans (CodeQL), human-in-the-loop via CODEOWNERS, and deployment approvals.</p></div>
 <div class="callout warning"><p>⚠️ <strong>Execution without validation = anti-pattern:</strong> &quot;If an agent can bypass required checks or merge without reviews, the architecture loses its primary safety mechanisms.&quot; Always keep human review + status checks + rulesets between the agent and main. <em>(Verbatim from the official <a href="https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/5-pull-request-governance-controls" target="_blank" rel="noopener">PR governance unit</a>.)</em></p></div>
 <div class="callout"><p><strong>Actions knowledge needed — but not deep YAML:</strong> You need to understand how agents <em>touch</em> GitHub Actions (evaluating workflows, fixing errors in workflows). You don&#39;t need to know every YAML key or action detail. High-level understanding is enough.</p></div>
-<div class="callout"><p><strong>Beta exam counts — no retake needed at GA</strong> <em>(historical)</em>: If you passed the beta, you&#39;re grandfathered in. The beta was for Microsoft to collect feedback on ambiguous questions. Results took ~8 weeks. <strong>Certification validity is 2 years</strong> (per the official certification page; the video&#39;s &quot;~2–3 years&quot; was imprecise).</p></div>
+<div class="callout"><p><strong>Beta exam counts — no retake needed at GA</strong> <em>(historical)</em>: If you passed the beta, you&#39;re grandfathered in. The beta was for Microsoft to collect feedback on ambiguous questions. Results took ~8 weeks. <strong>Certification validity is 2 years</strong> (per the official GitHub certification pages on Microsoft Learn; the video&#39;s &quot;~2–3 years&quot; was imprecise).</p></div>
 <div class="callout"><p><strong>Hands-on practice is how you learn:</strong> &quot;Reading and videos are great, but hands-on practice really drives the point home.&quot; Do the GitHub Skills, run the Microsoft Learn modules, and use the exam sandbox (<a href="https://ghcertdemo.starttest.com/" target="_blank" rel="noopener">ghcertdemo.starttest.com</a> or <a href="https://aka.ms/examdemo" target="_blank" rel="noopener">aka.ms/examdemo</a>).</p></div>
-
 </div>
 <div class="section">
 <h2 id="exam-tips-from-the-community-reddit">Exam Tips from the Community (Reddit)</h2>
 <div class="callout"><p><strong>Reddit tip</strong> <em>(unverified community info)</em>: &quot;56 questions with 2 case studies. A lot of questions on using GA workflows and Copilot CLI.&quot; — r/AzureCertification</p></div>
 <div class="callout"><p><strong>Reddit tip</strong> <em>(unverified community info)</em>: &quot;The exam is about governance, not coding. If you&#39;re deep in agent workflows already, trust your experience.&quot; — r/vibecoding</p></div>
 <div class="callout warning"><p>⚠️ <strong>Warning:</strong> Exam content is covered by the exam NDA. Do <strong>not</strong> buy &quot;braindump&quot; question packs — any leaked questions are either fake or stolen.</p></div>
-<div class="nav-links"><a href="domain-1.html">Start Learning: Domain 1 →</a></div>
+</div>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark this page as done</button></div>
+<div class="pager">
+<span></span>
+<a class="pager-next" href="basics.html"><span>Next →</span><strong>Fundamentals</strong></a>
 </div>
 </main>
-
 <footer class="site-footer">GH-600 Study Guide (corrected) · Based on official Microsoft Learn modules and GitHub Docs · Not affiliated with GitHub or Microsoft</footer>
+</div>
+<aside class="toc-rail" aria-label="On this page">
+<div class="toc-title">On this page</div><nav><a href="#about-this-exam">About This Exam</a>
+<a href="#exam-at-a-glance">Exam at a Glance</a>
+<a href="#the-six-exam-domains">The Six Exam Domains</a>
+<a href="#how-to-use-this-site">How to Use This Site</a>
+<a href="#official-learning-path">Official Learning Path</a>
+<a href="#community-resources">Community Resources</a>
+<a href="#microsoft-reactor-deep-dive-key-takeaways">Microsoft Reactor Deep Dive — Key Takeaways</a>
+<a href="#exam-tips-from-the-community-reddit">Exam Tips from the Community (Reddit)</a></nav>
+</aside>
+</div>
+<div class="scrim"></div>
+<script src="site.js"></script>
 </body>
 </html>

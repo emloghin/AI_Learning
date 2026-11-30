@@ -1,41 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="gh600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Domain 6: Implement Guardrails and Accountability — GH-600 Study</title>
+<script>try{var t=localStorage.getItem('gh600:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.section td code,.callout code,.diagram-caption code{background:var(--primary-light);color:var(--primary);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:13px}.callout p+p{margin-top:8px}.callout ul{margin:8px 0 0 20px}</style>
 </head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo"><span>GH-</span>600</div>
-    <nav class="header-nav">
-      <a href="index.html">Home</a>
-      <a href="basics.html">Start Here</a>
-      <a href="domain-1.html">D1: Architecture</a>
-      <a href="domain-2.html">D2: Tooling &amp; MCP</a>
-      <a href="domain-3.html">D3: Memory &amp; State</a>
-      <a href="domain-4.html">D4: Evaluation</a>
-      <a href="domain-5.html">D5: Multi-Agent</a>
-      <a href="domain-6.html" class="active">D6: Guardrails</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="resources.html">Resources</a>
-    </nav>
-  </div>
+<body data-page="domain-6">
+<div class="read-progress" aria-hidden="true"><div></div></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="header-logo" href="index.html"><span>GH-</span>600</a>
+  <span class="topbar-crumb">Exam domains <b>›</b> D6 · Guardrails</span>
+  <span class="topbar-progress" title="Pages you marked as done"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">◐</button>
 </header>
-
+<div class="shell">
+<aside class="sidebar" aria-label="Site navigation">
+<nav>
+<div class="nav-group">
+<div class="nav-group-title">Start here<span class="nav-count"></span></div>
+<a href="index.html" data-page="index">Home</a>
+<a href="basics.html" data-page="basics">Fundamentals</a>
+</div>
+<div class="nav-group current">
+<div class="nav-group-title">Exam domains<span class="nav-count"></span></div>
+<a href="domain-1.html" data-page="domain-1">D1 · Architecture &amp; SDLC</a>
+<a href="domain-2.html" data-page="domain-2">D2 · Tools &amp; MCP</a>
+<a href="domain-3.html" data-page="domain-3">D3 · Memory &amp; State</a>
+<a href="domain-4.html" data-page="domain-4">D4 · Evaluation &amp; Tuning</a>
+<a href="domain-5.html" data-page="domain-5">D5 · Multi-Agent</a>
+<a href="domain-6.html" data-page="domain-6" class="active" aria-current="page">D6 · Guardrails</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Reference<span class="nav-count"></span></div>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+<a href="resources.html" data-page="resources">Resources</a>
+</div>
+</nav>
+</aside>
+<div class="content">
 <section class="hero">
   <div class="hero-badge">Domain 6 · Weight: 10–15%</div>
   <h1>Domain 6: Implement Guardrails and Accountability</h1>
   <p>Domain 6 is about <strong>safety and control</strong> — defining how much autonomy agents have, enforcing boundaries through GitHub-native controls, and maintaining audit trails so every action is accountable. This domain is the <strong>guardian</strong> of the entire agentic system.</p>
+  <div class="hero-meta"><span>⏱ about 49 min of reading</span><span>Page 8 of 10</span></div>
 </section>
-
 <main class="main">
+<details class="toc-inline"><summary>On this page</summary><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#1-risk-based-autonomy-and-action-boundaries">1. Risk-Based Autonomy and Action Boundaries</a>
+<a href="#2-github-native-controls-rulesets-checks-codeowners-environments">2. GitHub-Native Controls: Rulesets, Checks, CODEOWNERS, Environments</a>
+<a href="#3-guardrails-layered-defense-in-depth">3. Guardrails: Layered Defense in Depth</a>
+<a href="#4-human-in-the-loop-workflows-for-high-risk-actions">4. Human-in-the-Loop Workflows for High-Risk Actions</a>
+<a href="#5-least-privilege-permissions-for-agent-capabilities">5. Least-Privilege Permissions for Agent Capabilities</a>
+<a href="#6-observability-traceability-and-auditability">6. Observability, Traceability, and Auditability</a>
+<a href="#7-maintaining-governance-over-time">7. Maintaining Governance Over Time</a>
+<a href="#8-copilot-cloud-agent-built-in-protections-and-accountability">8. Copilot Cloud Agent Built-In Protections and Accountability</a>
+<a href="#9-domain-6-key-takeaways">9. Domain 6 Key Takeaways</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav></details>
 <div class="section">
 <h2 id="what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</h2>
 <ul>
@@ -101,7 +130,6 @@
 </tr>
 </tbody></table></div>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Think of a new employee. Day one they only watch (read-only). Soon they draft work for someone to check (propose-only). Later they handle routine tasks alone within clear rules (execute with guardrails). Moving company money always needs a manager&#39;s signature (human-authorized). Domain 6 is about setting those rules for agents — and making GitHub, not good intentions, enforce them.</p></div>
-
 </div>
 <div class="section">
 <h2 id="official-skills-measured">Official Skills Measured</h2>
@@ -119,7 +147,6 @@
 <li>Require explicit authorization or controlled paths for irreversible or compliance-sensitive changes → see <a href="#hitl-implementation-patterns">HITL Implementation Patterns</a></li>
 <li>Preserve execution velocity by minimizing approvals that do not materially reduce risk → see <a href="#preserving-velocity-approvals-that-earn-their-cost">Preserving Velocity: Approvals That Earn Their Cost</a></li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="1-risk-based-autonomy-and-action-boundaries">1. Risk-Based Autonomy and Action Boundaries</h2>
@@ -280,7 +307,6 @@
 </tr>
 </tbody></table></div>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> An RAI or compliance policy that exists only as text in instructions is <strong>not enforcement</strong> — agents can ignore prompts. Block violating actions with platform controls (rulesets, required checks, <code>preToolUse</code> deny hooks, environment gates) and keep the evidence in GitHub.</p></div>
-
 </div>
 <div class="section">
 <h2 id="2-github-native-controls-rulesets-checks-codeowners-environments">2. GitHub-Native Controls: Rulesets, Checks, CODEOWNERS, Environments</h2>
@@ -295,7 +321,7 @@
 <li><strong>Exam tip:</strong> Rulesets are enforced server-side by GitHub for everyone <strong>except actors on the ruleset&#39;s bypass list</strong> (roles such as repository admin, specific teams, or GitHub Apps — Copilot can be added as a bypass actor when a rule it can&#39;t satisfy blocks <code>copilot/*</code> branches). Learn&#39;s example uses &quot;require signed commits&quot;, but GitHub Docs state Copilot <em>can</em> sign its commits and may instead be blocked by other rules that restrict commit metadata (<a href="https://docs.github.com/copilot/tutorials/cloud-agent/build-guardrails" target="_blank" rel="noopener">build guardrails</a>). Multiple rulesets and branch protection rules aggregate; the most restrictive version of each rule applies.</li>
 </ul>
 <p><strong>Annotated example.</strong> Here is a ruleset for the default branch written as the JSON body for the REST endpoint <code>POST /repos/{owner}/{repo}/rulesets</code>; the <strong>Settings → Rules → Rulesets</strong> page sets the same fields with checkboxes (<a href="https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset" target="_blank" rel="noopener">REST API: rules</a>).</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;name&quot;: &quot;protect-main&quot;,
   &quot;target&quot;: &quot;branch&quot;,
   &quot;enforcement&quot;: &quot;active&quot;,
@@ -326,7 +352,7 @@
       }
     }
   ]
-}</div>
+}</div></div>
 <p>What each part does:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -353,7 +379,7 @@
 </tr>
 <tr>
 <td><code>pull_request</code></td>
-<td>Changes must arrive by PR with 1 approval. <code>require_code_owner_review</code> makes CODEOWNERS approval mandatory; <code>require_last_push_approval</code> means the latest push must be approved by someone other than the person who pushed it; <code>dismiss_stale_reviews_on_push</code> drops old approvals when new commits arrive.</td>
+<td>Changes must arrive by PR with 1 approval. <code>require_code_owner_review</code> makes CODEOWNERS approval mandatory; <code>require_last_push_approval</code> means the latest push must be approved by someone other than the person who pushed it; <code>dismiss_stale_reviews_on_push</code> drops old approvals when new commits arrive. The optional <code>require_extra_approval_for_unattributed_changes</code> adds one more required approval for PRs not attributed to a person (e.g., Copilot under its own app identity).</td>
 </tr>
 <tr>
 <td><code>required_status_checks</code></td>
@@ -384,7 +410,7 @@
 <li><strong>Exam tip:</strong> You can list up to <strong>six</strong> users or teams as required reviewers, but <strong>only one</strong> needs to approve; enable &quot;Prevent self-reviews&quot; so the initiator can&#39;t approve. Wait timers are 1–43,200 minutes (30 days). By default admins can bypass environment protection rules unless you disable that.</li>
 </ul>
 <p>The annotated CODEOWNERS file below protects the files agents are most likely to touch; save it as <code>.github/CODEOWNERS</code> (GitHub also reads it from the repository root or <code>docs/</code>):</p>
-<div class="code-block"># Example: CODEOWNERS for sensitive agent-controlled files
+<div class="code-wrap plain"><div class="code-head"><span class="code-label"></span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Example: CODEOWNERS for sensitive agent-controlled files
 # Last matching pattern wins; any one listed owner can approve.
 
 # Root-level config files: either team can approve
@@ -404,7 +430,7 @@
 /security/ @my-org/security-team
 
 # Protect the CODEOWNERS file itself
-/.github/CODEOWNERS @my-org/repo-admins</div>
+/.github/CODEOWNERS @my-org/repo-admins</div></div>
 <p>How GitHub reads it, file by file:</p>
 <ul>
 <li>A PR changes <code>release.yml</code> at the root → matches <code>/*.yml</code> → both teams are requested; an approval from <strong>either</strong> one satisfies it.</li>
@@ -415,7 +441,6 @@
 </ul>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Expecting CODEOWNERS alone to stop a merge. On its own it only <em>requests</em> reviewers. The block comes from the &quot;Require review from Code Owners&quot; rule — and the owners must be users or teams with write access, not agent profiles.</p></div>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> A common exam question presents a scenario where an agent bypasses a protection mechanism and asks: <em>&quot;Which control should have prevented this?&quot;</em> If an agent pushes directly to main → <strong>rulesets/branch protection</strong>. If an agent merges without passing tests → <strong>required status checks</strong>. If sensitive files changed without expert review → <strong>CODEOWNERS + &quot;Require review from Code Owners&quot;</strong>. If an agent deploys to production without approval → <strong>environment protection rules</strong>. Know which control addresses which type of bypass.</p></div>
-
 </div>
 <div class="section">
 <h2 id="3-guardrails-layered-defense-in-depth">3. Guardrails: Layered Defense in Depth</h2>
@@ -536,9 +561,9 @@
 <p>The key principle: <strong>defense in depth</strong>. No single guardrail is sufficient. Rulesets and branch protection rules layer together (all applicable rules apply). If an agent creates a valid PR, environment protection (Layer 3) still requires approval for deployment. Agent hooks (e.g., a Copilot <code>preToolUse</code> hook returning <code>deny</code>) block dangerous commands before execution — Learn: use enforceable hooks for blocking; logging and banners don&#39;t prevent execution. Client-side Git hooks (pre-commit/pre-push) can be skipped and are not an enforcement boundary. &quot;If the platform can&#39;t enforce it, it will be bypassed.&quot;</p>
 <p>Learn also suggests <strong>guardrail workflows</strong> as defense in depth — e.g., fail a required check if the PR is authored by <code>github-copilot[bot]</code> or if no approval comes from a human (<code>user.type === &quot;User&quot;</code>).</p>
 <h3 id="worked-example-a-pretooluse-deny-hook">Worked Example: A <code>preToolUse</code> Deny Hook</h3>
-<p>A <strong>hook</strong> is a script Copilot runs at a fixed point in a session; a <code>preToolUse</code> hook runs <strong>before every tool call</strong> and can allow, deny, or modify it (<a href="https://docs.github.com/en/copilot/reference/hooks-configuration" target="_blank" rel="noopener">hooks reference</a>). Think of it as a guard who checks each command at the door.</p>
+<p>A <strong>hook</strong> is a script Copilot runs at a fixed point in a session; a <code>preToolUse</code> hook runs <strong>before every tool call</strong> and can allow, deny, or modify it (<a href="https://docs.github.com/en/copilot/reference/hooks-reference" target="_blank" rel="noopener">hooks reference</a>). Think of it as a guard who checks each command at the door.</p>
 <p>Step 1 — save this configuration as <code>.github/hooks/guardrails.json</code>. For Copilot cloud agent it must be on the <strong>default branch</strong>; Copilot CLI also loads it from the repository (<a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-hooks" target="_blank" rel="noopener">use hooks</a>):</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;version&quot;: 1,
   &quot;hooks&quot;: {
     &quot;preToolUse&quot;: [
@@ -550,10 +575,10 @@
       }
     ]
   }
-}</div>
-<p><code>version: 1</code> is required. <code>matcher</code> is a regular expression matched against the whole tool name, so this hook only fires for the <code>bash</code> (shell) tool. Cloud agent runs hooks in a Linux sandbox and honors only the <code>bash</code> (or cross-platform <code>command</code>) field.</p>
+}</div></div>
+<p><code>version: 1</code> is required. <code>matcher</code> is a regular expression matched against the whole tool name (anchored as <code>^(?:PATTERN)$</code>), so this hook only fires for the <code>bash</code> (shell) tool. Cloud agent runs hooks in a Linux sandbox and honors only the <code>bash</code> (or cross-platform <code>command</code>) field.</p>
 <p>Step 2 — add the script <code>scripts/deny-destructive.sh</code> and make it executable (<code>chmod +x</code>). It receives the tool call as JSON on standard input and prints <strong>one</strong> JSON decision:</p>
-<div class="code-block">#!/bin/bash
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">#!/bin/bash
 INPUT=$(cat)
 # toolArgs may arrive as a JSON string or an object; normalize, then read the shell command
 CMD=$(echo &quot;$INPUT&quot; | jq -r &#39;(.toolArgs | if type == &quot;string&quot; then (fromjson? // {}) else . end) | .command // &quot;&quot;&#39;)
@@ -563,7 +588,7 @@ if echo &quot;$CMD&quot; | grep -Eq &#39;rm -rf /|git push (-f|--force)|DROP TAB
     &#39;{permissionDecision: &quot;deny&quot;, permissionDecisionReason: $r}&#39;
   exit 0
 fi
-# no output = normal permission flow continues</div>
+# no output = normal permission flow continues</div></div>
 <p>What happens at runtime:</p>
 <ol>
 <li>The agent decides to run <code>git push --force</code>.</li>
@@ -571,7 +596,7 @@ fi
 <li>The script matches the pattern and prints <code>{&quot;permissionDecision&quot;:&quot;deny&quot;,&quot;permissionDecisionReason&quot;:&quot;destructive_operation_detected: …&quot;}</code>. The reason is <strong>required</strong> for a deny and is shown to the agent.</li>
 <li>The command never runs. Per Learn, the agent should hand off to a human rather than retry (<a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery" target="_blank" rel="noopener">failure recovery</a>).</li>
 </ol>
-<p>Behaviors worth knowing (all from the <a href="https://docs.github.com/en/copilot/reference/hooks-configuration" target="_blank" rel="noopener">hooks reference</a>):</p>
+<p>Behaviors worth knowing (all from the <a href="https://docs.github.com/en/copilot/reference/hooks-reference" target="_blank" rel="noopener">hooks reference</a>):</p>
 <ul>
 <li>Command <code>preToolUse</code> hooks <strong>fail closed</strong>: a crash or non-zero exit denies the tool call. <strong>Timeouts fail open</strong> (the call proceeds), so keep hooks fast.</li>
 <li>If several <code>preToolUse</code> hooks run and <strong>any</strong> returns <code>deny</code>, the tool is blocked.</li>
@@ -581,7 +606,6 @@ fi
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Treating a pattern blocklist as complete. <code>rm -r -f /</code> or a script that calls <code>git push --force</code> internally can slip past a regular expression. A hook is one layer: combine it with narrow <code>tools</code>, a ruleset that blocks force-pushes (<code>non_fast_forward</code>), and least-privilege tokens.</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> When a scenario asks how to <em>block</em> a dangerous command before it runs, the answer is an enforceable control — a <code>preToolUse</code> deny hook or <code>--deny-tool</code> — not an instruction in the prompt, a logging hook, or a banner. Client-side Git hooks can be skipped; pre-receive hooks exist only on GitHub Enterprise Server.</p></div>
 <div class="callout"><p><strong>🎓 Teaching Tip — A Mnemonic for the Layers:</strong> This guide&#39;s mnemonic is <strong>BREAD-H</strong>: <strong>B</strong>ranch Protection → <strong>R</strong>ulesets → <strong>E</strong>nvironment Protection → <strong>A</strong>pprovals → <strong>D</strong>ata/Audit Logs → <strong>H</strong>ooks. It is a study aid only — the official material does not define a six-layer order (unverified community info). For exam questions, think in Learn&#39;s terms: pre-action, in-action, post-action — and find the first control that would have <em>enforced</em> (not just logged) the rule.</p></div>
-
 </div>
 <div class="section">
 <h2 id="4-human-in-the-loop-workflows-for-high-risk-actions">4. Human-in-the-Loop Workflows for High-Risk Actions</h2>
@@ -607,7 +631,7 @@ fi
 <li><strong>Tool-based approval boundaries:</strong> auto-allow low-risk tools (read/search) and keep edit/execute approval-gated (e.g., Copilot CLI <code>--allow-tool</code>)</li>
 </ul>
 <p>The workflow below lets a person pick the target environment at run time; the environment&#39;s protection rules provide the human gate:</p>
-<div class="code-block"># Example: Human-in-the-loop deployment workflow
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Example: Human-in-the-loop deployment workflow
 name: Deploy with Approval
 on:
   workflow_dispatch:
@@ -625,9 +649,9 @@ jobs:
       # Environment protection rules require manual approval
       # configured in Settings &gt; Environments
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
-        run: ./deploy.sh</div>
+        run: ./deploy.sh</div></div>
 <p>The <code>type: environment</code> input shows a dropdown of the repository&#39;s environments. The YAML itself contains no approval logic: the moment the <code>deploy</code> job references an environment that has required reviewers, GitHub pauses the job until someone approves. That is why the gate can&#39;t be removed by an agent editing the job&#39;s steps — it lives in the environment settings.</p>
 <h3 id="worked-example-an-environment-approval-step-by-step">Worked Example: An Environment Approval, Step by Step</h3>
 <p>Facts below are from <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments" target="_blank" rel="noopener">Deployments and environments</a> and <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments" target="_blank" rel="noopener">Reviewing deployments</a>.</p>
@@ -648,7 +672,7 @@ jobs:
 <p>An approval is worth adding only if it materially reduces risk. Learn&#39;s guidance (<a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/4-design-human-workflows" target="_blank" rel="noopener">HITL unit</a>, <a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/2-define-risk-based-autonomy" target="_blank" rel="noopener">autonomy unit</a>):</p>
 <ul>
 <li><strong>Gate decisions, not steps:</strong> approvals at merge, deploy, and secret access; none for analysis, formatting, or routine checks.</li>
-<li><strong>Gate tools by consequence:</strong> auto-allow read/search (e.g., <code>--allow-tool &#39;read,search&#39;</code>, or <code>--allow-tool &#39;shell(git)&#39;</code> for a read-only commit summary) while edit/execute still prompt at time of use.</li>
+<li><strong>Gate tools by consequence:</strong> auto-allow read/search (e.g., <code>--allow-tool &#39;read,search&#39;</code>, or <code>--allow-tool &#39;shell(git)&#39;</code> for a read-only commit summary) while edit/execute still prompt at time of use. (<code>read,search</code> is Learn&#39;s example; the Copilot CLI reference documents the permission kinds <code>read</code>, <code>write</code>, <code>shell(...)</code>, <code>url(...)</code>, <code>memory</code>, and MCP server names, and deny rules always win over allow rules — <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#tool-permission-patterns" target="_blank" rel="noopener">CLI reference</a>.)</li>
 <li><strong>Let reversibility decide:</strong> low-risk, reversible work (docs, formatting) runs fully automated; route by a machine-readable risk value so low-risk plans skip the approval environment.</li>
 <li><strong>Relax gradually:</strong> progressive autonomy expands what agents may do only after they prove reliable.</li>
 <li><strong>Serialize instead of approving twice:</strong> <code>concurrency: group: production</code> with <code>cancel-in-progress: true</code> prevents overlapping production deploys without adding another human gate.</li>
@@ -656,7 +680,6 @@ jobs:
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> When a scenario says delivery is slow because every agent PR waits for multiple approvals, the answer is rarely &quot;remove guardrails&quot;. It is to <strong>re-tier by risk</strong>: automate low-risk, reversible changes and keep explicit approval only for high/critical actions.</p></div>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> The exam will test whether you know the difference between <strong>PR review</strong> and <strong>environment approval</strong>. PR review is about <em>code quality</em> — is the code correct? Environment approval is about <em>deployment risk</em> — is it safe to deploy this to production? They are separate gates that serve different purposes. A question that says &quot;the agent&#39;s PR was approved but the deployment was blocked&quot; is testing this distinction.</p></div>
-
 </div>
 <div class="section">
 <h2 id="5-least-privilege-permissions-for-agent-capabilities">5. Least-Privilege Permissions for Agent Capabilities</h2>
@@ -718,7 +741,6 @@ jobs:
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Two silent defaults trip beginners. In an agent profile, <em>omitting</em> <code>tools</code> grants <strong>all</strong> tools (use <code>tools: []</code> for none). In a workflow, setting <em>any</em> scope under <code>permissions:</code> sets every unlisted scope to <code>none</code> — so add each scope a job needs explicitly (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions" target="_blank" rel="noopener">workflow syntax</a>).</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> &quot;Reduce blast radius&quot; or &quot;agent did more than its role&quot; questions want the <em>narrowest</em> fix: job-level <code>permissions:</code> instead of workflow-wide <code>write-all</code>, a trimmed <code>tools</code> list, environment-scoped secrets. Answers that add monitoring but leave the access in place fail to solve the problem.</p></div>
 <div class="callout tip"><p><strong>📘 Teaching Tip — Audit Agents Regularly:</strong> Least privilege is not a one-time configuration. Agent permissions should be <strong>audited and reviewed</strong> regularly (Learn: monthly review of workflow permissions and secret scopes) — similar to how you&#39;d review IAM policies for human users. Any time an agent&#39;s role changes, its permissions should be re-evaluated. Think of it as <strong>permission lifecycle management</strong> for agents.</p></div>
-
 </div>
 <div class="section">
 <h2 id="6-observability-traceability-and-auditability">6. Observability, Traceability, and Auditability</h2>
@@ -744,7 +766,6 @@ jobs:
 </ul>
 <div class="callout"><p><strong>🎓 Teaching Tip — The Three Concepts:</strong> Remember the distinction: <strong>Observability</strong> = &quot;Is it working now?&quot; (real-time), <strong>Traceability</strong> = &quot;What happened?&quot; (forensic), <strong>Auditability</strong> = &quot;Can we prove it?&quot; (compliance). A question about &quot;proving compliance to an auditor&quot; is about <strong>auditability</strong>. (These definitions are this guide&#39;s framing; Learn uses the terms together — unverified community info.)</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Thinking logging is a guardrail that <em>stops</em> things. Logs and the audit log are detective: they record what happened. To prevent an action you need a preventive control (permissions, hooks, rulesets, environment gates); logs then prove the control worked.</p></div>
-
 </div>
 <div class="section">
 <h2 id="7-maintaining-governance-over-time">7. Maintaining Governance Over Time</h2>
@@ -777,7 +798,6 @@ jobs:
 <li><strong>Prevent ambiguity before execution:</strong> Define acceptance criteria, constraints/non-goals, files/paths, and validation expectations; if a task can&#39;t be defined precisely, don&#39;t run it autonomously</li>
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> A question might describe a scenario where <strong>governance has degraded over time</strong> and ask for the most likely cause. Look for <strong>governance drift</strong> signals named by Learn — expanded permissions (privilege drift), renamed/removed required checks, relaxed reviews, outdated CODEOWNERS, or secrets in broader scopes — and match the mitigation (least privilege + job-level permissions; rulesets + restricted push; better evidence + CODEOWNERS + smaller PRs).</p></div>
-
 </div>
 <div class="section">
 <h2 id="8-copilot-cloud-agent-built-in-protections-and-accountability">8. Copilot Cloud Agent Built-In Protections and Accountability</h2>
@@ -820,7 +840,7 @@ jobs:
 </tr>
 <tr>
 <td>Automations</td>
-<td>Work attributed to the automation&#39;s creator (who then can&#39;t approve it); you choose which tools an automation may use; events from users without write access ignored by default.</td>
+<td>Shared automations are attributed to Copilot (an additional review is required when reviews are required); personal automations are attributed to their creator, who then can&#39;t approve the resulting PRs. You choose which tools an automation may use and what it may change; events from users without write access are ignored by default.</td>
 </tr>
 </tbody></table></div>
 <h3 id="audit-trail-facts-for-accountability">Audit Trail Facts for Accountability</h3>
@@ -831,15 +851,14 @@ jobs:
 <h3 id="enterprise-guardrail-setup">Enterprise Guardrail Setup</h3>
 <p>From <a href="https://docs.github.com/copilot/tutorials/cloud-agent/build-guardrails" target="_blank" rel="noopener">Building guardrails for Copilot cloud agent</a>:</p>
 <ul>
-<li><strong>Policies:</strong> set an enterprise baseline that orgs can restrict further; decide which orgs/repos get the agent and which MCP servers it may use. The <em>custom models</em> (BYOK) and <em>private MCP registries</em> policies don&#39;t apply to cloud agent.</li>
+<li><strong>Policies:</strong> set an enterprise baseline that orgs can restrict further; decide which orgs/repos get the agent and which MCP servers it may use.</li>
 <li><strong>Rulesets:</strong> Copilot is subject to rulesets like any developer; tag agent-enabled repos with a custom property to target them; protect Copilot and MCP configuration files with CODEOWNERS + &quot;Require review from Code Owners&quot;.</li>
-<li><strong>Secrets:</strong> Actions secrets/variables are <strong>not</strong> visible to Copilot; give it only what it needs through <strong>Agents</strong> secrets and variables.</li>
-<li><strong>Runners:</strong> prefer GitHub-hosted runners (fresh VM per session) or ephemeral self-hosted runners; org owners can pin the agent to a runner label.</li>
+<li><strong>Secrets:</strong> Actions secrets/variables are <strong>not</strong> visible to Copilot; give it only what it needs through <strong>Agents</strong> secrets and variables (org or repo level). In a cloud sandbox session only Agents <em>secrets</em> are available, not variables.</li>
+<li><strong>Runners:</strong> sessions run either in a cloud sandbox or on GitHub Actions; for Actions, prefer GitHub-hosted runners (fresh VM per session) or ephemeral self-hosted runners; org owners can pin the agent to a runner label.</li>
 <li><strong>Token:</strong> the enterprise default <code>GITHUB_TOKEN</code> policy doesn&#39;t change Copilot&#39;s session token, but it does apply to <code>copilot-setup-steps.yml</code>, so keep <code>permissions</code> minimal there.</li>
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> &quot;The agent must not see the production database password&quot; means keep it as an <strong>Actions</strong> secret (or environment secret). Only <strong>Agents</strong> secrets/variables reach Copilot cloud agent.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Assuming the developer who assigned the issue can approve Copilot&#39;s PR because &quot;it&#39;s my task&quot;. The requester can&#39;t approve it, Copilot can&#39;t approve or merge it, and a PR under Copilot&#39;s own app identity may need one additional approval — plan for a second human reviewer.</p></div>
-
 </div>
 <div class="section">
 <h2 id="9-domain-6-key-takeaways">9. Domain 6 Key Takeaways</h2>
@@ -893,7 +912,6 @@ jobs:
 </tr>
 </tbody></table></div>
 <div class="callout"><p><strong>🎓 Video Insight — Least privilege + rulesets + environment gates (unverified community info):</strong> Ari emphasizes: &quot;You got to understand what does least privilege mean — that&#39;s going to be important for the exam.&quot; The agent operates in isolated branches with tightly scoped workflow permissions, branch policies, rulesets, CODEOWNERS, and environment deployment gates. &quot;Observability, traceability, and auditable contribution — this is what we want to make sure the agent is bound by.&quot;</p></div>
-
 </div>
 <div class="section">
 <h2 id="from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</h2>
@@ -910,12 +928,12 @@ jobs:
 <tbody><tr>
 <td><code>preToolUse</code></td>
 <td>Before a tool/command runs</td>
-<td>The only one that can <strong>block</strong> (<code>permissionDecision: &quot;deny&quot;</code>): auto-allow safe commands, deny <code>sudo</code>, <code>rm -rf /</code>, <code>curl … | bash</code></td>
+<td>The hook that can <strong>deny a tool call</strong> (<code>permissionDecision: &quot;deny&quot;</code>); under cloud agent it is the only one (<code>permissionRequest</code> is CLI-only): auto-allow safe commands, deny <code>sudo</code>, <code>rm -rf /</code>, <code>curl … | bash</code></td>
 </tr>
 <tr>
 <td><code>postToolUse</code></td>
-<td>After each tool call completes</td>
-<td>Logging, follow-up checks; cannot undo or break the call</td>
+<td>After each tool call completes successfully (failures fire <code>postToolUseFailure</code>)</td>
+<td>Logging, follow-up checks, adding context or rewriting the result; cannot undo or block the call</td>
 </tr>
 <tr>
 <td><code>errorOccurred</code></td>
@@ -936,7 +954,7 @@ jobs:
 <ul>
 <li>Repository-scoped hooks live in <code>.github/hooks/*.json</code>.</li>
 <li><strong>Read the break point:</strong> if a live agent log fails exactly at a tool call, before any result, a <code>preToolUse</code> hook denied it. <code>postToolUse</code> cannot break a call, an app-installation policy fails at install time, and a firewall block looks like a network error.</li>
-<li>A different guardrail-file format appeared in one question: a <code>.copilot/hooks.yaml</code> with an event of <code>pre-exec</code> (validate before the command runs; a script exits nonzero to veto, e.g., reject <code>..</code> or absolute paths). Rules: validate <strong>before</strong> execution (<code>post-exec</code> is too late), and the file must be the harness file, never a path under <code>.github/workflows/</code>.</li>
+<li>A different guardrail-file format appeared in one question: a <code>.copilot/hooks.yaml</code> with an event of <code>pre-exec</code> (validate before the command runs; a script exits nonzero to veto, e.g., reject <code>..</code> or absolute paths). This is not a format documented by GitHub Docs, whose hooks are JSON files in <code>.github/hooks/</code> <em>(unverified community info)</em>. Rules: validate <strong>before</strong> execution (<code>post-exec</code> is too late), and the file must be the harness file, never a path under <code>.github/workflows/</code>.</li>
 </ul>
 <h3 id="copilot-cli-autonomy-flags-and-modes">Copilot CLI autonomy flags and modes</h3>
 <div class="table-wrap"><table>
@@ -948,42 +966,42 @@ jobs:
 </thead>
 <tbody><tr>
 <td><code>--allow-tool &#39;read,search&#39;</code></td>
-<td>Pre-approves only those tools: no prompts for safe work; unlisted tools (edit, execute) stay <strong>available but still prompt</strong></td>
+<td>Pre-approves only those tools: no prompts for safe work; unlisted tools (edit, execute) stay <strong>available but still prompt</strong> (Learn&#39;s/exam syntax; the CLI reference&#39;s permission kinds are <code>read</code>, <code>write</code>, <code>shell(...)</code>, <code>url(...)</code>, <code>memory</code>, MCP server names)</td>
 </tr>
 <tr>
 <td><code>--deny-tool &#39;edit,execute&#39;</code></td>
-<td>Removes the tools entirely; they cannot run even with approval, so &quot;remain available but approval-gated&quot; is not met</td>
+<td>Removes the tools entirely; they cannot run even with approval (deny beats allow, even with <code>--allow-all</code>), so &quot;remain available but approval-gated&quot; is not met</td>
 </tr>
 <tr>
 <td><code>--allow-all-tools</code> / <code>--allow-all</code> / <code>--yolo</code></td>
-<td>Pre-approves everything: maximum speed, no approval gate</td>
+<td>Pre-approves everything (<code>--allow-all</code> = <code>--yolo</code> = all tools, paths, and URLs): maximum speed, no approval gate</td>
 </tr>
 <tr>
 <td><code>--autopilot</code></td>
-<td>Keep working without asking</td>
+<td>Keep working until the task is complete without asking</td>
 </tr>
 <tr>
 <td><code>--max-autopilot-continues N</code></td>
-<td>Hard cap on autonomous rounds: the brake against runaway loops</td>
+<td>Hard cap on automatic continuations (default 5): the brake against runaway loops</td>
 </tr>
 <tr>
-<td>Plan mode</td>
-<td>Investigates, writes the plan to <code>plan.md</code>, then <strong>stops</strong>; nothing changes (no branch, PR, or implementation) until you approve</td>
+<td>Plan mode (<code>/plan</code>, <code>--plan</code>)</td>
+<td>Investigates and drafts a plan file for you to review, then <strong>stops</strong>; project files are protected from edits (no branch, PR, or implementation) until you approve</td>
 </tr>
 </tbody></table></div>
 <div class="callout warning"><p>⚠️ <strong>Exam Trap:</strong> <code>copilot --autopilot --yolo --max-autopilot-continues 10</code> prevents runaway loops (cap) and allows all tools (yolo), but offers <strong>no</strong> human intervention points: nothing ever asks. &quot;Review and agree on the approach before changes&quot; = plan mode, never <code>--allow-all</code>.</p></div>
 <h3 id="tokens-credentials-and-where-secrets-live">Tokens, credentials, and where secrets live</h3>
-<div class="code-block">permissions:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">permissions:
   contents: read            # workflow default: read-only
 
 jobs:
   update_artifacts:
     permissions:
       contents: write       # only the job that commits
-      pull-requests: write  # only where a PR is created/approved</div>
+      pull-requests: write  # only where a PR is created/approved</div></div>
 <ul>
 <li>Set a read-only default at workflow top level and widen <strong>per job</strong>. <code>read-all</code> is not the least-privilege default asked for; <code>issues: write</code> is irrelevant unless issues are touched; <code>pull-requests: read</code> cannot create or approve PRs.</li>
-<li><strong>MCP credentials for the cloud agent:</strong> store them as secrets in the Copilot environment with a <code>COPILOT_MCP_</code> name prefix, then reference the variable name from the MCP config. Wrong homes: Actions secrets (<code>${{ secrets.X }}</code>), Codespaces secrets, and any file committed to git (plaintext <code>apiKey</code>, instructions file, agent config) all fail or leak.</li>
+<li><strong>MCP credentials for the cloud agent:</strong> store them as repository- or organization-level <strong>Agents</strong> secrets with a <code>COPILOT_MCP_</code> name prefix (these are passed only to MCP servers), then reference the variable name from the MCP config. Secrets in the old <code>copilot</code> Actions environment were migrated automatically to Agents secrets. Wrong homes: Actions secrets (<code>${{ secrets.X }}</code>), Codespaces secrets, and any file committed to git (plaintext <code>apiKey</code>, instructions file, agent config) all fail or leak.</li>
 <li>Remote MCP over HTTP with a GitHub PAT: <code>type: http</code> plus <code>Authorization: Bearer &lt;token&gt;</code> (read the token from an environment variable, never inline).</li>
 <li><strong>Enforced vs wished scope:</strong> an agent that wandered into other repositories is fixed at the credential layer (a fine-grained PAT limited to the one repository, so other repos fail authentication). A prose instruction is not enforced, a workflow <code>permissions:</code> block scopes <code>GITHUB_TOKEN</code> (not the agent session credential), and a ruleset blocking one bot&#39;s pushes leaves reads open.</li>
 </ul>
@@ -1015,7 +1033,6 @@ jobs:
 <li><strong>Unsafe to delegate:</strong> validating the accuracy of findings that include a security vulnerability, and approving commits (the merge gate). Generating reports, reviewing plan dependencies, and checking that a file exists are safe to delegate.</li>
 </ul>
 <div class="callout tip"><p>🎯 <strong>Exam angle:</strong> Name the runtime that consumes a secret, the moment a hook fires, or the artifact that records intent, then pick the one mechanism built for exactly that. Distractors are usually real features aimed at a neighboring problem.</p></div>
-
 </div>
 <div class="section">
 <h2 id="recap-key-takeaways">Recap: Key Takeaways</h2>
@@ -1033,7 +1050,6 @@ jobs:
 <li>Only Agents secrets reach Copilot cloud agent; Actions secrets stay out of its reach.</li>
 <li>Logs detect, they don&#39;t prevent; watch for governance drift on a weekly/monthly/quarterly cadence.</li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="hands-on-practice">Hands-On Practice</h2>
@@ -1060,7 +1076,6 @@ jobs:
 </ol>
 <p><strong>Optional — Try the deny hook locally.</strong> Add the <a href="#worked-example-a-pretooluse-deny-hook">hook files above</a> to a repo, start Copilot CLI there, and ask it to run <code>git push --force</code>. <strong>Expected result:</strong> the command is denied with the <code>destructive_operation_detected</code> reason.</p>
 <p>Related Learn units: <a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/2-define-risk-based-autonomy" target="_blank" rel="noopener">Define risk-based autonomy</a>, <a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/4-design-human-workflows" target="_blank" rel="noopener">Design human workflows</a>, <a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/6-make-actions-observable-traceable-auditable" target="_blank" rel="noopener">Make actions observable, traceable, and auditable</a>, and <a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/7-maintain-governance-operational-reliability" target="_blank" rel="noopener">Maintain governance and operational reliability</a>.</p>
-
 </div>
 <div class="section">
 <h2 id="practice-questions">Practice Questions</h2>
@@ -1104,10 +1119,34 @@ jobs:
 <li>D. The Actions cache</li>
 </ul>
 <details class="reveal-answer"><summary>Show answer</summary><div class="callout success"><p><strong>✅ Answer:</strong> A — agentic audit events record the action, the initiating user, and the session ID (retained 180 days).</p></div></details>
-<div class="nav-links"><a href="domain-5.html">← D5: Multi-Agent</a><a href="glossary.html">Glossary →</a></div>
+</div>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark this page as done</button></div>
+<div class="pager">
+<a class="pager-prev" href="domain-5.html"><span>← Previous</span><strong>D5 · Multi-Agent</strong></a>
+<a class="pager-next" href="glossary.html"><span>Next →</span><strong>Glossary</strong></a>
 </div>
 </main>
-
 <footer class="site-footer">GH-600 Study Guide (corrected) · Based on official Microsoft Learn modules and GitHub Docs · Not affiliated with GitHub or Microsoft</footer>
+</div>
+<aside class="toc-rail" aria-label="On this page">
+<div class="toc-title">On this page</div><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#1-risk-based-autonomy-and-action-boundaries">1. Risk-Based Autonomy and Action Boundaries</a>
+<a href="#2-github-native-controls-rulesets-checks-codeowners-environments">2. GitHub-Native Controls: Rulesets, Checks, CODEOWNERS, Environments</a>
+<a href="#3-guardrails-layered-defense-in-depth">3. Guardrails: Layered Defense in Depth</a>
+<a href="#4-human-in-the-loop-workflows-for-high-risk-actions">4. Human-in-the-Loop Workflows for High-Risk Actions</a>
+<a href="#5-least-privilege-permissions-for-agent-capabilities">5. Least-Privilege Permissions for Agent Capabilities</a>
+<a href="#6-observability-traceability-and-auditability">6. Observability, Traceability, and Auditability</a>
+<a href="#7-maintaining-governance-over-time">7. Maintaining Governance Over Time</a>
+<a href="#8-copilot-cloud-agent-built-in-protections-and-accountability">8. Copilot Cloud Agent Built-In Protections and Accountability</a>
+<a href="#9-domain-6-key-takeaways">9. Domain 6 Key Takeaways</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav>
+</aside>
+</div>
+<div class="scrim"></div>
+<script src="site.js"></script>
 </body>
 </html>

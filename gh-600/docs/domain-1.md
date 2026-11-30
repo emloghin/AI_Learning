@@ -252,7 +252,7 @@ What each part does:
 - **Expected output** says exactly what the reviewer will receive.
 - **Success criteria** are checkboxes a reviewer (or a workflow) can verify — "passes 20 times in a row" targets the real problem (flakiness), not just "passes once".
 
-**Step 2 — Delegate.** Assign the issue to Copilot cloud agent. Cloud agent work can be started from an issue, a pull request, the agents panel, or a Copilot Chat conversation ([Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)).
+**Step 2 — Delegate.** Assign the issue to Copilot cloud agent. Copilot work on GitHub can also be started from the Copilot panel in an issue, pull request, or file, the repository's **Agents** tab or panel, your Copilot home page (github.com/copilot), or your dashboard ([Docs](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)).
 
 **Step 3 — Plan.** The agent writes its plan into the PR description (see the structured plan example in section 4).
 
@@ -447,7 +447,7 @@ jobs:
           echo "- No breaking changes expected" >> plan.md
           echo "- All new code covered by tests" >> plan.md
       - name: Upload plan as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agent-plan
           path: plan.md
@@ -479,9 +479,9 @@ jobs:
       actions: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Download approved plan from the triggering run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: agent-plan
           run-id: ${{ github.event.workflow_run.id }}
@@ -493,7 +493,7 @@ jobs:
           echo '# Validator module' > src/utils/validator.py
           echo 'Execution complete'
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: agent-execution-${{ github.run_id }}
           title: 'Agent: Implement validator module'
@@ -507,7 +507,7 @@ jobs:
 - `actions/download-artifact` with `run-id` — fetches the exact plan that was produced (and reviewed) in the planning run.
 - `peter-evans/create-pull-request` — commits the changes to a new branch and opens a PR whose body is the plan, so review still happens before merge.
 
-> **🧠 Teaching Tip:** Remember the slogan: *"Plan is reviewable intent; execution changes state."* For high-risk work, an answer that combines planning and execution with no human validation before code is generated is wrong. For low-risk work, plan + execution in one PR is acceptable — as long as required checks and reviews still gate the merge.
+> **💡 Teaching Tip:** Remember the slogan: *"Plan is reviewable intent; execution changes state."* For high-risk work, an answer that combines planning and execution with no human validation before code is generated is wrong. For low-risk work, plan + execution in one PR is acceptable — as long as required checks and reviews still gate the merge.
 
 ## 5. Autonomy Levels
 
@@ -675,12 +675,12 @@ Enforcement only happens when the controls are turned on (typically an admin tas
 
 ### Built-in Approval Gates for Copilot Cloud Agent
 
-Copilot cloud agent ships with gates that prevent its work from taking effect until a human checks it ([risks and mitigations](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations)):
+Copilot cloud agent ships with gates that prevent its work from taking effect until a human checks it ([risks and mitigations](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)):
 
 - Only users with **write access** can trigger it; comments from users without write access are never shown to the agent.
 - Its PRs must be reviewed and merged by a human. It **can't mark its PR "Ready for review", approve, or merge**.
 - The user who asked Copilot to create the PR **can't approve it**, preserving "Required approvals".
-- When a PR isn't attributed to a person (Copilot's own app identity), **one more approval** is required if the repo already requires at least one — on by default in rulesets (admins can turn it off), always applied in branch protection.
+- When a PR isn't attributed to a person (Copilot's own app identity), **one more approval** is required if the repo already requires at least one — on by default in rulesets (admins can turn it off; the ruleset setting is in public preview), always applied in branch protection.
 - **GitHub Actions workflows don't run** on its changes until a user with write access clicks **Approve and run workflows** (you can optionally allow them to run automatically).
 - It's subject to the repository's branch protections and required checks.
 
@@ -782,7 +782,7 @@ infra/** @platform-team
 
 Repository **rulesets** enforce fine-grained policies — for example, requiring approvals from specific teams when certain paths change (the *Required reviewers* setting, up to 15 teams with per-team approval counts), requiring Code Owner review, required status checks, code scanning results, or restricting file paths. **Environment protection rules** gate jobs that reference an environment: *required reviewers* (manual approval, optionally preventing self-review), a *wait timer* (1–43,200 minutes) for cool-down periods, and deployment branch/tag restrictions — ensuring an agent can't promote a build without a human saying "go." Environment secrets are only released to the job after approval.
 
-> **🔑 Exam Tip:** You'll be asked to choose the right governance mechanism for a scenario. "Prevent direct pushes to main" → **branch protection rule / ruleset**. "Require specific reviewers for security files" → **CODEOWNERS** (+ require Code Owner review) or ruleset *required reviewers*. "Require manual approval before production deploy" → **environment** with required reviewers. "Delay a deployment by N hours" → environment **wait timer**. Know the difference.
+> **💡 Exam Tip:** You'll be asked to choose the right governance mechanism for a scenario. "Prevent direct pushes to main" → **branch protection rule / ruleset**. "Require specific reviewers for security files" → **CODEOWNERS** (+ require Code Owner review) or ruleset *required reviewers*. "Require manual approval before production deploy" → **environment** with required reviewers. "Delay a deployment by N hours" → environment **wait timer**. Know the difference.
 
 ## 8. Reliable Workflows
 
@@ -909,7 +909,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm test
 ```
 
@@ -993,7 +993,7 @@ The [Foundations module](https://learn.microsoft.com/en-us/training/modules/foun
 
 The wider trail can include code scanning uploads (SARIF) and alerts, secret scanning alerts and push protection events, and organization audit log events (availability depends on org/enterprise configuration).
 
-Copilot cloud agent produces these in standard tooling by design ([Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations)):
+Copilot cloud agent produces these in standard tooling by design ([Docs](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)):
 
 - Commits are **authored by Copilot with the requesting developer as co-author**.
 - Commits are **signed** and show as "Verified".
@@ -1057,7 +1057,7 @@ steps:
       # ✅ Safe: pass the key only to the tool that needs it
 
   - name: Install SSH key securely
-    uses: webfactory/ssh-agent@v0.9.0
+    uses: webfactory/ssh-agent@v0.10.0
     with:
       ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 ```
@@ -1131,7 +1131,7 @@ echo '{"permissionDecision":"allow"}'
 - If the tool edits or creates a file outside `src/` or `tests/`, the script prints a `deny` decision with a reason the agent (and the log) will see.
 - Otherwise it prints `allow`. This is how "limit changes to src/ and tests/" becomes enforcement rather than a request.
 
-Notes for Copilot cloud agent: hooks run in an ephemeral Linux sandbox (only `bash`/`command` entries honored, files written by hooks are discarded at job end), outbound network is restricted by the agent firewall (a Slack/webhook call needs an allow rule), and `${{ secrets.* }}` Actions expressions are **not** evaluated in hook files.
+Notes for Copilot cloud agent ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)): hooks run in an ephemeral Linux sandbox (only the `bash`/`command` field of command hooks is honored, `powershell` is ignored; files written by hooks are discarded at job end — send output through an `http` hook entry to keep it), a `preToolUse` decision of `"ask"` is treated as `"deny"`, outbound network is restricted by the agent firewall (a Slack/webhook call needs an allow rule), and `${{ secrets.* }}` Actions expressions are **not** evaluated in hook files.
 
 ### Reliability Patterns
 
@@ -1196,7 +1196,7 @@ Exact names, flags and decision rules that the practice questions hinge on. Each
 
 Durable evidence for reviewers uses three lenses: **artifacts** (`actions/upload-artifact` + `retention-days`) persist files after the run; the **PR body and timeline** narrate decisions; **View session** is the live stream. Assigning an issue, approving workflows or mentioning `@copilot` start, gate or steer work — none of them records anything.
 
-Live-stream one task from a terminal: `gh agent-task view <id> --log --follow`. `--jq` only queries a static JSON snapshot; `gh agent-task list` (with `--status` or `--web`) enumerates tasks and never streams a log.
+Live-stream one task from a terminal: `gh agent-task view <id> --log --follow`. `--jq` only queries a static JSON snapshot; `gh agent-task list` (with `--limit`, `--json` or `--web`) enumerates tasks and never streams a log ([gh manual](https://cli.github.com/manual/gh_agent-task_list)).
 
 ### Task quality, instructions and context
 
@@ -1213,15 +1213,15 @@ Live-stream one task from a terminal: `gh agent-task view <id> --log --follow`. 
 | Review and agree on an approach before any change | **Plan mode** — investigates, writes `plan.md`, then **stops** until you approve | `--allow-all` (skips approvals), `--agent=Task` (just a persona), `/compact` |
 | Context window nearly full, keep progress | `/compact` (summarizes, keeps conclusions) | `/clear` discards history; `/context` only shows what is loaded; `/yolo` is auto-approval |
 | Check token / usage consumption | `/usage` | `/context` (scope), `/diff` (changes), `/compact` |
-| Pre-approve only low-risk tools, keep high-risk ones available but gated | `--allow-tool 'read,search'` | `--allow-all-tools` (approves edit/execute too); `--deny-tool` removes tools entirely (not "available but gated"); no flag = prompts for everything |
+| Pre-approve only low-risk tools, keep high-risk ones available but gated | `--allow-tool='read'` (patterns are `Kind(argument)`; kinds are `read`, `write`, `shell`, `url`, `memory`, or an MCP server name — [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)) | `--allow-all-tools` (approves edit/execute too); `--deny-tool` removes tools entirely (not "available but gated"); no flag = prompts for everything |
 | Unattended run with a loop brake | `--autopilot --yolo --max-autopilot-continues 10` | This combination has **no** human checkpoints: it prevents runaway loops and allows all tools, but not targeted human intervention |
 
 ### Hooks and diagnosing failures
 
-- Command only when an execution **fails** → `errorOccurred`. `postToolUse` fires after every call, `sessionEnd` once regardless of outcome, `agentStop` is about stopping, not errors.
-- Auto-allow safe Bash, block `sudo`, `rm -rf /`, `curl … | bash` → a **`preToolUse`** hook returning `permissionDecision: "deny"` (files in `.github/hooks/*.json`). `userPromptSubmitted` only sees prompts (a nonzero exit kills the session), `sessionStart` is a banner, `.gitignore` enforces nothing.
+- Command only when an execution **fails** → `errorOccurred`. `postToolUse` fires after every *successful* tool call (failed calls fire `postToolUseFailure`), `sessionEnd` once regardless of outcome, `agentStop` is about stopping, not errors.
+- Auto-allow safe Bash, block `sudo`, `rm -rf /`, `curl … | bash` → a **`preToolUse`** hook returning `permissionDecision: "deny"` (files in `.github/hooks/*.json`). `userPromptSubmitted` only sees prompts (output from config-file hooks is dropped; it can't deny tool calls), `sessionStart` is a banner, `.gitignore` enforces nothing.
 - A live stream that breaks exactly at a tool call, before any result → a `preToolUse` hook denial (not `postToolUse`, an app-install policy, or a firewall, which looks like network errors).
-- Validate each generated shell command *before* it runs in the CLI harness YAML: `event: pre-exec` with the config in `.copilot/hooks.yaml` (not `post-exec`, not a path under `.github/workflows/`).
+- Validate each generated shell command *before* it runs in the CLI harness YAML: `event: pre-exec` with the config in `.copilot/hooks.yaml` (not `post-exec`, not a path under `.github/workflows/`). *(Unverified community info: this YAML harness appears only in practice questions. In GitHub Docs, Copilot CLI hooks are JSON (`"version": 1`) in `.github/hooks/*.json` or `~/.copilot/hooks/`, and the "before the command runs" event is `preToolUse` — [hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference).)*
 
 ```yaml
 hooks:
@@ -1242,9 +1242,9 @@ cli:
 |---|---|
 | Workflow runs | Actions secrets (`${{ secrets.NAME }}`) |
 | Codespaces | Codespaces secrets |
-| **Copilot coding agent and its MCP servers** | **Copilot environment** secrets; for MCP use the `COPILOT_MCP_` name prefix and reference the variable *name* from the MCP config (never a plaintext `apiKey` in the repo) |
+| **Copilot cloud agent (formerly coding agent) and its MCP servers** | **Agents** secrets/variables (repo or org level; secrets formerly in the `copilot` environment were migrated automatically); for MCP use the `COPILOT_MCP_` name prefix (those are only exposed to MCP servers) and reference the variable *name* from the MCP config (never a plaintext `apiKey` in the repo) — [Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables) |
 
-- Agent needs a token without access to Actions secrets/variables and without plaintext → **Copilot environment secret**. Files in git (instructions, agent config, JSON) are readable by every repo reader.
+- Agent needs a token without access to Actions secrets/variables and without plaintext → **Agents secret** (older questions call it a "Copilot environment secret"). Files in git (instructions, agent config, JSON) are readable by every repo reader.
 - Agent touched repos outside its intended scope → scope the **credential**: a fine-grained PAT limited to that one repository fails at authentication elsewhere. A prose "do not access X" instruction is guidance, a workflow `permissions` block scopes `GITHUB_TOKEN` (a different credential), and a bot-push ruleset blocks only pushes.
 - Least-privilege token layout: top-level `permissions: contents: read`, then `contents: write` only on the job that commits and `pull-requests: write` only where PRs are created/approved. `read-all` as a default and `issues: write` are not the answer.
 
@@ -1285,12 +1285,12 @@ jobs:
 - **Planner agent that must not touch anything**: `tools: [search, read, fetch]` (no `edit`, `execute`, `commit`, `push`, `publish`); handoff `send: false` (default) keeps the transition a button a human clicks after approving the plan; `send: true` auto-submits immediately.
 - **Autonomy for production secrets + compliance** → human-in-the-loop with required manual approvals for production (read-only can't deploy, non-prod-only excludes the target, fully autonomous breaks compliance).
 - **Unsafe to delegate to the agent**: validating the accuracy of security-relevant findings (e.g. an assessment with a vulnerability) and approving commits (the merge gate). Generating reports, reviewing plan dependencies and file-existence checks are safe to delegate.
-- **Modernization artifacts** (under `.github/upgrades/{scenario}`): `assessment.md` = pre-upgrade analysis (breaking changes), `plan.md` = strategy, `tasks.md` = live per-step status including build/test validation. To check each step and test result, read `tasks.md`.
+- **Modernization artifacts** (GitHub Copilot upgrade agent, under `.github/upgrades/{scenarioId}`): `assessment.md` = pre-upgrade analysis (breaking changes), `upgrade-options.md` = confirmed decisions, `plan.md` = strategy, `tasks.md` = live per-step status including build/test validation. To check each step and test result, read `tasks.md` ([Learn](https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview)).
 
 ### Audit, retention and automated evaluation
 
 - **Who deleted an artifact, and when** → audit log event `artifact.destroy` (search filter `action:artifact.destroy`). `repo:` filters by repository, `action:workflows.run` matches run events, `checks.delete_logs` is a different event family, `operation:remove` is not a valid filter, and PR text or merge history never records deletions.
-- **Keep agent-action logs for two years** → **audit log streaming** to your own sink (e.g. Azure Event Hubs); GitHub's own history is short and has no multi-year retention setting. "Enable Git events" only chooses what is recorded.
+- **Keep agent-action logs for two years** → **audit log streaming** to your own sink (e.g. Azure Event Hubs); GitHub's own audit log keeps only the last 180 days ([Docs](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)) and has no multi-year retention setting. "Enable Git events" only chooses what is recorded.
 - **Built-in automated evaluation signals** on an agent PR: **secret scanning** (hardcoded keys/tokens) and **CodeQL** (vulnerabilities). Repo CI lint, Copilot review comments and time-to-merge dashboards are not built-in scanner signals.
 
 > ⚠️ **Exam trap pattern:** every wrong option usually drops exactly one requirement (concurrency, isolation, gate, or retention). Underline each requirement in the stem, then eliminate the option that sacrifices one. Also ask "enforced or merely guided?" and "which runtime consumes this credential?" before choosing.
@@ -1326,7 +1326,7 @@ Use a personal repository you own (a new empty repo with a README is fine). Some
 **Exercise 2 — A planner that can't edit**
 
 1. Create `.github/agents/planner.agent.md` with the read-only planner profile from section 4. Leave out the first `<!-- ... -->` line: the file must start with `---` for the frontmatter to be read.
-2. In VS Code, open the repository, open Copilot Chat, and pick **planner** from the agent dropdown (VS Code detects agents in `.github/agents`; [VS Code docs](https://code.visualstudio.com/docs/copilot/customization/custom-agents)).
+2. In VS Code, open the repository, open Copilot Chat, and pick **planner** from the agent dropdown (VS Code detects agents in `.github/agents`; [VS Code docs](https://code.visualstudio.com/docs/agent-customization/custom-agents)).
 3. Ask: "Plan how to add a CONTRIBUTING.md file, then create it."
 
 *Expected result:* you get a plan under the fixed headings, but no file is created, because the agent has no `edit` tool. Add `"edit"` to `tools`, retry, and notice the difference — then remove it again.

@@ -287,7 +287,7 @@ Now we come to one of the most **memorization-heavy** parts of the exam. A set o
 | File path | Purpose |
 |---|---|
 | `.github/hooks/*.json` | **Agent lifecycle hooks** (Copilot CLI and Copilot cloud agent). JSON files (`"version": 1`) that run commands at lifecycle events such as `sessionStart`, `sessionEnd`, `userPromptSubmitted`, `preToolUse`, `postToolUse`, `postToolUseFailure`, `agentStop`, `subagentStart`/`subagentStop`, and `errorOccurred`. `preToolUse` can allow, deny, or modify a tool call. |
-| `.github/workflows/copilot-setup-steps.yml` | **Copilot cloud agent environment setup.** A special Actions workflow that must contain a single job named `copilot-setup-steps`. Its steps run in the agent's ephemeral GitHub Actions environment **before Copilot cloud agent starts working** (preinstall tools/dependencies, pick larger or self-hosted runners). Only `steps`, `permissions`, `runs-on`, `services`, `snapshot`, and `timeout-minutes` (max 59) are honored, and the file must be on the default branch. Copilot gets its own token. This file isn't a reusable step for your own CI workflows. |
+| `.github/workflows/copilot-setup-steps.yml` | **Copilot cloud agent environment setup.** A special Actions workflow that must contain a single job named `copilot-setup-steps`. It applies only when the session runs on GitHub Actions, not in a cloud sandbox. Its steps run in the agent's ephemeral Actions environment **before Copilot cloud agent starts working** (preinstall tools/dependencies, pick larger or self-hosted runners). Only `steps`, `permissions`, `runs-on`, `services`, `snapshot`, and `timeout-minutes` (max 59) are honored, and the file must be on the default branch. Copilot gets its own token. This file isn't a reusable step for your own CI workflows. |
 
 ### Group 4: MCP Configuration (How the Agent Connects to Servers)
 
@@ -400,7 +400,7 @@ An **allow list** decides which MCP servers are permitted. It's configured at **
 - **MCP Registry URL:** your registry's base URL
 - **Restrict MCP access to registry servers:** **Allow all** (any server) or **Registry only** (only servers in the registry; local servers must also be listed, with exactly matching IDs)
 
-Copilot CLI enforces the enterprise allow list fail-closed (it blocks non-default servers if the policy can't be verified). Built-in default servers are exempt. Just like tools, MCP servers follow the principle of least privilege.
+Beyond the Learn content, GitHub Docs note that registry-based **Registry only** enforcement is in **public preview**, matches servers by name/ID only, and can be bypassed by editing local config files. With multiple seats, enterprise policy beats org policy and Registry only beats Allow all ([Docs](https://docs.github.com/en/copilot/reference/enterprise-administrators/mcp-private-registry-enforcement)). For stricter control, GitHub recommends an **enterprise allowlist/denylist** in the enterprise `managed-settings.json` (`allowedMcpServers` / `deniedMcpServers`). It matches by name, URL or stdio command, users can't override it, and it doesn't apply to MCP servers defined in custom agent profiles. A malformed list is treated as an empty allowlist, which blocks everything except built-in default servers ([Docs](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist)). For the exam, the Learn answer stays **Registry only**. Just like tools, MCP servers follow the principle of least privilege.
 
 Allow list enforcement is tied to the **Copilot seat that governs the user**, and a newly selected policy **applies immediately** to all developers. Remember the division of labor: the **server** exposes tools, the **registry** makes approved servers discoverable, the **allow list** decides which servers are permitted.
 
@@ -463,7 +463,7 @@ jobs:
   agent-review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Copilot CLI
         run: npm install -g @github/copilot
@@ -539,7 +539,7 @@ Where and how an agent runs matters enormously for security and governance. Exec
 
 Agents always operate within a repository. They can read and modify code only in that repository and interact with its issues, pull requests, and workflows. They **don't have access to other repositories** unless explicitly granted (for example, a wider-scoped token for the GitHub MCP server). For Copilot cloud agent, you enable and configure this boundary at **Settings → Copilot → Cloud agent**. Custom agents then refine *what* the agent can do inside that boundary through `tools` and their instructions.
 
-GitHub Docs list the hard limits for cloud agent ([about cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)): it can only change the **one repository** the task was started in, works on **one branch at a time** and opens **one PR per task**, and each session has a **maximum of 59 minutes** — so break big jobs into smaller tasks.
+GitHub Docs list the hard limits for cloud agent ([about cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)): it works on **one branch at a time** and opens **one PR per task**. On **GitHub Actions** it can only change the **one repository** the task was started in (cloud sandbox sessions can work across multiple repositories), and each session has a **maximum of 59 minutes**, so break big jobs into smaller tasks.
 
 ### Branch-Based Scope
 
@@ -577,9 +577,9 @@ This is generally the **safest** execution context for autonomous work, because 
 
 ### Environment-Specific Constraints
 
-Copilot cloud agent runs in an ephemeral, GitHub Actions-powered environment. You adapt it to your environment's constraints in three places.
+Copilot cloud agent sessions run in an ephemeral environment: a GitHub-hosted **cloud sandbox** (the default where you can choose), a **GitHub Actions** runner, or a custom environment ([Docs](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes)). You adapt it to your environment's constraints in three places.
 
-**1. Setup steps** (`.github/workflows/copilot-setup-steps.yml`, [Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment)):
+**1. Setup steps** (`.github/workflows/copilot-setup-steps.yml`, [Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment)). These apply **only when the session runs on GitHub Actions**, so pick Actions when delegating if you need them:
 
 - Deterministically **preinstall tools and dependencies**, especially private ones Copilot can't discover by trial and error.
 - Switch `runs-on` to **larger runners** (more CPU/memory/disk, Azure private networking) or **self-hosted runners** (access to internal resources; GitHub recommends ephemeral single-use runners, e.g. via ARC).
@@ -589,13 +589,13 @@ Copilot cloud agent runs in an ephemeral, GitHub Actions-powered environment. Yo
 - If a setup step exits non-zero, Copilot **skips the remaining setup steps and starts working anyway** with the current environment. Any `fetch-depth` you set on checkout is overridden.
 - Copilot code review reuses this file by default, or you can give it its own `copilot-code-review.yml`.
 
-**2. Firewall** (Settings → Copilot → **Internet access**, [Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/customize-the-agent-firewall)):
+**2. Firewall** (Settings → Copilot → **Internet access**, [Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall)):
 
 - On by default to limit data exfiltration. GitHub hosts Copilot needs are always allowed, and a **recommended allowlist** (OS package repos, container registries, language package registries, certificate authorities, Playwright browser hosts) is on by default.
 - Org settings: *Enable firewall* and *Recommended allowlist* are **Enabled / Disabled / Let repositories decide** (default); *Allow repository custom rules* is Enabled by default. Org custom rules apply to all repos and can't be deleted at repo level; org and repo rules combine.
 - Custom rules: a **domain** allows that domain and its subdomains; a **URL** allows only that scheme, host, and path (plus descendant paths).
 - A blocked request adds a warning (blocked address + command) to the PR body or a comment.
-- Limits: applies only to processes the agent starts through its Bash tool, **not to MCP server processes or setup steps**, and only inside the GitHub Actions appliance. It isn't compatible with **self-hosted runners** (you must disable it) or **Windows**; use your own network controls there.
+- Limits: applies only to processes the agent starts through its Bash tool, **not to MCP server processes or setup steps**, and it only operates inside the agent's environment (Actions runner or cloud sandbox). In cloud sandboxes it also covers the built-in Playwright MCP server and its browsers. It isn't compatible with **self-hosted runners** (you must disable it) or **Windows**; use your own network controls there.
 
 **3. Secrets and variables:** MCP and environment secrets for the cloud agent are **Agents secrets/variables** (MCP ones prefixed `COPILOT_MCP_`), not inherited Actions secrets. For deployments, **environments** add approvals, restrict secrets, and control targets.
 
@@ -704,7 +704,7 @@ For Copilot cloud agent ([Docs](https://docs.github.com/en/copilot/concepts/agen
 
 - Commits are authored by Copilot with the **requesting developer as co-author**, and are **signed** ("Verified").
 - Each commit message **links to the session log**; session logs and **audit log events** are available to administrators.
-- Work started by an **automation** is attributed to the user who created the automation (who then can't approve it).
+- Work started by a **personal automation** is attributed to the user who created it (who then can't approve the PR). **Shared automations** are attributed to Copilot and need an additional review ([Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations)).
 
 Accountability stays with people: the agent prepares changes, but humans review and finalize them.
 
@@ -801,7 +801,7 @@ This repository ruleset protects the default branch:
 - `non_fast_forward` blocks force pushes; `deletion` blocks deleting the branch.
 - `pull_request` — changes need a PR with one approval, Code Owner review, and approval of the latest push; new pushes dismiss stale approvals.
 
-> **⚠️ Common mistake:** Adding rules that Copilot can't satisfy and then wondering why the agent is blocked. If a ruleset or branch protection rule is incompatible with cloud agent (for example, one that only allows specific commit authors), access to the agent is blocked; with rulesets, an admin can add Copilot as a **bypass actor** ([Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)).
+> **⚠️ Common mistake:** Adding rules that Copilot can't satisfy and then wondering why the agent is blocked. A ruleset or branch protection rule can prevent Copilot from creating or updating pull requests; with rulesets, an admin can add Copilot as a **bypass actor** ([Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)).
 
 > **⚠️ Exam Critical: Autonomy Levels.** A useful mnemonic maps autonomy to tool permissions (unverified community info, not an official GitHub taxonomy). **read/search** = advisory only, **edit** = can change files but not run them, **execute** = can run commands and make changes, **agent** = can delegate to other agents. Branch and PR creation isn't controlled by the custom agent's `tools` list. In **Copilot cloud agent** the platform creates the branch and the PR. When you run the CLI yourself, the agent needs **execute** (git/`gh`) plus a token with `contents: write` / `pull-requests: write`.
 
@@ -868,7 +868,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
       - run: npm ci
       - run: npm install -g @github/copilot
@@ -953,7 +953,7 @@ Facts the practice questions lean on, grouped by topic. Each row gives the rule 
 | Listed subagent still never runs while its siblings do | The subagent's own frontmatter has `disable-model-invocation: true`. | `user-invocable: false` only hides it from *humans*; it does not stop the model calling it. |
 | Handoff to the implementer only after plan approval | `send: false` (default): a button the human clicks. `send: true` auto-submits the prompt. | `send: true` on a planner makes implementation start by itself. |
 | Handoff target resolves how? | `agent:` is the target's identifier = the **file-name stem** (`implementer` → `implementer.agent.md`); `model:` takes the qualified form, e.g. `GPT-5.2 (copilot)`. | Using the `name:` display value (e.g. `code-review`) when the file is `review.agent.md`: it matches no file. |
-| Which agents does VS Code show? | Workspace agents come from the **checked-out branch** (`.github/agents/*.agent.md`): switch to a branch without the file and it disappears. A profile agent with `user-invokable: false` is hidden and overrides nothing. | Assuming agents follow you across branches. |
+| Which agents does VS Code show? | Workspace agents come from the **checked-out branch** (`.github/agents/*.agent.md`): switch to a branch without the file and it disappears. A profile agent with `user-invocable: false` (GitHub Docs spelling; practice exams write `user-invokable`) is hidden and overrides nothing. | Assuming agents follow you across branches. |
 
 ```markdown
 ---
@@ -983,7 +983,7 @@ handoffs:
 | Agree on an approach before any change | **Plan mode**. It writes the plan to `plan.md` and stops; nothing is implemented, branched or opened as a PR until you approve. | `--allow-all` (removes approvals), `--agent=Task` (only picks an agent), `/compact`. |
 | Context window nearly full, keep progress | `/compact` (summarize and continue) | `/clear` discards history; `/context` only shows what is loaded; `/yolo` only auto-approves. |
 | See token consumption | `/usage` | `/context`, `/diff`, `/compact`. |
-| Fast for reads, gated for writes (agent has edit+execute) | `--allow-tool 'read,search'`; unlisted tools stay available but prompt. | `--allow-all-tools` (pre-approves edit/execute), `--deny-tool` (removes access instead of gating). |
+| Fast for reads, gated for writes (agent has edit+execute) | `--allow-tool 'read,search'` *(practice-exam wording; documented permission kinds are `read`, `write`, `shell`, `url`, `memory` and MCP server names, with no `search` kind)*; unlisted tools stay available but prompt. | `--allow-all-tools` (pre-approves edit/execute), `--deny-tool` (removes access instead of gating). |
 | Unattended run with a runaway guard | `--autopilot --yolo --max-autopilot-continues 10`: the cap stops endless loops and `--yolo` approves every tool, but there is **no** human checkpoint. | Assuming the combination allows targeted human intervention. |
 
 #### Hook events: match event to need
@@ -1021,7 +1021,7 @@ handoffs:
 - **Built-in agent scanners:** secret scanning (hardcoded keys/tokens) and CodeQL. Your CI lint and Copilot review comments are not built-in signals.
 - **Autonomy level for production secrets / compliance:** human-in-the-loop with required manual approvals for production. Humans must validate security findings and approve commits; generating reports and analyzing dependencies is safe to delegate.
 - **Audit trail:** who deleted an artifact = audit-log event `action:artifact.destroy`. GitHub does not offer a 2-year retention setting; to keep agent-action logs that long, **stream the audit log** to your own sink (e.g. Azure Event Hubs).
-- **Copilot Memory lifecycle:** entries are deleted manually or automatically after **28 days unused**; citations are re-validated against the current branch before use and stale ones are ignored. Archiving, deleting code or merging PRs does not delete them.
+- **Copilot Memory lifecycle:** entries are deleted manually or expire automatically — **90 days without reinforcement** by default in current docs (exam items written against older docs say **28 days unused**; see [Domain 3](domain-3.md#retention-and-expiry)); citations are re-validated against the current branch before use and stale ones are ignored. Archiving, deleting code or merging PRs does not delete them.
 - **Concurrent agents:** separate branches plus a required overlap-detecting status check. A single concurrency group would serialize them; read-only tools would cripple them.
 - **Repo-wide Copilot code review guidance:** `.github/copilot-instructions.md`. `.github/instructions/*.instructions.md` is path-scoped (`applyTo`), agent profiles scope one agent, the PR template is for humans.
 - **App-modernization files** (under `.github/upgrades/<scenario>`): `assessment.md` (analysis, breaking changes) → `plan.md` (strategy) → `tasks.md` (live per-step status; the file to check step and test results; the official answer key was inconsistent on this one).

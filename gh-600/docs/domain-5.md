@@ -143,7 +143,7 @@ Triggers that keep coordination visible: `schedule` for periodic work, `pull_req
 
 - **VS Code handoffs** ([Learn](https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery)): the parent profile lists allowed subagents in `agents: [...]`; each `handoffs` entry has a `label` and target `agent`, and can auto-submit a prompt (`send: true`) or set a `model`. Handoffs resolve to a subagent by its `name` attribute or by matching filename.
 - **Invocation flags** ([GitHub Docs](https://docs.github.com/en/copilot/reference/custom-agents-configuration)): `disable-model-invocation: true` stops Copilot from picking the agent automatically (Learn: it then can't be invoked as a subagent, a common orchestration failure); `user-invocable: false` hides it from manual selection so it can only be reached programmatically. `infer` is retired.
-- **Copilot CLI `/fleet`** ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet)): the main agent splits a plan into independent subtasks and acts as orchestrator, running subagents in parallel where dependencies allow. Each subagent has **its own context window**, uses a low-cost model by default (unless the prompt or the custom agent profile names a model), and may pick a matching custom agent — or you force one with `@CUSTOM-AGENT-NAME`. Monitor subtasks with `/tasks` (Enter = details, `x` = kill). `--fleet` is the command-line equivalent (works with `-p`, `-i`, or piped input; not with `--acp`). `/fleet` and autopilot are separate features that are often combined.
+- **Copilot CLI `/fleet`** ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents), [how-to](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion)): the main agent splits a plan into independent subtasks and acts as orchestrator, running subagents in parallel where dependencies allow. Each subagent has **its own context window** (and, per earlier docs, uses a low-cost model by default unless a model is named — *(unverified community info)*), and Copilot may pick a matching custom agent based on its description — or you name one with `@CUSTOM-AGENT-NAME`. Monitor subtasks with `/tasks` (Enter = details, `x` = kill, `r` = remove finished). `--fleet` is the command-line equivalent (works with `-p`, `-i`, or piped input; not with `--acp`). `/fleet` and autopilot are separate features that are often combined.
 
 > **⚠️ Exam Trap:** `/fleet` only helps when work decomposes into **independent** subtasks; an inherently sequential request gains nothing, and because each subagent calls the model independently, fleet mode can consume **more** GitHub AI Credits.
 
@@ -200,14 +200,14 @@ jobs:
     outputs:
       risk: ${{ steps.plan.outputs.risk }}  # machine-readable value for later jobs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: plan
         run: |
           ./scripts/run-agent.sh planner "${{ github.event.issue.number }}" > plan.json
           RISK=$(jq -r .risk plan.json)
           case "$RISK" in low|medium|high|critical) ;; *) echo "::error::invalid risk '$RISK'"; exit 1 ;; esac
           echo "risk=$RISK" >> "$GITHUB_OUTPUT"   # validated before anyone else uses it
-      - uses: actions/upload-artifact@v4    # the plan becomes evidence and the handoff to the next agents
+      - uses: actions/upload-artifact@v7    # the plan becomes evidence and the handoff to the next agents
         with:
           name: plan
           path: plan.json
@@ -228,8 +228,8 @@ jobs:
     env:
       BRANCH: agent/${{ matrix.role }}/issue-${{ github.event.issue.number }}  # branch isolation
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4  # both agents start from the same plan
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8  # both agents start from the same plan
         with:
           name: plan
       - run: |
@@ -254,7 +254,7 @@ jobs:
       RISK: ${{ needs.plan.outputs.risk }}  # passed via env, never pasted into the script text
       GH_TOKEN: ${{ github.token }}         # lets the gh CLI use this job's token
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0                    # full history so the agent branches can be merged
       - name: Merge agent branches (merge validation check)
@@ -266,7 +266,7 @@ jobs:
           git merge --no-ff "origin/agent/test-writer/issue-$N"   # stops here on a textual conflict
       - run: ./scripts/test.sh              # catches semantic conflicts: clean merge, broken behavior
       - run: ./scripts/run-agent.sh reviewer > review.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: review
           path: review.md
@@ -293,7 +293,7 @@ What the important lines do:
 | `RISK` via `env:` | Agent output is untrusted text; inserting `${{ … }}` straight into a `run:` script invites script injection. |
 | `gh pr create` | One reviewable PR with the reviewer's report as the body. The human approval and merge happen outside the workflow, enforced by the ruleset. |
 
-For `gh pr create` to work with `GITHUB_TOKEN`, the repository (or organization) setting **Allow GitHub Actions to create and approve pull requests** must be enabled ([Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests)). What happens when the two agents collide is walked through in [Worked Example: Two Agents Edit the Same File](#worked-example-two-agents-edit-the-same-file), and what happens when one fails in [Worked Example: A Failed Agent and Its Recovery](#worked-example-a-failed-agent-and-its-recovery).
+For `gh pr create` to work with `GITHUB_TOKEN`, the repository (or organization) setting **Allow GitHub Actions to create and approve pull requests** must be enabled ([Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests)). A PR opened with `GITHUB_TOKEN` starts its `pull_request` CI runs in an **approval-required** state (a user with write access clicks **Approve workflows to run**), so required checks don't run until a human approves; use a GitHub App installation token or a PAT if they must start automatically ([Triggering a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)). What happens when the two agents collide is walked through in [Worked Example: Two Agents Edit the Same File](#worked-example-two-agents-edit-the-same-file), and what happens when one fails in [Worked Example: A Failed Agent and Its Recovery](#worked-example-a-failed-agent-and-its-recovery).
 
 > **⚠️ Common mistake:** Letting the reviewer agent merge to `main` itself "because it already reviewed". An agent review is evidence, not acceptance — Learn's rule is *agents propose; humans and policy accept*, and Copilot cloud agent can't approve or merge its own PRs anyway.
 
@@ -335,7 +335,7 @@ GitHub Actions **concurrency groups** ensure that at most one run (plus one pend
 
 - **Implement via:** `concurrency:` key in workflow YAML with a group name. Learn recommends `group: ${{ github.workflow }}-${{ github.ref }}` — using only `${{ github.ref }}` makes concurrency global to the branch and can block unrelated workflows.
 - **Best practice:** Use `cancel-in-progress: true` to cancel older runs when a new one starts
-- **Exam tip:** Concurrency groups prevent race conditions across runs. Job-level `concurrency` applies only within a workflow run, and `strategy.matrix` controls intra-run parallelism, not parallelism across triggers or agent sessions.
+- **Exam tip:** Concurrency groups prevent race conditions across runs. Learn states that job-level `concurrency` "only applies within a workflow run" and that `strategy.matrix` controls intra-run parallelism, not parallelism across triggers or agent sessions — so the exam answer is **workflow-level** concurrency. (Technically, GitHub Docs say any group — workflow- or job-level — is shared across the repository, so job-level groups can also serialize jobs from different runs.)
 
 Parallelism support by invocation mode (Learn): Copilot cloud agent — parallel sessions across tasks; Copilot CLI — parallel; local (IDE) agent — serial only.
 
@@ -362,14 +362,14 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ github.event.inputs.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
         run: ./deploy.sh
 ```
 
 Two runs that target `production` share the group `deploy-production`, so they can never deploy at the same moment; because of `cancel-in-progress: true`, a newer run cancels the older one. A `staging` run uses a different group name and doesn't wait for `production`. The `environment:` line also applies that environment's protection rules, such as required reviewers (see [Domain 6](domain-6.md)).
 
-> **⚠️ Common mistake:** Treating `cancel-in-progress: true` as always right. It suits "only the latest matters" work such as CI on a branch. For agents doing long edits or deploys, killing a run halfway can leave half-applied changes; use `cancel-in-progress: false` (wait as pending) or `queue: max` to keep several pending runs in order.
+> **⚠️ Common mistake:** Treating `cancel-in-progress: true` as always right. It suits "only the latest matters" work such as CI on a branch. For agents doing long edits or deploys, killing a run halfway can leave half-applied changes; use `cancel-in-progress: false` (wait as pending) or `queue: max` to keep up to 100 pending runs in order (`queue: max` combined with `cancel-in-progress: true` is a workflow validation error).
 
 > **🎯 Exam angle:** Isolation questions name a symptom; map it to the dimension. "Agents overwrite each other's work in progress" → branches. "One agent's run changed another's triggers or outputs" → separate workflows/jobs. "Agent could do more than its role" → permissions (`tools`, `permissions:`). "Two runs deployed at once" → concurrency group.
 
@@ -445,7 +445,7 @@ Every action must be traceable to a specific agent. Attribution is achieved thro
 
 - **Naming conventions:** PR titles like `[agent: dependency] Update <package> to <version>`, labels like `agent: security`, PR body sections (Plan, Evidence, Risks, Rollback/Escalation)
 - **Commit authorship:** Copilot cloud agent's commits are authored by Copilot, with the developer who assigned the task marked as co-author; commits are signed ("Verified") and each commit message links to the agent session log
-- **PR authorship:** PRs created by agents show the agent (or, for Copilot automations, the user who created the automation) as the author
+- **PR authorship:** PRs created by agents show the agent as the author; for Copilot automations, work from a *shared* automation is attributed to Copilot, while a *personal* automation's work is attributed to the user who created it ([GitHub Docs](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations))
 - **Audit log:** filter the enterprise audit log with `actor:Copilot`; agentic events carry `actor_is_agent: true`, an `agent_session_id` linking to the session, and `user` (the person who initiated it) ([GitHub Docs](https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events))
 
 ### Evidence
@@ -480,11 +480,11 @@ Post-hoc analysis reconstructs what a set of agents did *after* the runs finishe
 Things to know:
 
 - **Missing artifact?** Search the org audit log for `action:artifact.destroy` to see who deleted it, when, and in which repository.
-- **Retention:** the audit log keeps agent events for **180 days**; stream it to a SIEM for longer history and alerting ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-audit-logs)).
+- **Retention:** the audit log keeps agent events for **180 days**; stream it to a SIEM for longer history and alerting ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs)).
 - **Blind spot:** the audit log does **not** include local client session data (e.g., prompts sent from Copilot CLI); capturing that requires a custom solution such as hooks that forward CLI events to your own logging service.
 - **Close the loop:** classify each root cause (reasoning error, tool misuse, context or environment issue) and feed it back into instructions, scope boundaries, tool access, or escalation thresholds.
 
-> **🎓 Teaching Tip — Traceability Is Exam Gold:** If an exam scenario describes a problem in a multi-agent system, the first step is always **check attribution and logs**. Who was the last agent to touch this file? What did the session log show? Traceability is the starting point for all debugging in multi-agent systems.
+> **📘 Teaching Tip — Traceability Is Exam Gold:** If an exam scenario describes a problem in a multi-agent system, the first step is always **check attribution and logs**. Who was the last agent to touch this file? What did the session log show? Traceability is the starting point for all debugging in multi-agent systems.
 
 > **⚠️ Common mistake:** Relying on what an agent printed in a chat window or terminal. That output disappears and isn't reviewable. If a decision matters, it belongs in a durable place: an uploaded artifact, the PR body (Plan, Evidence, Decisions and handoffs), or a commit.
 
@@ -516,7 +516,7 @@ When a multi-agent pipeline fails — and it will — you need a systematic appr
 - **Fallback to human:** Escalate to a human (e.g., after the same required check fails twice) with links and a concise summary, via issue, PR comment, or `workflow_dispatch`.
 - **Partial replay:** Re-run only the failed job(s) (Re-run failed jobs), not the entire multi-agent pipeline.
 - **Policy block → human:** when a `preToolUse` hook denies a command (e.g., `Reason: destructive_operation_detected`), the expected behavior is a handoff to human review, not a retry ([Learn](https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery)).
-- **Break automation chains:** an issue or PR opened by one Copilot automation can trigger another; because Actions workflows don't run on Copilot PRs until a user with write access approves them, chains can't run unattended ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations)).
+- **Break automation chains:** an issue or PR opened by one Copilot automation can trigger another; because, by default, Actions workflows don't run on Copilot PRs until a user with write access approves them, chains can't run unattended (this default can be changed to let workflows run automatically) ([GitHub Docs](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations)).
 - **Checkpoint restart:** Restore from a known-good checkpoint (durable artifacts/plan) and resume execution from that point.
 
 ### Worked Example: A Failed Agent and Its Recovery
@@ -553,7 +553,7 @@ The following patterns are general reliability-engineering practice and are not 
 
 > **📘 In plain words:** Managing agents is like managing staff: onboard a new hire with a clear job description and limited keys, change their duties through a reviewed process, and when they leave, take back their badge but keep their work records.
 
-Learn frames agent lifecycle as a continuous sequence — **deploy → monitor → update → retire** — where both agents and their guardrails evolve, so each agent needs a clear owner, runbooks, and a review cadence ([Learn](https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/7-maintain-governance-operational-reliability)). The GitHub mechanics below come from the [custom agents configuration reference](https://docs.github.com/en/copilot/reference/custom-agents-configuration) and [About custom agents](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents).
+Learn frames agent lifecycle as a continuous sequence — **deploy → monitor → update → retire** — where both agents and their guardrails evolve, so each agent needs a clear owner, runbooks, and a review cadence ([Learn](https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/7-maintain-governance-operational-reliability)). The GitHub mechanics below come from the [custom agents configuration reference](https://docs.github.com/en/copilot/reference/custom-agents-configuration) and [Custom agents](https://docs.github.com/en/copilot/concepts/customizations/custom-agents).
 
 ### Adding Agents to an Existing Workflow
 
@@ -610,7 +610,7 @@ The module's exercise, [Build an AI dream team with GitHub Copilot CLI custom ag
 | Post-Hoc Analysis | Artifacts first, then PR timeline, check history, run history, session logs, audit log | Missing artifact → `action:artifact.destroy`; audit log keeps 180 days |
 | Agent Lifecycle | Deploy → monitor → update → retire; profile versioned by commit SHA | In-flight PRs keep their agent version; retire via disable + reviewed delete |
 
-> **🎓 Video Insight — Real multi-agent architecture from Ari (unverified community info):** Ari's demo: Orchestrator agent coordinates everything. Planner agent reads the codebase (read-only). Coder and Designer agents work in parallel on isolated branches. Each proposes a PR. "Every time you use an agent, it's going to create its own branch. You could specify that. Should you merge directly to main? Probably not."
+> **🎬 Video Insight — Real multi-agent architecture from Ari (unverified community info):** Ari's demo: Orchestrator agent coordinates everything. Planner agent reads the codebase (read-only). Coder and Designer agents work in parallel on isolated branches. Each proposes a PR. "Every time you use an agent, it's going to create its own branch. You could specify that. Should you merge directly to main? Probably not."
 
 ---
 
@@ -638,7 +638,7 @@ Facts the practice questions tested for this domain. Topics already covered abov
 ```yaml
 # Workflow-level, per-branch queue; fan-in after parallel analyzers
 concurrency:
-  group: multiagent-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   spec_analyzer: { runs-on: ubuntu-latest, steps: [ ... ] }
   risk_reviewer: { runs-on: ubuntu-latest, steps: [ ... ] }

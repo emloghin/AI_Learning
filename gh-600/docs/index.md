@@ -20,7 +20,7 @@ Unlike feature-based certifications, GH-600 is **role-based and scenario-driven*
 | Duration | 120 minutes, proctored; schedule through Pearson VUE |
 | Passing score | 700 or greater (scale 1–1000) |
 | Languages | English only. If the exam isn't available in your preferred language, you can request an extra 30 minutes |
-| Validity / renewal | GitHub certifications are valid for **2 years**. GitHub is transitioning to Microsoft's recertification process — certs expiring before the new process is available are **extended by 6 months**, and if yours already expired, email **learn@github.com** for a free first-renewal voucher |
+| Validity / renewal | GitHub certifications are valid for **2 years**. GitHub is transitioning to Microsoft's recertification process — certs expiring before the new process is available are **extended by 6 months**, and if yours already expired, email **learn@github.com** for a free first-renewal voucher *(stated on the other GitHub certification pages, e.g. [GitHub Copilot](https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/); the GH-600 page no longer shows this note)* |
 | Retake | Allowed 24 hours after the first failed attempt; later retakes follow the Microsoft retake policy |
 | Exam sandbox | [ghcertdemo.starttest.com](https://ghcertdemo.starttest.com/) (generic Microsoft sandbox: [aka.ms/examdemo](https://aka.ms/examdemo)) |
 | Beta discount | *(historical)* `GH600Flanders` — 80% off for the first 100 candidates during the May 2026 beta. Expired |
@@ -71,17 +71,17 @@ Define risk-based autonomy levels, implement guardrails and human-in-the-loop wo
 
 ## How to Use This Site
 
-| | |
+| Step | What to do |
 |---|---|
-| � **Start Here** | New to agents, Git, or GitHub Actions? Begin with [Start Here: Fundamentals](basics.md), then practice with the Hands-On Labs section in [Resources](resources.md). |
-| �📖 **Read Domain Pages** | Each domain has its own page with detailed explanations, diagrams, and code examples drawn from official sources. |
+| 🚀 **Start Here** | New to agents, Git, or GitHub Actions? Begin with [Start Here: Fundamentals](basics.md), then practice with the Hands-On Labs section in [Resources](resources.md). |
+| 📖 **Read Domain Pages** | Each domain has its own page with detailed explanations, diagrams, and code examples drawn from official sources. |
 | 📋 **Study the Glossary** | Key terms and exam-relevant file paths ([glossary.md](glossary.md)). |
 | 🔗 **Visit Resources** | The [Resources](resources.md) page links every Microsoft Learn module, community study guide, and practice exam. |
 | 🎓 **Teach Yourself** | These pages are written as if an instructor is guiding you. Read, understand, then test yourself. |
 
 ## Official Learning Path
 
-The official study guide's "Get trained" section links the first three modules below; three more Learn modules (live, but not linked from the study guide) cover Domains 3–6. This site follows the complete six-module structure:
+The certification page's "Prepare for the exam" section points to the official course [GH-600T00-A: Developing in Agentic AI Systems](https://learn.microsoft.com/en-us/training/courses/gh-600t00), made of two learning paths that contain all six modules below: [Part 1 of 2](https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1/) (Foundations, Architecture, Tooling) and [Part 2 of 2](https://learn.microsoft.com/en-us/training/paths/github-agentic-systems-part-two/github-agentic-systems-part-two/) (Multi-Agent, Memory/State/Evaluation, Governance). The study guide's "Get trained" section still links only the first three modules.
 
 | Module | Covers Domain | Link |
 |---|---|---|
@@ -98,7 +98,7 @@ Official exam pages: [Study guide](https://learn.microsoft.com/en-us/credentials
 
 *(All entries below are unverified community info — not official Microsoft/GitHub material.)*
 
-| | |
+| Resource | What you get |
 |---|---|
 | 📚 **jtur671 Study Repo** | 67 flashcards, 41-question mock exam, 6 hands-on labs, Anki decks. [github.com/jtur671/gh-600-study-guide](https://github.com/jtur671/gh-600-study-guide) |
 | 📝 **Naim149 Public Study Guide** | Full ~2,600-line study workbook organized by all six domains, including artifact/file-path mapping. [View on GitHub Gist](https://gist.github.com/naim149/a8aa41c7468685b7d984822c38863aae) |
@@ -126,7 +126,7 @@ Based on Ari Levigny's (GitHub Sr. Developer Advocate) 1-hour exam walkthrough. 
 
 > **Actions knowledge needed — but not deep YAML:** You need to understand how agents *touch* GitHub Actions (evaluating workflows, fixing errors in workflows). You don't need to know every YAML key or action detail. High-level understanding is enough.
 
-> **Beta exam counts — no retake needed at GA** *(historical)*: If you passed the beta, you're grandfathered in. The beta was for Microsoft to collect feedback on ambiguous questions. Results took ~8 weeks. **Certification validity is 2 years** (per the official certification page; the video's "~2–3 years" was imprecise).
+> **Beta exam counts — no retake needed at GA** *(historical)*: If you passed the beta, you're grandfathered in. The beta was for Microsoft to collect feedback on ambiguous questions. Results took ~8 weeks. **Certification validity is 2 years** (per the official GitHub certification pages on Microsoft Learn; the video's "~2–3 years" was imprecise).
 
 > **Hands-on practice is how you learn:** "Reading and videos are great, but hands-on practice really drives the point home." Do the GitHub Skills, run the Microsoft Learn modules, and use the exam sandbox ([ghcertdemo.starttest.com](https://ghcertdemo.starttest.com/) or [aka.ms/examdemo](https://aka.ms/examdemo)).
 

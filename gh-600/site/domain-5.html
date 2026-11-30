@@ -1,41 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="gh600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Domain 5: Orchestrate Multi-Agent Coordination — GH-600 Study</title>
+<script>try{var t=localStorage.getItem('gh600:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.section td code,.callout code,.diagram-caption code{background:var(--primary-light);color:var(--primary);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:13px}.callout p+p{margin-top:8px}.callout ul{margin:8px 0 0 20px}</style>
 </head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo"><span>GH-</span>600</div>
-    <nav class="header-nav">
-      <a href="index.html">Home</a>
-      <a href="basics.html">Start Here</a>
-      <a href="domain-1.html">D1: Architecture</a>
-      <a href="domain-2.html">D2: Tooling &amp; MCP</a>
-      <a href="domain-3.html">D3: Memory &amp; State</a>
-      <a href="domain-4.html">D4: Evaluation</a>
-      <a href="domain-5.html" class="active">D5: Multi-Agent</a>
-      <a href="domain-6.html">D6: Guardrails</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="resources.html">Resources</a>
-    </nav>
-  </div>
+<body data-page="domain-5">
+<div class="read-progress" aria-hidden="true"><div></div></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="header-logo" href="index.html"><span>GH-</span>600</a>
+  <span class="topbar-crumb">Exam domains <b>›</b> D5 · Multi-Agent</span>
+  <span class="topbar-progress" title="Pages you marked as done"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">◐</button>
 </header>
-
+<div class="shell">
+<aside class="sidebar" aria-label="Site navigation">
+<nav>
+<div class="nav-group">
+<div class="nav-group-title">Start here<span class="nav-count"></span></div>
+<a href="index.html" data-page="index">Home</a>
+<a href="basics.html" data-page="basics">Fundamentals</a>
+</div>
+<div class="nav-group current">
+<div class="nav-group-title">Exam domains<span class="nav-count"></span></div>
+<a href="domain-1.html" data-page="domain-1">D1 · Architecture &amp; SDLC</a>
+<a href="domain-2.html" data-page="domain-2">D2 · Tools &amp; MCP</a>
+<a href="domain-3.html" data-page="domain-3">D3 · Memory &amp; State</a>
+<a href="domain-4.html" data-page="domain-4">D4 · Evaluation &amp; Tuning</a>
+<a href="domain-5.html" data-page="domain-5" class="active" aria-current="page">D5 · Multi-Agent</a>
+<a href="domain-6.html" data-page="domain-6">D6 · Guardrails</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Reference<span class="nav-count"></span></div>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+<a href="resources.html" data-page="resources">Resources</a>
+</div>
+</nav>
+</aside>
+<div class="content">
 <section class="hero">
   <div class="hero-badge">Domain 5 · Weight: 15–20%</div>
   <h1>Domain 5: Orchestrate Multi-Agent Coordination</h1>
   <p>One agent is a tool. Multiple agents are a <strong>system</strong>. Domain 5 teaches you how to design, coordinate, and troubleshoot multi-agent workflows — deciding <em>which</em> agent does <em>what</em> and <em>when</em>, while managing isolation, conflicts, and observability across the entire pipeline.</p>
+  <div class="hero-meta"><span>⏱ about 47 min of reading</span><span>Page 7 of 10</span></div>
 </section>
-
 <main class="main">
+<details class="toc-inline"><summary>On this page</summary><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#1-multi-agent-responsibilities-in-the-sdlc-software-development-lifecycle">1. Multi-Agent Responsibilities in the SDLC (Software Development Lifecycle)</a>
+<a href="#2-orchestration-patterns-hierarchical-sequential-parallel-competitive">2. Orchestration Patterns: Hierarchical, Sequential, Parallel, Competitive</a>
+<a href="#3-multi-agent-pipeline-parallel-sequential-orchestration">3. Multi-Agent Pipeline: Parallel + Sequential Orchestration</a>
+<a href="#4-agent-isolation-branches-workflows-permissions-concurrency">4. Agent Isolation: Branches, Workflows, Permissions, Concurrency</a>
+<a href="#5-conflict-detection-and-resolution">5. Conflict Detection and Resolution</a>
+<a href="#6-system-observability-attribution-evidence-cross-job-handoffs">6. System Observability: Attribution, Evidence, Cross-Job Handoffs</a>
+<a href="#7-failure-diagnosis-and-recovery-at-scale">7. Failure Diagnosis and Recovery at Scale</a>
+<a href="#8-agent-lifecycle-management">8. Agent Lifecycle Management</a>
+<a href="#9-hands-on-lab-build-an-ai-dream-team-with-copilot-cli">9. Hands-On Lab: Build an AI Dream Team with Copilot CLI</a>
+<a href="#10-domain-5-key-takeaways">10. Domain 5 Key Takeaways</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav></details>
 <div class="section">
 <h2 id="what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</h2>
 <ul>
@@ -90,7 +120,6 @@
 </tr>
 </tbody></table></div>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Picture a restaurant kitchen. The head chef (the orchestrator) reads the order, line cooks (subagents) each prepare one part at their own station, and nothing leaves the pass until the head chef checks the plate. Domain 5 is about running that kitchen so cooks never bump into each other — and knowing what to do when a dish comes out wrong.</p></div>
-
 </div>
 <div class="section">
 <h2 id="official-skills-measured">Official Skills Measured</h2>
@@ -119,7 +148,6 @@
 <li>Update, reconfigure, or replace agents without disrupting active workflows → see <a href="#updating-or-replacing-agents-without-disruption">Updating or Replacing Agents Without Disruption</a></li>
 <li>Retire agents while preserving auditability and workflow continuity → see <a href="#retiring-agents-while-preserving-auditability">Retiring Agents While Preserving Auditability</a></li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="1-multi-agent-responsibilities-in-the-sdlc-software-development-lifecycle">1. Multi-Agent Responsibilities in the SDLC (Software Development Lifecycle)</h2>
@@ -170,7 +198,6 @@
 <p>The key insight: <strong>each agent has a bounded scope</strong> (by path and artifact type). A dev agent shouldn&#39;t deploy. A review agent shouldn&#39;t write code. This separation of concerns is what makes multi-agent systems safe and auditable at scale.</p>
 <div class="callout tip"><p><strong>📘 Teaching Tip — Role Separation Is Governance:</strong> The exam treats agent role separation as a <strong>governance mechanism</strong>, not just a design pattern. When a scenario describes an agent that both writes <em>and</em> deploys code, the correct answer is usually to split it into two agents with different permission boundaries. Think of it like separation of duties in financial systems — no single agent should have end-to-end power.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Assuming &quot;one powerful agent with every tool&quot; is better than several narrow ones. It is harder to review, harder to audit, and does more damage when it goes wrong. On the exam, &quot;split into narrower agents with separate permissions&quot; usually beats &quot;give the agent more access&quot;.</p></div>
-
 </div>
 <div class="section">
 <h2 id="2-orchestration-patterns-hierarchical-sequential-parallel-competitive">2. Orchestration Patterns: Hierarchical, Sequential, Parallel, Competitive</h2>
@@ -215,13 +242,12 @@
 <ul>
 <li><strong>VS Code handoffs</strong> (<a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery" target="_blank" rel="noopener">Learn</a>): the parent profile lists allowed subagents in <code>agents: [...]</code>; each <code>handoffs</code> entry has a <code>label</code> and target <code>agent</code>, and can auto-submit a prompt (<code>send: true</code>) or set a <code>model</code>. Handoffs resolve to a subagent by its <code>name</code> attribute or by matching filename.</li>
 <li><strong>Invocation flags</strong> (<a href="https://docs.github.com/en/copilot/reference/custom-agents-configuration" target="_blank" rel="noopener">GitHub Docs</a>): <code>disable-model-invocation: true</code> stops Copilot from picking the agent automatically (Learn: it then can&#39;t be invoked as a subagent, a common orchestration failure); <code>user-invocable: false</code> hides it from manual selection so it can only be reached programmatically. <code>infer</code> is retired.</li>
-<li><strong>Copilot CLI <code>/fleet</code></strong> (<a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/fleet" target="_blank" rel="noopener">GitHub Docs</a>): the main agent splits a plan into independent subtasks and acts as orchestrator, running subagents in parallel where dependencies allow. Each subagent has <strong>its own context window</strong>, uses a low-cost model by default (unless the prompt or the custom agent profile names a model), and may pick a matching custom agent — or you force one with <code>@CUSTOM-AGENT-NAME</code>. Monitor subtasks with <code>/tasks</code> (Enter = details, <code>x</code> = kill). <code>--fleet</code> is the command-line equivalent (works with <code>-p</code>, <code>-i</code>, or piped input; not with <code>--acp</code>). <code>/fleet</code> and autopilot are separate features that are often combined.</li>
+<li><strong>Copilot CLI <code>/fleet</code></strong> (<a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents" target="_blank" rel="noopener">GitHub Docs</a>, <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion" target="_blank" rel="noopener">how-to</a>): the main agent splits a plan into independent subtasks and acts as orchestrator, running subagents in parallel where dependencies allow. Each subagent has <strong>its own context window</strong> (and, per earlier docs, uses a low-cost model by default unless a model is named — <em>(unverified community info)</em>), and Copilot may pick a matching custom agent based on its description — or you name one with <code>@CUSTOM-AGENT-NAME</code>. Monitor subtasks with <code>/tasks</code> (Enter = details, <code>x</code> = kill, <code>r</code> = remove finished). <code>--fleet</code> is the command-line equivalent (works with <code>-p</code>, <code>-i</code>, or piped input; not with <code>--acp</code>). <code>/fleet</code> and autopilot are separate features that are often combined.</li>
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> <code>/fleet</code> only helps when work decomposes into <strong>independent</strong> subtasks; an inherently sequential request gains nothing, and because each subagent calls the model independently, fleet mode can consume <strong>more</strong> GitHub AI Credits.</p></div>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> The exam will give you a scenario and ask which orchestration pattern to use. If the scenario mentions <strong>dynamic delegation</strong> where a lead agent decides sub-tasks at runtime → <strong>hierarchical/subagents</strong>. If it&#39;s a <strong>fixed sequence of steps</strong> → <strong>sequential</strong> (<code>needs</code> / <code>workflow_run</code>). If agents work <strong>in parallel on isolated paths</strong> and a later job must combine results → <strong>fan-out/fan-in</strong> with <code>needs</code>. If it&#39;s <strong>same task with different inputs</strong> → <strong>matrix</strong>. Learn&#39;s rule: use parallel orchestration only when agents operate on isolated paths.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Using <code>strategy.matrix</code> for agents that need <em>different</em> permissions. Every matrix leg shares one job definition, so every leg gets the same <code>permissions:</code>, runner, and steps. When roles need different access (a reader and a writer), use separate jobs plus a fan-in <code>needs</code>.</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> Pattern questions hide the answer in one phrase. &quot;Decides at runtime which helper to call&quot; → hierarchical/subagents. &quot;Must run after&quot; → <code>needs</code> or <code>workflow_run</code>. &quot;Run at the same time, then combine&quot; → fan-out/fan-in. &quot;Same job, different inputs&quot; → matrix. &quot;Split a plan into independent subtasks from the CLI&quot; → <code>/fleet</code>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="3-multi-agent-pipeline-parallel-sequential-orchestration">3. Multi-Agent Pipeline: Parallel + Sequential Orchestration</h2>
@@ -372,7 +398,7 @@
 <li><strong>HITL:</strong> a ruleset on <code>main</code> requires a pull request, an approving review, and passing checks, so only a human can finish the job (see <a href="domain-6.html">Domain 6</a>).</li>
 </ol>
 <p>Here is the complete workflow. <code>./scripts/run-agent.sh</code> is a <strong>placeholder</strong> for however you invoke an agent (for example a CLI agent in programmatic mode); assume it commits its work to the current branch.</p>
-<div class="code-block"># .github/workflows/multi-agent-feature.yml
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># .github/workflows/multi-agent-feature.yml
 name: Multi-agent feature pipeline
 
 on:
@@ -393,14 +419,14 @@ jobs:
     outputs:
       risk: ${{ steps.plan.outputs.risk }}  # machine-readable value for later jobs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: plan
         run: |
           ./scripts/run-agent.sh planner &quot;${{ github.event.issue.number }}&quot; &gt; plan.json
           RISK=$(jq -r .risk plan.json)
           case &quot;$RISK&quot; in low|medium|high|critical) ;; *) echo &quot;::error::invalid risk &#39;$RISK&#39;&quot;; exit 1 ;; esac
           echo &quot;risk=$RISK&quot; &gt;&gt; &quot;$GITHUB_OUTPUT&quot;   # validated before anyone else uses it
-      - uses: actions/upload-artifact@v4    # the plan becomes evidence and the handoff to the next agents
+      - uses: actions/upload-artifact@v7    # the plan becomes evidence and the handoff to the next agents
         with:
           name: plan
           path: plan.json
@@ -421,8 +447,8 @@ jobs:
     env:
       BRANCH: agent/${{ matrix.role }}/issue-${{ github.event.issue.number }}  # branch isolation
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4  # both agents start from the same plan
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8  # both agents start from the same plan
         with:
           name: plan
       - run: |
@@ -447,7 +473,7 @@ jobs:
       RISK: ${{ needs.plan.outputs.risk }}  # passed via env, never pasted into the script text
       GH_TOKEN: ${{ github.token }}         # lets the gh CLI use this job&#39;s token
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0                    # full history so the agent branches can be merged
       - name: Merge agent branches (merge validation check)
@@ -459,7 +485,7 @@ jobs:
           git merge --no-ff &quot;origin/agent/test-writer/issue-$N&quot;   # stops here on a textual conflict
       - run: ./scripts/test.sh              # catches semantic conflicts: clean merge, broken behavior
       - run: ./scripts/run-agent.sh reviewer &gt; review.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: review
           path: review.md
@@ -467,7 +493,7 @@ jobs:
         run: |
           git push origin &quot;agent/integration/issue-$N&quot;
           gh pr create --base main --head &quot;agent/integration/issue-$N&quot; \
-            --title &quot;[agent: pipeline] Issue #$N (risk: $RISK)&quot; --body-file review.md</div>
+            --title &quot;[agent: pipeline] Issue #$N (risk: $RISK)&quot; --body-file review.md</div></div>
 <p>What the important lines do:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -521,9 +547,8 @@ jobs:
 <td>One reviewable PR with the reviewer&#39;s report as the body. The human approval and merge happen outside the workflow, enforced by the ruleset.</td>
 </tr>
 </tbody></table></div>
-<p>For <code>gh pr create</code> to work with <code>GITHUB_TOKEN</code>, the repository (or organization) setting <strong>Allow GitHub Actions to create and approve pull requests</strong> must be enabled (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests" target="_blank" rel="noopener">Actions settings</a>). What happens when the two agents collide is walked through in <a href="#worked-example-two-agents-edit-the-same-file">Worked Example: Two Agents Edit the Same File</a>, and what happens when one fails in <a href="#worked-example-a-failed-agent-and-its-recovery">Worked Example: A Failed Agent and Its Recovery</a>.</p>
+<p>For <code>gh pr create</code> to work with <code>GITHUB_TOKEN</code>, the repository (or organization) setting <strong>Allow GitHub Actions to create and approve pull requests</strong> must be enabled (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests" target="_blank" rel="noopener">Actions settings</a>). A PR opened with <code>GITHUB_TOKEN</code> starts its <code>pull_request</code> CI runs in an <strong>approval-required</strong> state (a user with write access clicks <strong>Approve workflows to run</strong>), so required checks don&#39;t run until a human approves; use a GitHub App installation token or a PAT if they must start automatically (<a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow" target="_blank" rel="noopener">Triggering a workflow</a>). What happens when the two agents collide is walked through in <a href="#worked-example-two-agents-edit-the-same-file">Worked Example: Two Agents Edit the Same File</a>, and what happens when one fails in <a href="#worked-example-a-failed-agent-and-its-recovery">Worked Example: A Failed Agent and Its Recovery</a>.</p>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Letting the reviewer agent merge to <code>main</code> itself &quot;because it already reviewed&quot;. An agent review is evidence, not acceptance — Learn&#39;s rule is <em>agents propose; humans and policy accept</em>, and Copilot cloud agent can&#39;t approve or merge its own PRs anyway.</p></div>
-
 </div>
 <div class="section">
 <h2 id="4-agent-isolation-branches-workflows-permissions-concurrency">4. Agent Isolation: Branches, Workflows, Permissions, Concurrency</h2>
@@ -555,11 +580,11 @@ jobs:
 <ul>
 <li><strong>Implement via:</strong> <code>concurrency:</code> key in workflow YAML with a group name. Learn recommends <code>group: ${{ github.workflow }}-${{ github.ref }}</code> — using only <code>${{ github.ref }}</code> makes concurrency global to the branch and can block unrelated workflows.</li>
 <li><strong>Best practice:</strong> Use <code>cancel-in-progress: true</code> to cancel older runs when a new one starts</li>
-<li><strong>Exam tip:</strong> Concurrency groups prevent race conditions across runs. Job-level <code>concurrency</code> applies only within a workflow run, and <code>strategy.matrix</code> controls intra-run parallelism, not parallelism across triggers or agent sessions.</li>
+<li><strong>Exam tip:</strong> Concurrency groups prevent race conditions across runs. Learn states that job-level <code>concurrency</code> &quot;only applies within a workflow run&quot; and that <code>strategy.matrix</code> controls intra-run parallelism, not parallelism across triggers or agent sessions — so the exam answer is <strong>workflow-level</strong> concurrency. (Technically, GitHub Docs say any group — workflow- or job-level — is shared across the repository, so job-level groups can also serialize jobs from different runs.)</li>
 </ul>
 <p>Parallelism support by invocation mode (Learn): Copilot cloud agent — parallel sessions across tasks; Copilot CLI — parallel; local (IDE) agent — serial only.</p>
 <p>The workflow below shows a deployment agent that uses one concurrency group per target environment:</p>
-<div class="code-block"># Example: Concurrency control for deployment agent
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Example: Concurrency control for deployment agent
 name: Deploy Agent
 on:
   workflow_dispatch:
@@ -579,13 +604,12 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ github.event.inputs.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
-        run: ./deploy.sh</div>
+        run: ./deploy.sh</div></div>
 <p>Two runs that target <code>production</code> share the group <code>deploy-production</code>, so they can never deploy at the same moment; because of <code>cancel-in-progress: true</code>, a newer run cancels the older one. A <code>staging</code> run uses a different group name and doesn&#39;t wait for <code>production</code>. The <code>environment:</code> line also applies that environment&#39;s protection rules, such as required reviewers (see <a href="domain-6.html">Domain 6</a>).</p>
-<div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Treating <code>cancel-in-progress: true</code> as always right. It suits &quot;only the latest matters&quot; work such as CI on a branch. For agents doing long edits or deploys, killing a run halfway can leave half-applied changes; use <code>cancel-in-progress: false</code> (wait as pending) or <code>queue: max</code> to keep several pending runs in order.</p></div>
+<div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Treating <code>cancel-in-progress: true</code> as always right. It suits &quot;only the latest matters&quot; work such as CI on a branch. For agents doing long edits or deploys, killing a run halfway can leave half-applied changes; use <code>cancel-in-progress: false</code> (wait as pending) or <code>queue: max</code> to keep up to 100 pending runs in order (<code>queue: max</code> combined with <code>cancel-in-progress: true</code> is a workflow validation error).</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> Isolation questions name a symptom; map it to the dimension. &quot;Agents overwrite each other&#39;s work in progress&quot; → branches. &quot;One agent&#39;s run changed another&#39;s triggers or outputs&quot; → separate workflows/jobs. &quot;Agent could do more than its role&quot; → permissions (<code>tools</code>, <code>permissions:</code>). &quot;Two runs deployed at once&quot; → concurrency group.</p></div>
-
 </div>
 <div class="section">
 <h2 id="5-conflict-detection-and-resolution">5. Conflict Detection and Resolution</h2>
@@ -630,7 +654,6 @@ jobs:
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> Sort the conflict type first. Same lines → textual → merge validation check / rebase. Clean merge but broken behavior → semantic → tests as required checks after combining. Two PRs fixing the same thing → duplicate effort → clearer ownership and scoping. Different approval rules → policy conflict → rulesets and CODEOWNERS. Repeated failure → escalate to a human.</p></div>
 <div class="callout tip"><p><strong>📘 Teaching Tip — Conflict Resolution Flow:</strong> Think of conflict resolution as a three-stage pipeline: <strong>Prevent</strong> (concurrency groups, branch isolation, path scoping) → <strong>Detect</strong> (PR merge conflict detection, merge validation checks, CI failures) → <strong>Resolve</strong> (CODEOWNERS routing, PR review, human escalation, rebase). Make sure you can map each mechanism to its stage.</p></div>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> A question might present a scenario where two agents create conflicting changes and ask: <em>&quot;Which GitHub-native mechanism detects this conflict?&quot;</em> The answer is <strong>PR merge conflict detection / a required merge validation check</strong>, not concurrency groups. Concurrency groups prevent <em>simultaneous execution</em> conflicts; PR checks catch <em>code-level</em> conflicts. Know the difference.</p></div>
-
 </div>
 <div class="section">
 <h2 id="6-system-observability-attribution-evidence-cross-job-handoffs">6. System Observability: Attribution, Evidence, Cross-Job Handoffs</h2>
@@ -641,7 +664,7 @@ jobs:
 <ul>
 <li><strong>Naming conventions:</strong> PR titles like <code>[agent: dependency] Update &lt;package&gt; to &lt;version&gt;</code>, labels like <code>agent: security</code>, PR body sections (Plan, Evidence, Risks, Rollback/Escalation)</li>
 <li><strong>Commit authorship:</strong> Copilot cloud agent&#39;s commits are authored by Copilot, with the developer who assigned the task marked as co-author; commits are signed (&quot;Verified&quot;) and each commit message links to the agent session log</li>
-<li><strong>PR authorship:</strong> PRs created by agents show the agent (or, for Copilot automations, the user who created the automation) as the author</li>
+<li><strong>PR authorship:</strong> PRs created by agents show the agent as the author; for Copilot automations, work from a <em>shared</em> automation is attributed to Copilot, while a <em>personal</em> automation&#39;s work is attributed to the user who created it (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs</a>)</li>
 <li><strong>Audit log:</strong> filter the enterprise audit log with <code>actor:Copilot</code>; agentic events carry <code>actor_is_agent: true</code>, an <code>agent_session_id</code> linking to the session, and <code>user</code> (the person who initiated it) (<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events" target="_blank" rel="noopener">GitHub Docs</a>)</li>
 </ul>
 <h3 id="evidence">Evidence</h3>
@@ -673,14 +696,13 @@ jobs:
 <p>Things to know:</p>
 <ul>
 <li><strong>Missing artifact?</strong> Search the org audit log for <code>action:artifact.destroy</code> to see who deleted it, when, and in which repository.</li>
-<li><strong>Retention:</strong> the audit log keeps agent events for <strong>180 days</strong>; stream it to a SIEM for longer history and alerting (<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-audit-logs" target="_blank" rel="noopener">GitHub Docs</a>).</li>
+<li><strong>Retention:</strong> the audit log keeps agent events for <strong>180 days</strong>; stream it to a SIEM for longer history and alerting (<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs" target="_blank" rel="noopener">GitHub Docs</a>).</li>
 <li><strong>Blind spot:</strong> the audit log does <strong>not</strong> include local client session data (e.g., prompts sent from Copilot CLI); capturing that requires a custom solution such as hooks that forward CLI events to your own logging service.</li>
 <li><strong>Close the loop:</strong> classify each root cause (reasoning error, tool misuse, context or environment issue) and feed it back into instructions, scope boundaries, tool access, or escalation thresholds.</li>
 </ul>
-<div class="callout"><p><strong>🎓 Teaching Tip — Traceability Is Exam Gold:</strong> If an exam scenario describes a problem in a multi-agent system, the first step is always <strong>check attribution and logs</strong>. Who was the last agent to touch this file? What did the session log show? Traceability is the starting point for all debugging in multi-agent systems.</p></div>
+<div class="callout tip"><p><strong>📘 Teaching Tip — Traceability Is Exam Gold:</strong> If an exam scenario describes a problem in a multi-agent system, the first step is always <strong>check attribution and logs</strong>. Who was the last agent to touch this file? What did the session log show? Traceability is the starting point for all debugging in multi-agent systems.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Relying on what an agent printed in a chat window or terminal. That output disappears and isn&#39;t reviewable. If a decision matters, it belongs in a durable place: an uploaded artifact, the PR body (Plan, Evidence, Decisions and handoffs), or a commit.</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> &quot;Reconstruct what happened&quot; or &quot;prove to an auditor&quot; questions want durable GitHub evidence: artifacts first, then PR timeline, check history, run history, session logs, audit log. Answers based on local history, chat transcripts, or re-running the agent to &quot;see what it does&quot; are distractors.</p></div>
-
 </div>
 <div class="section">
 <h2 id="7-failure-diagnosis-and-recovery-at-scale">7. Failure Diagnosis and Recovery at Scale</h2>
@@ -733,7 +755,7 @@ jobs:
 <li><strong>Fallback to human:</strong> Escalate to a human (e.g., after the same required check fails twice) with links and a concise summary, via issue, PR comment, or <code>workflow_dispatch</code>.</li>
 <li><strong>Partial replay:</strong> Re-run only the failed job(s) (Re-run failed jobs), not the entire multi-agent pipeline.</li>
 <li><strong>Policy block → human:</strong> when a <code>preToolUse</code> hook denies a command (e.g., <code>Reason: destructive_operation_detected</code>), the expected behavior is a handoff to human review, not a retry (<a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery" target="_blank" rel="noopener">Learn</a>).</li>
-<li><strong>Break automation chains:</strong> an issue or PR opened by one Copilot automation can trigger another; because Actions workflows don&#39;t run on Copilot PRs until a user with write access approves them, chains can&#39;t run unattended (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs</a>).</li>
+<li><strong>Break automation chains:</strong> an issue or PR opened by one Copilot automation can trigger another; because, by default, Actions workflows don&#39;t run on Copilot PRs until a user with write access approves them, chains can&#39;t run unattended (this default can be changed to let workflows run automatically) (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs</a>).</li>
 <li><strong>Checkpoint restart:</strong> Restore from a known-good checkpoint (durable artifacts/plan) and resume execution from that point.</li>
 </ul>
 <h3 id="worked-example-a-failed-agent-and-its-recovery">Worked Example: A Failed Agent and Its Recovery</h3>
@@ -762,12 +784,11 @@ jobs:
 <li><strong>Health monitoring:</strong> Regular heartbeat checks on agent availability and pipeline health</li>
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> The exam may present a failure scenario and ask: <em>&quot;What&#39;s the best recovery strategy?&quot;</em> If the failure is <strong>transient</strong> (network blip, API rate limit), the answer is <strong>bounded retry</strong>. If the failure is <strong>logic-based</strong> (wrong code, bad instructions), the answer is <strong>fix instructions and re-run</strong>. If the failure is <strong>repeated or security-related</strong> (policy breach, same check failing twice), the answer is <strong>stop and escalate to a human</strong> — Learn: investigate security failures instead of repeatedly retrying.</p></div>
-
 </div>
 <div class="section">
 <h2 id="8-agent-lifecycle-management">8. Agent Lifecycle Management</h2>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Managing agents is like managing staff: onboard a new hire with a clear job description and limited keys, change their duties through a reviewed process, and when they leave, take back their badge but keep their work records.</p></div>
-<p>Learn frames agent lifecycle as a continuous sequence — <strong>deploy → monitor → update → retire</strong> — where both agents and their guardrails evolve, so each agent needs a clear owner, runbooks, and a review cadence (<a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/7-maintain-governance-operational-reliability" target="_blank" rel="noopener">Learn</a>). The GitHub mechanics below come from the <a href="https://docs.github.com/en/copilot/reference/custom-agents-configuration" target="_blank" rel="noopener">custom agents configuration reference</a> and <a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents" target="_blank" rel="noopener">About custom agents</a>.</p>
+<p>Learn frames agent lifecycle as a continuous sequence — <strong>deploy → monitor → update → retire</strong> — where both agents and their guardrails evolve, so each agent needs a clear owner, runbooks, and a review cadence (<a href="https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/7-maintain-governance-operational-reliability" target="_blank" rel="noopener">Learn</a>). The GitHub mechanics below come from the <a href="https://docs.github.com/en/copilot/reference/custom-agents-configuration" target="_blank" rel="noopener">custom agents configuration reference</a> and <a href="https://docs.github.com/en/copilot/concepts/customizations/custom-agents" target="_blank" rel="noopener">Custom agents</a>.</p>
 <h3 id="adding-agents-to-an-existing-workflow">Adding Agents to an Existing Workflow</h3>
 <ul>
 <li><strong>Define the boundary first:</strong> a narrow role, the paths and artifact types it may change, and a completion signal verifiable through checks and reviews (<a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/2-multi-agent-responsibilities" target="_blank" rel="noopener">Learn</a>). Overlapping responsibilities produce duplicated work and conflicting PRs.</li>
@@ -791,7 +812,6 @@ jobs:
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> &quot;Update the agent without disrupting active work&quot; points to <strong>commit-SHA versioning</strong> (in-flight PRs keep their version) plus a reviewed PR to the profile — not to pausing all workflows. &quot;Retire but stay auditable&quot; means <strong>disable invocation, then delete via PR</strong> while keeping history, logs, and artifacts.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Deleting an agent&#39;s profile first. Any orchestrator that still lists it in <code>agents</code>/<code>handoffs</code> starts failing. Order matters: stop new invocations → remove references from parents → delete through a reviewed PR → revoke its access.</p></div>
-
 </div>
 <div class="section">
 <h2 id="9-hands-on-lab-build-an-ai-dream-team-with-copilot-cli">9. Hands-On Lab: Build an AI Dream Team with Copilot CLI</h2>
@@ -805,7 +825,6 @@ jobs:
 <li>Commit. Don&#39;t edit the exercise&#39;s workflow files — they grade your progress.</li>
 </ol>
 <div class="callout tip"><p><strong>📘 Teaching Tip:</strong> While doing the lab, map what you see to the exam vocabulary: the Orchestrator is the hierarchical pattern, the plan and handoff notes are durable artifacts, and the final summary is the &quot;document key decisions, handoffs, and outcomes&quot; skill.</p></div>
-
 </div>
 <div class="section">
 <h2 id="10-domain-5-key-takeaways">10. Domain 5 Key Takeaways</h2>
@@ -858,8 +877,7 @@ jobs:
 <td>In-flight PRs keep their agent version; retire via disable + reviewed delete</td>
 </tr>
 </tbody></table></div>
-<div class="callout"><p><strong>🎓 Video Insight — Real multi-agent architecture from Ari (unverified community info):</strong> Ari&#39;s demo: Orchestrator agent coordinates everything. Planner agent reads the codebase (read-only). Coder and Designer agents work in parallel on isolated branches. Each proposes a PR. &quot;Every time you use an agent, it&#39;s going to create its own branch. You could specify that. Should you merge directly to main? Probably not.&quot;</p></div>
-
+<div class="callout tip"><p><strong>🎬 Video Insight — Real multi-agent architecture from Ari (unverified community info):</strong> Ari&#39;s demo: Orchestrator agent coordinates everything. Planner agent reads the codebase (read-only). Coder and Designer agents work in parallel on isolated branches. Each proposes a PR. &quot;Every time you use an agent, it&#39;s going to create its own branch. You could specify that. Should you merge directly to main? Probably not.&quot;</p></div>
 </div>
 <div class="section">
 <h2 id="from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</h2>
@@ -943,18 +961,17 @@ jobs:
 <td>Counting request IDs as sessions; reading panel names as actions.</td>
 </tr>
 </tbody></table></div>
-<div class="code-block"># Workflow-level, per-branch queue; fan-in after parallel analyzers
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Workflow-level, per-branch queue; fan-in after parallel analyzers
 concurrency:
-  group: multiagent-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   spec_analyzer: { runs-on: ubuntu-latest, steps: [ ... ] }
   risk_reviewer: { runs-on: ubuntu-latest, steps: [ ... ] }
   plan_merger:
     needs: [spec_analyzer, risk_reviewer]
     runs-on: ubuntu-latest
-    steps: [ ... ]</div>
+    steps: [ ... ]</div></div>
 <div class="callout warning"><p>⚠️ <strong>Exam Trap:</strong> <code>needs</code> orders jobs <em>within</em> a run; <code>concurrency</code> orders <em>runs against each other</em>. A question asking for &quot;parallel and safe&quot; usually wants isolation plus detection, not serialization.</p></div>
-
 </div>
 <div class="section">
 <h2 id="recap-key-takeaways">Recap: Key Takeaways</h2>
@@ -972,13 +989,12 @@ jobs:
 <li>Agent profiles are versioned by commit SHA; in-flight PRs keep their version.</li>
 <li>Retire agents by disabling invocation, removing references, deleting via reviewed PR, and revoking access.</li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="hands-on-practice">Hands-On Practice</h2>
 <p>Use a <strong>public</strong> personal repository (public repos get free GitHub-hosted Actions minutes).</p>
 <p><strong>Exercise 1 — See fan-out, fan-in, and a concurrency group.</strong> Add this workflow as <code>.github/workflows/fan.yml</code>:</p>
-<div class="code-block">name: Fan demo
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: Fan demo
 on: workflow_dispatch
 concurrency:
   group: fan-demo
@@ -1001,7 +1017,7 @@ jobs:
     needs: work
     runs-on: ubuntu-latest
     steps:
-      - run: echo &quot;both legs finished&quot;</div>
+      - run: echo &quot;both legs finished&quot;</div></div>
 <p>Steps: open <strong>Actions → Fan demo → Run workflow</strong> twice within a few seconds. <strong>Expected result:</strong> the run graph shows <code>plan</code> → two <code>work</code> legs side by side → <code>combine</code>, and <code>combine</code> starts only after both legs finish. The second run shows as <em>pending</em> until the first completes, because both share the <code>fan-demo</code> concurrency group. Bonus: change one leg&#39;s step to <code>exit 1</code> and see <code>combine</code> get skipped; then use <strong>Re-run failed jobs</strong>.</p>
 <p><strong>Exercise 2 — Create and resolve a conflict.</strong></p>
 <ol>
@@ -1011,7 +1027,6 @@ jobs:
 </ol>
 <p><strong>Exercise 3 — Build an agent team.</strong> Complete the Learn exercise <a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/exercise" target="_blank" rel="noopener">Build an AI dream team with GitHub Copilot CLI custom agents</a> (walkthrough in <a href="#9-hands-on-lab-build-an-ai-dream-team-with-copilot-cli">section 9</a>). <strong>Expected result:</strong> a working dashboard, plan and handoff notes under <code>docs/</code>, and a handoff summary that names what each agent did.</p>
 <p>Related Learn units: <a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/3-agent-orchestration-github-workflows" target="_blank" rel="noopener">Agent orchestration with GitHub workflows</a>, <a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/5-conflict-resolution-github-arbitration" target="_blank" rel="noopener">Conflict resolution and arbitration</a>, <a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/6-system-observability-evidence-workflows" target="_blank" rel="noopener">System observability</a>, and <a href="https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery" target="_blank" rel="noopener">Scale and failure recovery</a>.</p>
-
 </div>
 <div class="section">
 <h2 id="practice-questions">Practice Questions</h2>
@@ -1055,10 +1070,35 @@ jobs:
 <li>D. Rename the profile so its name no longer matches any handoff</li>
 </ul>
 <details class="reveal-answer"><summary>Show answer</summary><div class="callout success"><p><strong>✅ Answer:</strong> C — stop new invocations, keep Git history and evidence, and extend audit retention beyond 180 days.</p></div></details>
-<div class="nav-links"><a href="domain-4.html">← D4: Evaluation</a><a href="domain-6.html">D6: Guardrails →</a></div>
+</div>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark this page as done</button></div>
+<div class="pager">
+<a class="pager-prev" href="domain-4.html"><span>← Previous</span><strong>D4 · Evaluation &amp; Tuning</strong></a>
+<a class="pager-next" href="domain-6.html"><span>Next →</span><strong>D6 · Guardrails</strong></a>
 </div>
 </main>
-
 <footer class="site-footer">GH-600 Study Guide (corrected) · Based on official Microsoft Learn modules and GitHub Docs · Not affiliated with GitHub or Microsoft</footer>
+</div>
+<aside class="toc-rail" aria-label="On this page">
+<div class="toc-title">On this page</div><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#1-multi-agent-responsibilities-in-the-sdlc-software-development-lifecycle">1. Multi-Agent Responsibilities in the SDLC (Software Development Lifecycle)</a>
+<a href="#2-orchestration-patterns-hierarchical-sequential-parallel-competitive">2. Orchestration Patterns: Hierarchical, Sequential, Parallel, Competitive</a>
+<a href="#3-multi-agent-pipeline-parallel-sequential-orchestration">3. Multi-Agent Pipeline: Parallel + Sequential Orchestration</a>
+<a href="#4-agent-isolation-branches-workflows-permissions-concurrency">4. Agent Isolation: Branches, Workflows, Permissions, Concurrency</a>
+<a href="#5-conflict-detection-and-resolution">5. Conflict Detection and Resolution</a>
+<a href="#6-system-observability-attribution-evidence-cross-job-handoffs">6. System Observability: Attribution, Evidence, Cross-Job Handoffs</a>
+<a href="#7-failure-diagnosis-and-recovery-at-scale">7. Failure Diagnosis and Recovery at Scale</a>
+<a href="#8-agent-lifecycle-management">8. Agent Lifecycle Management</a>
+<a href="#9-hands-on-lab-build-an-ai-dream-team-with-copilot-cli">9. Hands-On Lab: Build an AI Dream Team with Copilot CLI</a>
+<a href="#10-domain-5-key-takeaways">10. Domain 5 Key Takeaways</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav>
+</aside>
+</div>
+<div class="scrim"></div>
+<script src="site.js"></script>
 </body>
 </html>

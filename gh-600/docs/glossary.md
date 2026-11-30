@@ -16,7 +16,7 @@ An **autonomous AI system** that takes actions against real infrastructure withi
 ### Agent Firewall
 *Domain 2*
 
-The configurable **network firewall** of Copilot cloud agent that limits which external domains/URLs the agent can reach at runtime (org and repo settings, recommended allowlist on by default). It does not cover MCP server processes or `copilot-setup-steps` and doesn't apply to self-hosted runners. See [Customize the agent firewall](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/customize-the-agent-firewall).
+The configurable **network firewall** of Copilot cloud agent that limits which external domains/URLs the agent can reach at runtime (org and repo settings, recommended allowlist on by default). It covers processes started by the agent's Bash tool (and the built-in Playwright MCP server in cloud sandboxes), but not other MCP servers or processes started in `copilot-setup-steps`. It isn't compatible with self-hosted runners (or Windows), where it must be disabled. See [Customize the firewall](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall).
 
 ### Agent Skill
 *Domain 2*
@@ -28,7 +28,7 @@ A packaged capability in `.github/skills/<skill>/SKILL.md` (frontmatter `name` +
 ### Agents Secrets
 *Domain 6*
 
-Secrets and variables stored in the repository's **Agents** secrets settings. These are the only secrets exposed to Copilot cloud agent (e.g. for MCP servers via `COPILOT_MCP_*`); regular Actions secrets are not passed to it.
+Secrets and variables stored in the dedicated **Agents** secrets and variables settings (repository or organization level, alongside Actions, Codespaces and Dependabot). They are exposed to Copilot cloud agent as environment variables, except names prefixed `COPILOT_MCP_`, which are passed only to MCP servers. Secrets from the old `copilot` environment are migrated automatically. See [Configure secrets and variables](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables).
 
 ### Agent Profile
 *Domain 2*
@@ -91,7 +91,7 @@ The **central management layer** that governs all agent activity. GitHub serves 
 ### Copilot Memory
 *Domain 3*
 
-GitHub's **long-term memory** feature (public preview), used by Copilot cloud agent, Copilot code review, Copilot CLI, and agentic autofix. Stores **repository-level facts** (coding conventions, architectural decisions, build commands) and **user-level preferences** (personal coding style/workflow). Repository facts are stored with code citations and **validated against the current branch** before use. Any fact or preference that goes **unused for 28 days is automatically deleted**; the timer may reset when Copilot successfully validates and uses an entry. Code review uses repository facts only.
+GitHub's **long-term memory** feature (available on paid Copilot plans), used by Copilot cloud agent, Copilot code review, Copilot CLI, and agentic autofix. Stores **repository-level facts** (coding conventions, architectural decisions, build commands) and **user-level preferences** (personal coding style/workflow). Repository facts are stored with code citations and **validated against the current branch** before use. By default, entries **expire 90 days after creation** unless Copilot reinforces (upvotes) them, which resets the timer; simply retrieving an entry does not. Organizations/enterprises can set repository-fact expiry between 7 and 180 days. Code review and agentic autofix use repository facts only. (Older docs and exam items said unused entries were deleted after 28 days.)
 
 ## D
 
@@ -147,7 +147,7 @@ The tool alias (compatible: `Grep`, `Glob`) that allows the agent to **search fo
 ### Fleet (/fleet)
 *Domain 5*
 
-A **Copilot CLI** feature: the `/fleet` slash command (or the `--fleet` command-line option) makes the main agent act as an **orchestrator** that breaks a request/implementation plan into independent subtasks and runs them **in parallel via subagents**, each with its own context window (optionally using custom agents, e.g. `@test-writer`). Often combined with autopilot mode, but independent of it. More subagents can mean more AI-credit consumption.
+A **Copilot CLI** feature (also available in the GitHub Copilot app): the `/fleet` slash command (or the `--fleet` command-line option) makes the main agent act as an **orchestrator** that breaks a request/implementation plan into independent subtasks and runs them **in parallel via subagents**, each with its own context window (optionally using custom agents, e.g. `@test-writer`). Often combined with autopilot mode, but independent of it. More subagents can mean more AI-credit consumption.
 
 `/fleet` (Copilot CLI slash command) · `copilot --fleet`
 
@@ -180,7 +180,7 @@ The **security principle** that an agent should be granted only the minimum perm
 ### Long-Term Memory
 *Domain 3*
 
-**Tier 2** of the three-tier memory hierarchy. Persists **across sessions** via **Copilot Memory**. Stores repository-level facts and user-level preferences. Unused entries are **auto-deleted after 28 days**. Distinguished from **short-term memory** (session-scoped, volatile) and **durable artifacts** (permanent records).
+**Tier 2** of the three-tier memory hierarchy. Persists **across sessions** via **Copilot Memory**. Stores repository-level facts and user-level preferences. Entries **expire after 90 days** by default unless reinforced (older docs said 28 days unused). Distinguished from **short-term memory** (session-scoped, volatile) and **durable artifacts** (permanent records).
 
 ## M
 
@@ -207,7 +207,7 @@ A **security control** that limits which MCP servers/tools an agent may use. Mec
 
 - **Per-server `tools` list** in the MCP JSON configuration (required key; GitHub recommends allowlisting specific read-only tools rather than `*`).
 - **Agent profile `tools`** property: `server-name/tool-name` or `server-name/*` to enable specific MCP tools; `tools: []` disables all tools.
-- **Enterprise MCP allowlist** (generally available, via `managed-settings.json`) or **registry-based restriction** (public preview) to block non-approved servers across the company.
+- **Enterprise MCP allowlist** (generally available, via `managed-settings.json`) or **registry-based restriction** (public preview) to block non-approved servers across the company. The enterprise allowlist does not apply to servers defined in repository custom agent profiles.
 
 The agent profile's `mcp-servers` field *adds* servers; it is not itself an allow list. Least privilege: agents should only connect to servers/tools they actually need.
 

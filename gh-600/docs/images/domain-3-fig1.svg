@@ -37,7 +37,7 @@
         <!-- Tier 2: Long-Term Memory (middle) -->
         <rect x="80" y="210" width="600" height="80" rx="10" fill="url(#longGrad)" filter="url(#shadowD3)" />
         <text x="380" y="240" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="Inter,sans-serif">Tier 2: Long-Term Memory (e.g., Copilot Memory)</text>
-        <text x="380" y="262" text-anchor="middle" fill="#dbeafe" font-size="11" font-family="Inter,sans-serif">Copilot Memory: deleted after 28 days unused · Repository facts + User preferences</text>
+        <text x="380" y="262" text-anchor="middle" fill="#dbeafe" font-size="11" font-family="Inter,sans-serif">Copilot Memory: expires without reinforcement (90-day default) · Repository facts + User preferences</text>
 
         <!-- Arrow up -->
         <line x1="380" y1="210" x2="380" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />

@@ -1,44 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="gh600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Domain 1: Agent Architecture & SDLC (Software Development Lifecycle) Processes — GH-600 Study</title>
+<script>try{var t=localStorage.getItem('gh600:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.section td code,.callout code,.diagram-caption code{background:var(--primary-light);color:var(--primary);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:13px}.callout p+p{margin-top:8px}.callout ul{margin:8px 0 0 20px}</style>
 </head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo"><span>GH-</span>600</div>
-    <nav class="header-nav">
-      <a href="index.html">Home</a>
-      <a href="basics.html">Start Here</a>
-      <a href="domain-1.html" class="active">D1: Architecture</a>
-      <a href="domain-2.html">D2: Tooling &amp; MCP</a>
-      <a href="domain-3.html">D3: Memory &amp; State</a>
-      <a href="domain-4.html">D4: Evaluation</a>
-      <a href="domain-5.html">D5: Multi-Agent</a>
-      <a href="domain-6.html">D6: Guardrails</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="resources.html">Resources</a>
-    </nav>
-  </div>
+<body data-page="domain-1">
+<div class="read-progress" aria-hidden="true"><div></div></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="header-logo" href="index.html"><span>GH-</span>600</a>
+  <span class="topbar-crumb">Exam domains <b>›</b> D1 · Architecture &amp; SDLC</span>
+  <span class="topbar-progress" title="Pages you marked as done"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">◐</button>
 </header>
-
+<div class="shell">
+<aside class="sidebar" aria-label="Site navigation">
+<nav>
+<div class="nav-group">
+<div class="nav-group-title">Start here<span class="nav-count"></span></div>
+<a href="index.html" data-page="index">Home</a>
+<a href="basics.html" data-page="basics">Fundamentals</a>
+</div>
+<div class="nav-group current">
+<div class="nav-group-title">Exam domains<span class="nav-count"></span></div>
+<a href="domain-1.html" data-page="domain-1" class="active" aria-current="page">D1 · Architecture &amp; SDLC</a>
+<a href="domain-2.html" data-page="domain-2">D2 · Tools &amp; MCP</a>
+<a href="domain-3.html" data-page="domain-3">D3 · Memory &amp; State</a>
+<a href="domain-4.html" data-page="domain-4">D4 · Evaluation &amp; Tuning</a>
+<a href="domain-5.html" data-page="domain-5">D5 · Multi-Agent</a>
+<a href="domain-6.html" data-page="domain-6">D6 · Guardrails</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Reference<span class="nav-count"></span></div>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+<a href="resources.html" data-page="resources">Resources</a>
+</div>
+</nav>
+</aside>
+<div class="content">
 <section class="hero">
   <div class="hero-badge">Domain 1 · Weight: 15–20%</div>
   <h1>Domain 1: Agent Architecture &amp; SDLC (Software Development Lifecycle) Processes</h1>
   <p>Learn how to design agent workflows that integrate safely into software delivery — defining planning vs execution boundaries, configuring governance, and building reliable, observable agent systems that your team can trust.</p>
+  <div class="hero-meta"><span>⏱ about 63 min of reading</span><span>Page 3 of 10</span></div>
 </section>
-
 <main class="main">
+<details class="toc-inline"><summary>On this page</summary><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#1-agent-responsibilities-in-the-sdlc">1. Agent Responsibilities in the SDLC</a>
+<a href="#2-anti-patterns-to-recognize">2. Anti-Patterns to Recognize</a>
+<a href="#3-input-output-success-criteria">3. Input, Output &amp; Success Criteria</a>
+<a href="#4-planning-vs-execution-separation">4. Planning vs Execution Separation</a>
+<a href="#5-autonomy-levels">5. Autonomy Levels</a>
+<a href="#6-task-quality-weak-vs-well-defined">6. Task Quality: Weak vs Well-Defined</a>
+<a href="#the-agentic-sdlc-flow">The Agentic SDLC Flow</a>
+<a href="#7-pr-based-governance">7. PR-Based Governance</a>
+<a href="#8-reliable-workflows">8. Reliable Workflows</a>
+<a href="#9-agent-operations-observability-governance-reliability">9. Agent Operations: Observability, Governance &amp; Reliability</a>
+<a href="#instructor-summary-domain-1-exam-checklist">Instructor Summary — Domain 1 Exam Checklist</a>
+<a href="#video-insight">Video Insight</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav></details>
 <div class="section">
 <p>Official module: <a href="https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/" target="_blank" rel="noopener">Designing Agent Architecture and SDLC Integration</a></p>
-
 </div>
 <div class="section">
 <h2 id="what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</h2>
@@ -52,7 +83,6 @@
 </ul>
 <p>Why it matters: this domain is 15–20% of the exam, and the same ideas (least privilege, reviewable plans, evidence over confidence) come back in every other domain.</p>
 <p><strong>Prerequisites:</strong> you should know what a repository, branch, commit, pull request, and GitHub Actions workflow are. If any of those are new, read <a href="basics.html">Fundamentals</a> first.</p>
-
 </div>
 <div class="section">
 <h2 id="official-skills-measured">Official Skills Measured</h2>
@@ -76,7 +106,6 @@
 <li>Configure agent to produce inspectable artifacts within standard development tooling → see <a href="#inspectable-artifacts-and-the-audit-trail">Inspectable Artifacts and the Audit Trail</a></li>
 <li>Configure human intervention for autonomous agents without slowing delivery → see <a href="#human-intervention-without-slowing-delivery">Human Intervention Without Slowing Delivery</a></li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="1-agent-responsibilities-in-the-sdlc">1. Agent Responsibilities in the SDLC</h2>
@@ -179,7 +208,6 @@
 <div class="callout tip"><p><strong>📘 Teaching Tip:</strong> The exam will give you a scenario and ask: &quot;Is this a good task for an agent?&quot; The decision rule is: <em>Does the task have a clear input, a defined process, and a checkable output?</em> If yes, an agent can probably do it. If the success criteria are fuzzy or require human empathy, keep the human in the loop.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Treating an agent as &quot;a smarter chatbot&quot;. The difference that matters for the exam is that an agent <strong>acts</strong> — it creates branches, commits, and PRs — so it needs the same controls as any contributor with write access.</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> Scenario questions describe a task and ask whether, or how, to hand it to an agent. Reason in two steps: (1) is the task well-bounded with a checkable output? (2) which SDLC stage is it in? Implementation and validation → agent works through a PR. Deployment or severe incidents → the agent may prepare, but a human or an environment approval decides.</p></div>
-
 </div>
 <div class="section">
 <h2 id="2-anti-patterns-to-recognize">2. Anti-Patterns to Recognize</h2>
@@ -279,7 +307,6 @@
 <p><strong>Fix:</strong> Always log failures, surface them, and escalate to a human if retries are exhausted. The official safe iteration policy: if the same required check fails twice, escalate with what failed, what was attempted, what evidence exists, and the suggested next step.</p>
 <div class="callout warning"><p><strong>⚠️ Exam Warning:</strong> On the case study sections, expect scenarios involving missing plans, over-permissioned agents, or agents that skip validation. The wrong answer will sound reasonable but skip the governance step. Always pick the answer that includes <strong>observability, required checks/reviews, or human escalation</strong>.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Swinging between the two extremes the contributor model warns about — rejecting a PR <em>because</em> an agent wrote it, or approving it <em>because</em> &quot;CI is green&quot;. Use the same rubric (intent, scope, evidence, ownership, policy, fallback) you would for a human.</p></div>
-
 </div>
 <div class="section">
 <h2 id="3-input-output-success-criteria">3. Input, Output &amp; Success Criteria</h2>
@@ -335,7 +362,7 @@
 <h3 id="worked-example-turning-a-flaky-test-into-an-agent-ready-issue">Worked Example: Turning a Flaky Test Into an Agent-Ready Issue</h3>
 <p><strong>Scenario:</strong> your team wants an agent to fix a <strong>flaky test</strong> — a test that sometimes passes and sometimes fails without any code change, usually because it depends on time, randomness, or ordering. Here&#39;s how the task moves through plan → act → evaluate.</p>
 <p><strong>Step 1 — A human writes the issue.</strong> This is the issue body you&#39;d paste into GitHub. Each heading maps to inputs, output, or success criteria:</p>
-<div class="code-block">## Goal
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">## Goal
 Make `tests/test_checkout.py::test_applies_discount` pass reliably.
 It fails roughly 1 in 10 CI runs.
 
@@ -355,7 +382,7 @@ It fails roughly 1 in 10 CI runs.
 ## Success criteria (verifiable)
 - [ ] The test passes 20 times in a row in CI
 - [ ] All other required checks pass
-- [ ] Only files under `src/checkout/` and `tests/` changed</div>
+- [ ] Only files under `src/checkout/` and `tests/` changed</div></div>
 <p>What each part does:</p>
 <ul>
 <li><strong>Goal</strong> names one test, not &quot;fix the tests&quot; — the scope is obvious.</li>
@@ -364,14 +391,13 @@ It fails roughly 1 in 10 CI runs.
 <li><strong>Expected output</strong> says exactly what the reviewer will receive.</li>
 <li><strong>Success criteria</strong> are checkboxes a reviewer (or a workflow) can verify — &quot;passes 20 times in a row&quot; targets the real problem (flakiness), not just &quot;passes once&quot;.</li>
 </ul>
-<p><strong>Step 2 — Delegate.</strong> Assign the issue to Copilot cloud agent. Cloud agent work can be started from an issue, a pull request, the agents panel, or a Copilot Chat conversation (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener">Docs</a>).</p>
+<p><strong>Step 2 — Delegate.</strong> Assign the issue to Copilot cloud agent. Copilot work on GitHub can also be started from the Copilot panel in an issue, pull request, or file, the repository&#39;s <strong>Agents</strong> tab or panel, your Copilot home page (github.com/copilot), or your dashboard (<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github" target="_blank" rel="noopener">Docs</a>).</p>
 <p><strong>Step 3 — Plan.</strong> The agent writes its plan into the PR description (see the structured plan example in section 4).</p>
 <p><strong>Step 4 — Act.</strong> It works on its own <code>copilot/</code> branch, edits <code>src/checkout/discount.py</code> to accept an injectable clock, and updates the test to pass a fixed time.</p>
 <p><strong>Step 5 — Evaluate.</strong> Workflows wait until someone with write access clicks <strong>Approve and run workflows</strong>; then the required checks run. If the same required check fails twice, the agent stops and hands off with a summary instead of looping.</p>
 <p><strong>Step 6 — Human review.</strong> A reviewer compares changed files with the issue&#39;s constraints, checks the linked run, and merges — or requests changes.</p>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Writing success criteria the agent can satisfy without solving the problem (&quot;CI is green&quot;). If deleting the test would meet your criteria, your criteria are wrong — add a constraint or a sharper check.</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> When asked which success criterion is best, pick the one that is <strong>verifiable by the system</strong> and <strong>matches the real intent</strong> (&quot;vulnerability resolved, including transitive dependencies&quot;). Eliminate answers that rely on the agent&#39;s own judgment (&quot;the agent confirms it&#39;s fixed&quot;) or on vague goals (&quot;code quality improves&quot;).</p></div>
-
 </div>
 <div class="section">
 <h2 id="4-planning-vs-execution-separation">4. Planning vs Execution Separation</h2>
@@ -428,7 +454,7 @@ It fails roughly 1 in 10 CI runs.
 <li><strong>A PR template</strong> (section 7) with required <em>Plan</em>, <em>Evidence</em>, and <em>Review checklist</em> sections that the agent fills in.</li>
 </ol>
 <p>Below is a minimal planning custom agent profile. A <strong>custom agent profile</strong> is a Markdown file in <code>.github/agents/</code> whose top part, between the <code>---</code> lines, is <strong>YAML frontmatter</strong> (YAML is a simple <code>key: value</code> text format for settings):</p>
-<div class="code-block">&lt;!-- .github/agents/planner.agent.md --&gt;
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">&lt;!-- .github/agents/planner.agent.md --&gt;
 ---
 name: planner
 description: Produces a structured implementation plan; never changes code
@@ -442,7 +468,7 @@ Output a plan using exactly these headings:
 ## Success criteria (verifiable)
 ## Risks and mitigations
 ## Rollback / escalation plan
-## Out of scope</div>
+## Out of scope</div></div>
 <ul>
 <li><code>name</code> — how the agent appears in the agent picker.</li>
 <li><code>description</code> — the only <strong>required</strong> field; tells people (and Copilot) what the agent is for.</li>
@@ -450,7 +476,7 @@ Output a plan using exactly these headings:
 <li>The body below the second <code>---</code> is the agent&#39;s instructions: here, a fixed list of headings every plan must use.</li>
 </ul>
 <p>Here&#39;s what a filled-in plan from that agent could look like for the flaky-test issue in section 3:</p>
-<div class="code-block">## Goal
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">## Goal
 Make test_applies_discount deterministic so it passes on every CI run.
 
 ## Scope (paths/files)
@@ -473,7 +499,7 @@ Make test_applies_discount deterministic so it passes on every CI run.
 - Revert the PR; if the same check fails twice, stop and hand off with run links
 
 ## Out of scope
-- Refactoring other checkout tests</div>
+- Refactoring other checkout tests</div></div>
 <ul>
 <li>Every heading from the profile is present, so a reviewer can scan for gaps in seconds.</li>
 <li><em>Scope</em> lists exact files — later, the reviewer compares this list with the PR&#39;s changed files.</li>
@@ -489,7 +515,7 @@ Make test_applies_discount deterministic so it passes on every CI run.
 <li><strong>Scope check during review:</strong> compare the changed files against the plan&#39;s <em>Scope</em> (contributor-model rubric).</li>
 </ul>
 <p>A plan gate that inspects the PR body (an illustrative variant of the Learn sample):</p>
-<div class="code-block"># .github/workflows/plan-gate.yml
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># .github/workflows/plan-gate.yml
 name: Plan Gate
 on:
   pull_request:
@@ -508,7 +534,7 @@ jobs:
           if ! grep -q &#39;^## Plan&#39; &lt;&lt;&lt; &quot;$BODY&quot;; then
             echo &quot;PR description must contain a &#39;## Plan&#39; section.&quot;
             exit 1
-          fi</div>
+          fi</div></div>
 <p><em>(Passing the body through <code>env</code> instead of inlining <code>${{ }}</code> in the script avoids script injection from PR text.)</em></p>
 <p>Reading the workflow line by line:</p>
 <ul>
@@ -520,7 +546,7 @@ jobs:
 </ul>
 <h3 id="how-it-works-in-practice">How It Works in Practice</h3>
 <p>A separated workflow in GitHub Actions looks like this. The plan workflow publishes the plan as an artifact:</p>
-<div class="code-block">name: Agent Planning Session
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: Agent Planning Session
 on:
   workflow_dispatch:
     inputs:
@@ -546,10 +572,10 @@ jobs:
           echo &quot;- No breaking changes expected&quot; &gt;&gt; plan.md
           echo &quot;- All new code covered by tests&quot; &gt;&gt; plan.md
       - name: Upload plan as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agent-plan
-          path: plan.md</div>
+          path: plan.md</div></div>
 <ul>
 <li><code>workflow_dispatch</code> with <code>inputs</code> — a person starts the run manually from the <strong>Actions</strong> tab and types a task description.</li>
 <li><code>permissions: contents: read</code> — the planning job can&#39;t change the repository.</li>
@@ -557,7 +583,7 @@ jobs:
 <li><code>actions/upload-artifact</code> — saves <code>plan.md</code> as an <strong>artifact</strong>: a file attached to the workflow run that reviewers can download later.</li>
 </ul>
 <p>A <em>separate</em> execution workflow is chained with <code>workflow_run</code>. <code>workflow_run</code> only fires when the plan workflow <strong>completes</strong> — it does not wait for a human. The human gate comes from an <strong>environment with required reviewers</strong>: the job pauses until a reviewer approves.</p>
-<div class="code-block">name: Agent Execution
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: Agent Execution
 on:
   workflow_run:
     workflows: [&quot;Agent Planning Session&quot;]
@@ -575,9 +601,9 @@ jobs:
       actions: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Download approved plan from the triggering run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: agent-plan
           run-id: ${{ github.event.workflow_run.id }}
@@ -589,11 +615,11 @@ jobs:
           echo &#39;# Validator module&#39; &gt; src/utils/validator.py
           echo &#39;Execution complete&#39;
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: agent-execution-${{ github.run_id }}
           title: &#39;Agent: Implement validator module&#39;
-          body-path: plan.md</div>
+          body-path: plan.md</div></div>
 <ul>
 <li><code>on: workflow_run ... types: [completed]</code> — starts after the planning workflow finishes; it does <strong>not</strong> wait for a human by itself.</li>
 <li><code>if: ... conclusion == &#39;success&#39;</code> — skips execution if planning failed.</li>
@@ -602,8 +628,7 @@ jobs:
 <li><code>actions/download-artifact</code> with <code>run-id</code> — fetches the exact plan that was produced (and reviewed) in the planning run.</li>
 <li><code>peter-evans/create-pull-request</code> — commits the changes to a new branch and opens a PR whose body is the plan, so review still happens before merge.</li>
 </ul>
-<div class="callout"><p><strong>🧠 Teaching Tip:</strong> Remember the slogan: <em>&quot;Plan is reviewable intent; execution changes state.&quot;</em> For high-risk work, an answer that combines planning and execution with no human validation before code is generated is wrong. For low-risk work, plan + execution in one PR is acceptable — as long as required checks and reviews still gate the merge.</p></div>
-
+<div class="callout tip"><p><strong>💡 Teaching Tip:</strong> Remember the slogan: <em>&quot;Plan is reviewable intent; execution changes state.&quot;</em> For high-risk work, an answer that combines planning and execution with no human validation before code is generated is wrong. For low-risk work, plan + execution in one PR is acceptable — as long as required checks and reviews still gate the merge.</p></div>
 </div>
 <div class="section">
 <h2 id="5-autonomy-levels">5. Autonomy Levels</h2>
@@ -672,7 +697,7 @@ jobs:
 <h3 id="choosing-the-right-level">Choosing the Right Level</h3>
 <p>The rule of thumb: <strong>start low, escalate only when needed</strong>. If a task can be accomplished with read-only access, don&#39;t give the agent write tools. If a task needs to open a PR but doesn&#39;t need a shell, don&#39;t grant <code>execute</code>.</p>
 <p>Here&#39;s how capability boundaries are configured for real, as GitHub Copilot <strong>custom agent profiles</strong> in <code>.github/agents/</code>. First, a read-only triage agent:</p>
-<div class="code-block">&lt;!-- .github/agents/triage-agent.agent.md --&gt;
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">&lt;!-- .github/agents/triage-agent.agent.md --&gt;
 ---
 name: triage-agent
 description: Researches and classifies issues; read-only, never edits files
@@ -680,12 +705,12 @@ tools: [&quot;read&quot;, &quot;search&quot;]
 ---
 
 You triage issues. Read and search the codebase, summarize findings,
-and propose labels and a plan. Do not modify files.</div>
+and propose labels and a plan. Do not modify files.</div></div>
 <ul>
 <li><code>tools: [&quot;read&quot;, &quot;search&quot;]</code> is what makes it read-only; the sentence &quot;Do not modify files&quot; only explains intent.</li>
 </ul>
 <p>Second, an implementation agent that may change files and run tests:</p>
-<div class="code-block">&lt;!-- .github/agents/fixer-agent.agent.md --&gt;
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">&lt;!-- .github/agents/fixer-agent.agent.md --&gt;
 ---
 name: fixer-agent
 description: Implements approved plans under src/ and tests/ and opens a PR
@@ -693,7 +718,7 @@ tools: [&quot;read&quot;, &quot;search&quot;, &quot;edit&quot;, &quot;execute&qu
 ---
 
 Implement only the approved plan. Limit changes to src/ and tests/.
-Run the test suite before finishing.</div>
+Run the test suite before finishing.</div></div>
 <ul>
 <li><code>edit</code> lets it change files; <code>execute</code> lets it run shell commands such as the test suite.</li>
 <li>&quot;Limit changes to src/ and tests/&quot; is <strong>guidance only</strong> — the next paragraph explains how to enforce it.</li>
@@ -711,7 +736,6 @@ Run the test suite before finishing.</div>
 <li><strong>Choose plan-first only where needed:</strong> plan-first PRs for high-risk work; plan + execution in one PR for low/medium risk.</li>
 </ul>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> The exam will test whether you can <strong>match autonomy to risk</strong>. &quot;An agent that researches a bug&quot; → read-only tools. &quot;An agent that writes a fix and opens a PR in <code>src/</code>&quot; → medium: PR + checks + one review. &quot;An agent that edits <code>.github/workflows/</code> or infra&quot; → high: CODEOWNERS + multiple reviews + stricter rulesets. &quot;An agent that deploys to production or touches secrets&quot; → critical: environment approval, agent prepares but can&#39;t execute. Don&#39;t over- or under-assign.</p></div>
-
 </div>
 <div class="section">
 <h2 id="6-task-quality-weak-vs-well-defined">6. Task Quality: Weak vs Well-Defined</h2>
@@ -740,7 +764,7 @@ Run the test suite before finishing.</div>
 <li><strong>Output format:</strong> What does the deliverable look like?</li>
 </ol>
 <p>The block below rewrites a weak task into a well-defined one using that checklist:</p>
-<div class="code-block"># ❌ Weak task
+<div class="code-wrap plain"><div class="code-head"><span class="code-label"></span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># ❌ Weak task
 Task: Fix the error handling in the API
 
 # ✅ Well-defined task
@@ -762,7 +786,7 @@ Constraints:
 Quality bar:
   - All existing tests must still pass
   - New error responses must match the format in /docs/api-errors.md
-  - No lint warnings introduced</div>
+  - No lint warnings introduced</div></div>
 <ul>
 <li><strong>Scope</strong> pins the work to one file — a reviewer instantly spots scope creep.</li>
 <li><strong>Action</strong> lists concrete steps and the exact error shape.</li>
@@ -770,7 +794,6 @@ Quality bar:
 <li><strong>Quality bar</strong> turns &quot;done&quot; into checks CI and the reviewer can verify.</li>
 </ul>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> You&#39;ll be shown two or more task descriptions and asked which will produce the most reliable agent result. Pick the one with explicit scope, constraints, and verifiable criteria — even if it&#39;s longer. &quot;Improve&quot;, &quot;clean up&quot;, or &quot;make better&quot; with no measure is the tell-tale weak task.</p></div>
-
 </div>
 <div class="section">
 <h2 id="the-agentic-sdlc-flow">The Agentic SDLC Flow</h2>
@@ -829,7 +852,6 @@ Quality bar:
         <text x="780" y="168" text-anchor="middle" font-size="10" fill="#64748b">Rulesets / branch protection</text>
       </svg>
 <div class="diagram-caption">Figure 1: End-to-end agentic SDLC flow with governance controls at every step. Each box represents a stage with a human or automated gate.</div></div>
-
 </div>
 <div class="section">
 <h2 id="7-pr-based-governance">7. PR-Based Governance</h2>
@@ -843,19 +865,19 @@ Quality bar:
 </ul>
 <p>Enforcement only happens when the controls are turned on (typically an admin task). For agents, &quot;what the agent can do&quot; often reduces to &quot;what the workflow token and tool credentials can do&quot;, so set default workflow token permissions to read-only and elevate per job.</p>
 <h3 id="built-in-approval-gates-for-copilot-cloud-agent">Built-in Approval Gates for Copilot Cloud Agent</h3>
-<p>Copilot cloud agent ships with gates that prevent its work from taking effect until a human checks it (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">risks and mitigations</a>):</p>
+<p>Copilot cloud agent ships with gates that prevent its work from taking effect until a human checks it (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">risks and mitigations</a>):</p>
 <ul>
 <li>Only users with <strong>write access</strong> can trigger it; comments from users without write access are never shown to the agent.</li>
 <li>Its PRs must be reviewed and merged by a human. It <strong>can&#39;t mark its PR &quot;Ready for review&quot;, approve, or merge</strong>.</li>
 <li>The user who asked Copilot to create the PR <strong>can&#39;t approve it</strong>, preserving &quot;Required approvals&quot;.</li>
-<li>When a PR isn&#39;t attributed to a person (Copilot&#39;s own app identity), <strong>one more approval</strong> is required if the repo already requires at least one — on by default in rulesets (admins can turn it off), always applied in branch protection.</li>
+<li>When a PR isn&#39;t attributed to a person (Copilot&#39;s own app identity), <strong>one more approval</strong> is required if the repo already requires at least one — on by default in rulesets (admins can turn it off; the ruleset setting is in public preview), always applied in branch protection.</li>
 <li><strong>GitHub Actions workflows don&#39;t run</strong> on its changes until a user with write access clicks <strong>Approve and run workflows</strong> (you can optionally allow them to run automatically).</li>
 <li>It&#39;s subject to the repository&#39;s branch protections and required checks.</li>
 </ul>
 <p>It also self-validates before finishing: CodeQL, a GitHub Advisory Database check of new dependencies, secret scanning, and a Copilot code review pass — no GitHub Advanced Security license required. These tools can be individually disabled.</p>
 <h3 id="pr-templates">PR Templates</h3>
 <p>Templates ensure agents produce consistent, reviewable PRs. An agent-generated PR should follow the same template as a human PR, with plan and evidence sections. PR templates are static Markdown — GitHub does <strong>not</strong> substitute variables, so leave placeholders for the agent to fill in. Save this file as <code>.github/pull_request_template.md</code>:</p>
-<div class="code-block">&lt;!-- .github/pull_request_template.md --&gt;
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">&lt;!-- .github/pull_request_template.md --&gt;
 ## Plan (required)
 - **Goal:**
 - **Scope (paths/files):**
@@ -881,7 +903,7 @@ Quality bar:
 ## Review checklist
 - [ ] Plan reviewed and approved
 - [ ] Required reviews satisfied
-- [ ] Required checks satisfied</div>
+- [ ] Required checks satisfied</div></div>
 <ul>
 <li><strong>Plan</strong> mirrors the structured plan headings, so plan and PR stay consistent.</li>
 <li><strong>Evidence</strong> is where links to workflow runs and scan results go — reviewers check facts, not claims.</li>
@@ -891,7 +913,7 @@ Quality bar:
 </ul>
 <h3 id="required-status-checks">Required Status Checks</h3>
 <p>Every agent PR should require passing checks before merge. This includes CI jobs, linting, security scanning, and test coverage thresholds. The settings below are what you&#39;d tick in a ruleset or branch protection rule (shown as text, not a file):</p>
-<div class="code-block"># Branch protection rule or ruleset targeting main
+<div class="code-wrap plain"><div class="code-head"><span class="code-label"></span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Branch protection rule or ruleset targeting main
 - Require a pull request before merging
   - Required approvals: 1 (rulesets add one more for unattributed Copilot PRs by default)
   - Require review from Code Owners
@@ -900,7 +922,7 @@ Quality bar:
   ✅ lint-and-format
   ✅ security-scan (codeql)   # or the &quot;Require code scanning results&quot; rule
   ✅ coverage-check (&gt;= 80%)  # or the &quot;Restrict code coverage&quot; rule (preview)
-- Block force pushes</div>
+- Block force pushes</div></div>
 <ul>
 <li><strong>Require a pull request</strong> — nobody (human or agent) can push straight to <code>main</code>.</li>
 <li><strong>Required approvals / Code Owners</strong> — a person, and the right person for sensitive paths, must approve.</li>
@@ -909,7 +931,7 @@ Quality bar:
 </ul>
 <h3 id="codeowners">CODEOWNERS</h3>
 <p>CODEOWNERS files define who (or which team) must approve changes to specific files — enforced when combined with &quot;Require review from Code Owners&quot;. If a path has multiple owners, approval from <strong>any one</strong> of them satisfies the requirement. This is critical when an agent touches sensitive code paths:</p>
-<div class="code-block"># .github/CODEOWNERS
+<div class="code-wrap plain"><div class="code-head"><span class="code-label"></span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># .github/CODEOWNERS
 # Global owners for review
 * @core-team
 
@@ -924,7 +946,7 @@ infra/** @platform-team
 
 # Agent profiles and hooks are owned by the AI-Infra team
 .github/agents/** @ai-infra-team
-.github/hooks/** @ai-infra-team</div>
+.github/hooks/** @ai-infra-team</div></div>
 <ul>
 <li>Each line is <code>path-pattern owner(s)</code>. <code>*</code> matches everything; <code>src/auth/**</code> matches everything under that folder.</li>
 <li>When several lines match a file, the <strong>last</strong> matching line wins — which is why the catch-all <code>*</code> goes first (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener">Docs</a>).</li>
@@ -934,8 +956,7 @@ infra/** @platform-team
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Adding a CODEOWNERS file and assuming it blocks merges. On its own it only <strong>requests</strong> reviews; it becomes a gate when the ruleset or branch protection has <strong>Require review from Code Owners</strong> turned on.</p></div>
 <h3 id="rulesets-and-environment-gates">Rulesets and Environment Gates</h3>
 <p>Repository <strong>rulesets</strong> enforce fine-grained policies — for example, requiring approvals from specific teams when certain paths change (the <em>Required reviewers</em> setting, up to 15 teams with per-team approval counts), requiring Code Owner review, required status checks, code scanning results, or restricting file paths. <strong>Environment protection rules</strong> gate jobs that reference an environment: <em>required reviewers</em> (manual approval, optionally preventing self-review), a <em>wait timer</em> (1–43,200 minutes) for cool-down periods, and deployment branch/tag restrictions — ensuring an agent can&#39;t promote a build without a human saying &quot;go.&quot; Environment secrets are only released to the job after approval.</p>
-<div class="callout"><p><strong>🔑 Exam Tip:</strong> You&#39;ll be asked to choose the right governance mechanism for a scenario. &quot;Prevent direct pushes to main&quot; → <strong>branch protection rule / ruleset</strong>. &quot;Require specific reviewers for security files&quot; → <strong>CODEOWNERS</strong> (+ require Code Owner review) or ruleset <em>required reviewers</em>. &quot;Require manual approval before production deploy&quot; → <strong>environment</strong> with required reviewers. &quot;Delay a deployment by N hours&quot; → environment <strong>wait timer</strong>. Know the difference.</p></div>
-
+<div class="callout tip"><p><strong>💡 Exam Tip:</strong> You&#39;ll be asked to choose the right governance mechanism for a scenario. &quot;Prevent direct pushes to main&quot; → <strong>branch protection rule / ruleset</strong>. &quot;Require specific reviewers for security files&quot; → <strong>CODEOWNERS</strong> (+ require Code Owner review) or ruleset <em>required reviewers</em>. &quot;Require manual approval before production deploy&quot; → <strong>environment</strong> with required reviewers. &quot;Delay a deployment by N hours&quot; → environment <strong>wait timer</strong>. Know the difference.</p></div>
 </div>
 <div class="section">
 <h2 id="8-reliable-workflows">8. Reliable Workflows</h2>
@@ -951,7 +972,7 @@ infra/** @platform-team
 <div class="callout tip"><p><strong>📘 In plain words:</strong> A workflow is a relay race. Triggers fire the starting pistol, each job is a runner on a separate track, and outputs are the baton. If you don&#39;t hand the baton over explicitly, the next runner starts empty-handed.</p></div>
 <h3 id="outputs">Outputs</h3>
 <p>Treat data that downstream steps or jobs consume as explicit outputs, not &quot;just logs&quot;. Step outputs pass values between steps in the same job; job outputs pass values across jobs (through <code>needs</code>); environment variables configure runtime behavior but shouldn&#39;t replace outputs for structured data. Write step outputs to the <code>$GITHUB_OUTPUT</code> file:</p>
-<div class="code-block">jobs:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">jobs:
   agent-plan:
     runs-on: ubuntu-latest
     outputs:
@@ -969,7 +990,7 @@ infra/** @platform-team
     steps:
       - run: |
           echo &quot;Executing plan: ${{ needs.agent-plan.outputs.plan_summary }}&quot;
-          echo &quot;On branch: ${{ needs.agent-plan.outputs.branch_name }}&quot;</div>
+          echo &quot;On branch: ${{ needs.agent-plan.outputs.branch_name }}&quot;</div></div>
 <ul>
 <li><code>id: generate</code> names a step so others can refer to it.</li>
 <li><code>echo &quot;summary=...&quot; &gt;&gt; &quot;$GITHUB_OUTPUT&quot;</code> writes a <strong>step output</strong> named <code>summary</code> (the <code>$GITHUB_OUTPUT</code> file is how steps publish values).</li>
@@ -979,7 +1000,7 @@ infra/** @platform-team
 <p>For larger evidence (reports, logs), upload artifacts where they&#39;re produced and download them where they&#39;re reviewed — instead of committing generated files back to the repo.</p>
 <h3 id="contexts">Contexts</h3>
 <p>GitHub Actions provides contextual information — <code>github</code> (event metadata, repo, actor: &quot;what triggered this run?&quot;), <code>env</code> (job/step environment variables), <code>vars</code> (centrally managed configuration variables), and <code>secrets</code> (sensitive values). Agents and workflows use these contexts to make decisions:</p>
-<div class="code-block">steps:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">steps:
   - name: Agent reads context
     run: |
       echo &quot;Event: ${{ github.event_name }}&quot;
@@ -991,7 +1012,7 @@ infra/** @platform-team
       # Use contexts in conditional logic
       if [ &quot;${{ github.actor }}&quot; == &quot;github-actions[bot]&quot; ]; then
         echo &quot;This is an automated agent run&quot;
-      fi</div>
+      fi</div></div>
 <ul>
 <li>Each <code>${{ github.* }}</code> value is filled in by GitHub before the script runs: which event fired, which branch, who triggered it, which commit, which repository.</li>
 <li>The <code>if</code> checks whether the actor is the built-in Actions bot — a simple way to branch logic for automated runs.</li>
@@ -999,7 +1020,7 @@ infra/** @platform-team
 </ul>
 <h3 id="triggers">Triggers</h3>
 <p>Workflows can be triggered by <strong>events</strong> (push, pull_request, issues, schedule), <strong>workflow_dispatch</strong> (manual), <strong>workflow_run</strong> (chained), or <strong>repository_dispatch</strong> (external webhook). Each trigger type serves a different purpose for agent workflows. The snippets below are <strong>separate examples</strong> (a real file has one <code>on:</code> block):</p>
-<div class="code-block"># Trigger on issue creation (planning phase)
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Trigger on issue creation (planning phase)
 on:
   issues:
     types: [opened, labeled]
@@ -1025,7 +1046,7 @@ on:
 # External trigger (e.g., from an agent orchestrator)
 on:
   repository_dispatch:
-    types: [agent-execute-task]</div>
+    types: [agent-execute-task]</div></div>
 <ul>
 <li><code>issues: types: [opened, labeled]</code> — good for kicking off planning or triage when an issue appears or gets a label.</li>
 <li><code>pull_request</code> + <code>if: startsWith(github.head_ref, &#39;agent-&#39;)</code> — validates only PRs whose <strong>source</strong> branch starts with <code>agent-</code>.</li>
@@ -1034,7 +1055,7 @@ on:
 </ul>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Writing <code>pull_request: branches: [agent-*]</code> to target agent branches. That filter matches the <strong>base</strong> (target) branch, not the branch the PR comes from — use <code>github.head_ref</code> in a job condition instead.</p></div>
 <p><strong>Defensive gating:</strong> repositories often have multiple triggers. Add job-level conditions so PR-only behavior doesn&#39;t run without a PR context:</p>
-<div class="code-block">on:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -1044,8 +1065,8 @@ jobs:
     if: github.event_name == &#39;pull_request&#39;
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: npm test</div>
+      - uses: actions/checkout@v7
+      - run: npm test</div></div>
 <ul>
 <li>Two triggers: PRs into <code>main</code> and manual runs.</li>
 <li><code>if: github.event_name == &#39;pull_request&#39;</code> skips the job on manual runs, where PR data (like <code>github.head_ref</code>) doesn&#39;t exist.</li>
@@ -1053,7 +1074,7 @@ jobs:
 </ul>
 <h3 id="cross-job-handoffs-with-needs">Cross-Job Handoffs with <code>needs</code></h3>
 <p>The <code>needs</code> keyword creates a dependency graph of jobs within a workflow. A downstream job only runs after its upstream dependencies succeed; if a job fails or is skipped, jobs that need it are skipped unless they use a condition such as <code>always()</code>. This is essential for multi-step agent flows. The example below chains five jobs:</p>
-<div class="code-block">jobs:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">jobs:
   validate-input:
     runs-on: ubuntu-latest
     outputs:
@@ -1086,10 +1107,9 @@ jobs:
     needs: [create-pr]
     runs-on: ubuntu-latest
     steps:
-      - run: echo &quot;Pipeline completed. create-pr result: ${{ needs.create-pr.result }}&quot;</div>
+      - run: echo &quot;Pipeline completed. create-pr result: ${{ needs.create-pr.result }}&quot;</div></div>
 <p>Notice the <code>notify</code> job uses <code>if: always()</code> — a reliability pattern that ensures notification even if upstream jobs fail. Use <code>needs.&lt;job&gt;.result</code> to report upstream outcome (<code>job.status</code> would only report the <code>notify</code> job&#39;s own status).</p>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> Data-passing questions usually hinge on scope. Same job → step output via <code>$GITHUB_OUTPUT</code>. Different job in the same workflow → job <code>outputs</code> + <code>needs</code>. Large files or evidence → artifacts. Another workflow → <code>workflow_run</code> (plus artifacts with <code>run-id</code>). &quot;Always notify, even on failure&quot; → <code>if: always()</code>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="9-agent-operations-observability-governance-reliability">9. Agent Operations: Observability, Governance &amp; Reliability</h2>
@@ -1116,7 +1136,7 @@ jobs:
 <li>A clear outcome (merge, revert, or escalation)</li>
 </ol>
 <p>The wider trail can include code scanning uploads (SARIF) and alerts, secret scanning alerts and push protection events, and organization audit log events (availability depends on org/enterprise configuration).</p>
-<p>Copilot cloud agent produces these in standard tooling by design (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">Docs</a>):</p>
+<p>Copilot cloud agent produces these in standard tooling by design (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations" target="_blank" rel="noopener">Docs</a>):</p>
 <ul>
 <li>Commits are <strong>authored by Copilot with the requesting developer as co-author</strong>.</li>
 <li>Commits are <strong>signed</strong> and show as &quot;Verified&quot;.</li>
@@ -1132,7 +1152,7 @@ jobs:
 <li><strong>Token usage / API costs</strong> — track resource consumption</li>
 </ul>
 <p>Here&#39;s an illustrative structured log record for a single tool call (field names are an example, not a GitHub format). A <strong>token</strong> here means a unit of text the model processes — not an access token:</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;timestamp&quot;: &quot;2026-06-01T14:30:00Z&quot;,
   &quot;agent_id&quot;: &quot;fixer-agent-v2&quot;,
   &quot;session_id&quot;: &quot;sess_abc123&quot;,
@@ -1143,7 +1163,7 @@ jobs:
   &quot;success&quot;: true,
   &quot;tokens_used&quot;: 1250,
   &quot;cost_usd&quot;: 0.025
-}</div>
+}</div></div>
 <ul>
 <li><code>timestamp</code>, <code>agent_id</code>, <code>session_id</code> — who did it and when, so events can be grouped per session.</li>
 <li><code>event</code>, <code>tool</code>, <code>target</code> — what happened and to which file.</li>
@@ -1160,7 +1180,7 @@ jobs:
 <p>Treat changes to tool allowlists and MCP servers as governance-sensitive changes, reviewed like a high-risk dependency.</p>
 <h3 id="secrets-management">Secrets Management</h3>
 <p>Keep secrets out of instructions files, committed config, and plain-text workflow YAML. Inject them at runtime through protected secret boundaries, pass them only to the components that need them, and scope them (e.g., by environment). GitHub masks registered secrets in logs, but any process that receives a secret in an environment variable <strong>can read it</strong> — so only pass secrets to steps that need them. Two ways to hand a secret to a step:</p>
-<div class="code-block">steps:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">steps:
   - name: Deploy using a secret via environment variable
     env:
       # Injected by GitHub at runtime; masked in logs
@@ -1172,9 +1192,9 @@ jobs:
       # ✅ Safe: pass the key only to the tool that needs it
 
   - name: Install SSH key securely
-    uses: webfactory/ssh-agent@v0.9.0
+    uses: webfactory/ssh-agent@v0.10.0
     with:
-      ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}</div>
+      ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}</div></div>
 <ul>
 <li><code>env: DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}</code> scopes the secret to <strong>this step only</strong>; other steps never see it.</li>
 <li><code>${#DEPLOY_KEY}</code> prints the length, never the value — a safe way to confirm a secret is present.</li>
@@ -1186,7 +1206,7 @@ jobs:
 <p>Hooks execute custom commands at specific points during agent execution — before a tool runs, after a tool completes, or when an error occurs. They provide enforceable control points that operate independently of the model&#39;s reasoning.</p>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> A hook is a security guard at a door the agent must walk through. The agent can <em>want</em> to edit <code>infra/main.tf</code>; the guard checks the badge and says no, no matter how convincing the agent&#39;s reasoning is.</p></div>
 <p>For Copilot cloud agent and Copilot CLI, hooks are JSON files in <code>.github/hooks/*.json</code> (<code>&quot;version&quot;: 1</code>) with events such as <code>preToolUse</code>, <code>postToolUse</code>, <code>errorOccurred</code>, <code>sessionStart</code>, and <code>sessionEnd</code>. This example registers three hooks:</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;version&quot;: 1,
   &quot;hooks&quot;: {
     &quot;preToolUse&quot;: [
@@ -1209,7 +1229,7 @@ jobs:
       }
     ]
   }
-}</div>
+}</div></div>
 <ul>
 <li><code>&quot;version&quot;: 1</code> — the hook file format version.</li>
 <li><code>preToolUse</code> — runs <code>validate-path.sh</code> <strong>before</strong> every tool call; it can allow or deny. <code>timeoutSec: 10</code> caps how long it may take.</li>
@@ -1217,7 +1237,7 @@ jobs:
 <li><code>errorOccurred</code> — runs a notification script when the agent hits an error.</li>
 </ul>
 <p>The hook receives a JSON payload on stdin (<code>toolName</code>, <code>toolArgs</code>, …). A <code>preToolUse</code> hook denies a call by printing a decision object (or exiting non-zero — <code>preToolUse</code> command hooks are fail-closed on errors, but fail-open on timeout):</p>
-<div class="code-block">#!/usr/bin/env bash
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">#!/usr/bin/env bash
 # .github/hooks/scripts/validate-path.sh
 input=$(cat)
 tool=$(echo &quot;$input&quot; | jq -r &#39;.toolName&#39;)
@@ -1227,19 +1247,19 @@ if [[ &quot;$tool&quot; =~ ^(edit|create)$ &amp;&amp; -n &quot;$target&quot; &am
   echo &quot;{\&quot;permissionDecision\&quot;:\&quot;deny\&quot;,\&quot;permissionDecisionReason\&quot;:\&quot;Unauthorized path: $target\&quot;}&quot;
   exit 0
 fi
-echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div>
+echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div></div>
 <ul>
 <li><code>input=$(cat)</code> reads the JSON payload describing the tool call.</li>
 <li><code>jq -r &#39;.toolName&#39;</code> and <code>.toolArgs.path</code> pull out which tool is being called and on which file.</li>
 <li>If the tool edits or creates a file outside <code>src/</code> or <code>tests/</code>, the script prints a <code>deny</code> decision with a reason the agent (and the log) will see.</li>
 <li>Otherwise it prints <code>allow</code>. This is how &quot;limit changes to src/ and tests/&quot; becomes enforcement rather than a request.</li>
 </ul>
-<p>Notes for Copilot cloud agent: hooks run in an ephemeral Linux sandbox (only <code>bash</code>/<code>command</code> entries honored, files written by hooks are discarded at job end), outbound network is restricted by the agent firewall (a Slack/webhook call needs an allow rule), and <code>${{ secrets.* }}</code> Actions expressions are <strong>not</strong> evaluated in hook files.</p>
+<p>Notes for Copilot cloud agent (<a href="https://docs.github.com/en/copilot/reference/hooks-reference" target="_blank" rel="noopener">hooks reference</a>): hooks run in an ephemeral Linux sandbox (only the <code>bash</code>/<code>command</code> field of command hooks is honored, <code>powershell</code> is ignored; files written by hooks are discarded at job end — send output through an <code>http</code> hook entry to keep it), a <code>preToolUse</code> decision of <code>&quot;ask&quot;</code> is treated as <code>&quot;deny&quot;</code>, outbound network is restricted by the agent firewall (a Slack/webhook call needs an allow rule), and <code>${{ secrets.* }}</code> Actions expressions are <strong>not</strong> evaluated in hook files.</p>
 <h3 id="reliability-patterns">Reliability Patterns</h3>
 <p>Reliable systems assume failure. The official module&#39;s core pattern is: <strong>bounded retries</strong> for transient failures (the agent may revise the PR branch and rerun checks), <strong>escalation</strong> for repeated failures (same required check fails twice → hand off to a human with a summary), <strong>rollback readiness</strong> for high-risk changes (operate on explicit commit/tag references), and <strong>least-privilege permissions</strong> to reduce blast radius. A least-privilege <code>permissions</code> block for an agent job that only needs to comment on or update PRs:</p>
-<div class="code-block">permissions:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">permissions:
   contents: read
-  pull-requests: write</div>
+  pull-requests: write</div></div>
 <ul>
 <li><code>contents: read</code> — the job&#39;s <code>GITHUB_TOKEN</code> can read code but not push commits.</li>
 <li><code>pull-requests: write</code> — it can comment on and update PRs; every permission not listed is set to no access.</li>
@@ -1281,7 +1301,6 @@ echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div>
 </tbody></table></div>
 <div class="callout success"><p><strong>✅ Key Insight:</strong> The exam treats agent operations as a <strong>systems engineering</strong> problem, not an AI problem. The same reliability patterns you&#39;d apply to a microservice (retries, escalation, timeouts, least privilege) apply to agents. If an answer choice describes an agent architecture without observability or error handling, it&#39;s incomplete.</p></div>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> Operations questions often ask how to <em>guarantee</em> a restriction (&quot;the agent must never edit <code>infra/</code>&quot;). Rank the options: a <code>preToolUse</code> hook, tool allowlist, ruleset, or CODEOWNERS gate <strong>enforces</strong>; instructions in <code>AGENTS.md</code> or the agent body only <strong>guide</strong>. For failures, the expected answer is bounded retries → escalation with evidence, never infinite retries or silent continuation.</p></div>
-
 </div>
 <div class="section">
 <h2 id="instructor-summary-domain-1-exam-checklist">Instructor Summary — Domain 1 Exam Checklist</h2>
@@ -1297,12 +1316,10 @@ echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div>
 <li>What reliability patterns (retries, escalation, rollback readiness, least privilege) apply to agent operations?</li>
 </ol>
 <p>If you can confidently answer all eight, you&#39;re ready for Domain 1 questions.</p></div>
-
 </div>
 <div class="section">
 <h2 id="video-insight">Video Insight</h2>
 <div class="callout"><p><strong>🎓 Video Insight — &quot;Trust but verify&quot;</strong> <em>(unverified community info; the quoted sentence matches the official <a href="https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/6-apply-contributor-model-agent-generated-work" target="_blank" rel="noopener">contributor model unit</a>)</em>: Ari emphasizes: &quot;Evaluate the work by the standards of the workflow, not by the novelty of the author.&quot; The agent proposes, but humans and policy (rulesets, branch protection) decide what gets merged. The Plan → Act → Evaluate cycle is the central concept — plan your architecture, let agents act within scoped tools, then validate via checks and scans. Feed evidence back into the plan.</p></div>
-
 </div>
 <div class="section">
 <h2 id="from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</h2>
@@ -1348,7 +1365,7 @@ echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div>
 </tr>
 </tbody></table></div>
 <p>Durable evidence for reviewers uses three lenses: <strong>artifacts</strong> (<code>actions/upload-artifact</code> + <code>retention-days</code>) persist files after the run; the <strong>PR body and timeline</strong> narrate decisions; <strong>View session</strong> is the live stream. Assigning an issue, approving workflows or mentioning <code>@copilot</code> start, gate or steer work — none of them records anything.</p>
-<p>Live-stream one task from a terminal: <code>gh agent-task view &lt;id&gt; --log --follow</code>. <code>--jq</code> only queries a static JSON snapshot; <code>gh agent-task list</code> (with <code>--status</code> or <code>--web</code>) enumerates tasks and never streams a log.</p>
+<p>Live-stream one task from a terminal: <code>gh agent-task view &lt;id&gt; --log --follow</code>. <code>--jq</code> only queries a static JSON snapshot; <code>gh agent-task list</code> (with <code>--limit</code>, <code>--json</code> or <code>--web</code>) enumerates tasks and never streams a log (<a href="https://cli.github.com/manual/gh_agent-task_list" target="_blank" rel="noopener">gh manual</a>).</p>
 <h3 id="task-quality-instructions-and-context">Task quality, instructions and context</h3>
 <ul>
 <li><strong>Thin PR scope or missing changes</strong> from a one-line issue (&quot;Fix the login bug&quot;) → rewrite the <strong>issue</strong> (problem, context, desired outcome, how to verify). Memory, MCP rate limits and <code>copilot-setup-steps.yml</code> resources do not supply missing scope.</li>
@@ -1383,7 +1400,7 @@ echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div>
 </tr>
 <tr>
 <td>Pre-approve only low-risk tools, keep high-risk ones available but gated</td>
-<td><code>--allow-tool &#39;read,search&#39;</code></td>
+<td><code>--allow-tool=&#39;read&#39;</code> (patterns are <code>Kind(argument)</code>; kinds are <code>read</code>, <code>write</code>, <code>shell</code>, <code>url</code>, <code>memory</code>, or an MCP server name — <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference" target="_blank" rel="noopener">CLI reference</a>)</td>
 <td><code>--allow-all-tools</code> (approves edit/execute too); <code>--deny-tool</code> removes tools entirely (not &quot;available but gated&quot;); no flag = prompts for everything</td>
 </tr>
 <tr>
@@ -1394,17 +1411,17 @@ echo &#39;{&quot;permissionDecision&quot;:&quot;allow&quot;}&#39;</div>
 </tbody></table></div>
 <h3 id="hooks-and-diagnosing-failures">Hooks and diagnosing failures</h3>
 <ul>
-<li>Command only when an execution <strong>fails</strong> → <code>errorOccurred</code>. <code>postToolUse</code> fires after every call, <code>sessionEnd</code> once regardless of outcome, <code>agentStop</code> is about stopping, not errors.</li>
-<li>Auto-allow safe Bash, block <code>sudo</code>, <code>rm -rf /</code>, <code>curl … | bash</code> → a <strong><code>preToolUse</code></strong> hook returning <code>permissionDecision: &quot;deny&quot;</code> (files in <code>.github/hooks/*.json</code>). <code>userPromptSubmitted</code> only sees prompts (a nonzero exit kills the session), <code>sessionStart</code> is a banner, <code>.gitignore</code> enforces nothing.</li>
+<li>Command only when an execution <strong>fails</strong> → <code>errorOccurred</code>. <code>postToolUse</code> fires after every <em>successful</em> tool call (failed calls fire <code>postToolUseFailure</code>), <code>sessionEnd</code> once regardless of outcome, <code>agentStop</code> is about stopping, not errors.</li>
+<li>Auto-allow safe Bash, block <code>sudo</code>, <code>rm -rf /</code>, <code>curl … | bash</code> → a <strong><code>preToolUse</code></strong> hook returning <code>permissionDecision: &quot;deny&quot;</code> (files in <code>.github/hooks/*.json</code>). <code>userPromptSubmitted</code> only sees prompts (output from config-file hooks is dropped; it can&#39;t deny tool calls), <code>sessionStart</code> is a banner, <code>.gitignore</code> enforces nothing.</li>
 <li>A live stream that breaks exactly at a tool call, before any result → a <code>preToolUse</code> hook denial (not <code>postToolUse</code>, an app-install policy, or a firewall, which looks like network errors).</li>
-<li>Validate each generated shell command <em>before</em> it runs in the CLI harness YAML: <code>event: pre-exec</code> with the config in <code>.copilot/hooks.yaml</code> (not <code>post-exec</code>, not a path under <code>.github/workflows/</code>).</li>
+<li>Validate each generated shell command <em>before</em> it runs in the CLI harness YAML: <code>event: pre-exec</code> with the config in <code>.copilot/hooks.yaml</code> (not <code>post-exec</code>, not a path under <code>.github/workflows/</code>). <em>(Unverified community info: this YAML harness appears only in practice questions. In GitHub Docs, Copilot CLI hooks are JSON (<code>&quot;version&quot;: 1</code>) in <code>.github/hooks/*.json</code> or <code>~/.copilot/hooks/</code>, and the &quot;before the command runs&quot; event is <code>preToolUse</code> — <a href="https://docs.github.com/en/copilot/reference/hooks-reference" target="_blank" rel="noopener">hooks reference</a>.)</em></li>
 </ul>
-<div class="code-block">hooks:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">hooks:
   - name: block-path-escape
     event: pre-exec            # validate BEFORE the command runs
     run: ./guard.sh            # nonzero exit = veto
 cli:
-  config: .copilot/hooks.yaml</div>
+  config: .copilot/hooks.yaml</div></div>
 <p><strong>Classify an agent error by where it broke:</strong> <em>tool misuse</em> = the invocation itself failed and produced no result (e.g. MCP docs search call fails); <em>reasoning error</em> = the call worked but the logic was wrong; <em>context issue</em> = prompt/window/scope problem; <em>network issue</em> = transport failure (DNS, TLS, timeout).</p>
 <p><strong>Reading logs literally:</strong> <code>message 0 returned</code> = zero messages produced; <code>[panel/editAgent]</code> is a UI panel tag, not a file edit; only verbs with paths (read, edit, search) prove file work. <code>Passing 1 MCP server(s) … [github]</code> proves the server reached the session; <code>isolationEnabled: false</code> with no worktree path means isolation never engaged; sessions are counted by distinct <code>isNewSession: true</code> IDs.</p>
 <h3 id="secrets-credentials-and-scope">Secrets, credentials and scope</h3>
@@ -1424,23 +1441,23 @@ cli:
 <td>Codespaces secrets</td>
 </tr>
 <tr>
-<td><strong>Copilot coding agent and its MCP servers</strong></td>
-<td><strong>Copilot environment</strong> secrets; for MCP use the <code>COPILOT_MCP_</code> name prefix and reference the variable <em>name</em> from the MCP config (never a plaintext <code>apiKey</code> in the repo)</td>
+<td><strong>Copilot cloud agent (formerly coding agent) and its MCP servers</strong></td>
+<td><strong>Agents</strong> secrets/variables (repo or org level; secrets formerly in the <code>copilot</code> environment were migrated automatically); for MCP use the <code>COPILOT_MCP_</code> name prefix (those are only exposed to MCP servers) and reference the variable <em>name</em> from the MCP config (never a plaintext <code>apiKey</code> in the repo) — <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables" target="_blank" rel="noopener">Docs</a></td>
 </tr>
 </tbody></table></div>
 <ul>
-<li>Agent needs a token without access to Actions secrets/variables and without plaintext → <strong>Copilot environment secret</strong>. Files in git (instructions, agent config, JSON) are readable by every repo reader.</li>
+<li>Agent needs a token without access to Actions secrets/variables and without plaintext → <strong>Agents secret</strong> (older questions call it a &quot;Copilot environment secret&quot;). Files in git (instructions, agent config, JSON) are readable by every repo reader.</li>
 <li>Agent touched repos outside its intended scope → scope the <strong>credential</strong>: a fine-grained PAT limited to that one repository fails at authentication elsewhere. A prose &quot;do not access X&quot; instruction is guidance, a workflow <code>permissions</code> block scopes <code>GITHUB_TOKEN</code> (a different credential), and a bot-push ruleset blocks only pushes.</li>
 <li>Least-privilege token layout: top-level <code>permissions: contents: read</code>, then <code>contents: write</code> only on the job that commits and <code>pull-requests: write</code> only where PRs are created/approved. <code>read-all</code> as a default and <code>issues: write</code> are not the answer.</li>
 </ul>
-<div class="code-block">permissions:
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">permissions:
   contents: read             # workflow default
 
 jobs:
   update_artifacts:
     permissions:
       contents: write        # only the writer job
-      pull-requests: write   # create/approve PRs only here</div>
+      pull-requests: write   # create/approve PRs only here</div></div>
 <h3 id="workflow-reliability-artifacts-concurrency-needs-rollback">Workflow reliability: artifacts, concurrency, needs, rollback</h3>
 <ul>
 <li><strong>Files between jobs</strong> (<code>trace.json</code>, <code>plan.md</code> for review and deploy jobs) → <code>upload-artifact</code> in the producer, <code>download-artifact</code> in consumers (also inspectable in the Actions UI). Dependency cache is best-effort, committing pollutes history, network shares add infrastructure.</li>
@@ -1451,12 +1468,12 @@ jobs:
 <li><strong>Rollback by reverting one commit</strong>: <code>workflow_dispatch</code> input <code>ref</code>, then checkout <code>ref: ${{ inputs.ref }}</code> and read the profile from <code>.github/agents/&lt;name&gt;.agent.md</code> at that same ref. <code>github.ref</code> is the ref that triggered the run (usually <code>main</code>) and silently deploys the wrong commit.</li>
 <li><strong>Parallel agents sharing a file</strong> (<code>shared/config.yaml</code>) → separate branches plus a <em>required status check that detects file overlap</em> before merge. CODEOWNERS alone doesn&#39;t isolate work, read-only tools stop the job, a concurrency group kills parallelism.</li>
 </ul>
-<div class="code-block">on: pull_request
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">on: pull_request
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   plan_merger:
-    needs: [spec_analyzer, risk_reviewer]   # fan-in</div>
+    needs: [spec_analyzer, risk_reviewer]   # fan-in</div></div>
 <h3 id="governance-human-gates-and-autonomy">Governance, human gates and autonomy</h3>
 <ul>
 <li><strong>Designated approvers for <code>.github/workflows/*</code> and <code>/infra/*</code></strong> → branch protection rule (or ruleset) requiring reviews <strong>plus a CODEOWNERS file</strong> naming the reviewers. <code>agents.md</code>, <code>.copilotignore</code> and <code>copilot-instructions.md</code> cannot force a human approval.</li>
@@ -1464,16 +1481,15 @@ jobs:
 <li><strong>Planner agent that must not touch anything</strong>: <code>tools: [search, read, fetch]</code> (no <code>edit</code>, <code>execute</code>, <code>commit</code>, <code>push</code>, <code>publish</code>); handoff <code>send: false</code> (default) keeps the transition a button a human clicks after approving the plan; <code>send: true</code> auto-submits immediately.</li>
 <li><strong>Autonomy for production secrets + compliance</strong> → human-in-the-loop with required manual approvals for production (read-only can&#39;t deploy, non-prod-only excludes the target, fully autonomous breaks compliance).</li>
 <li><strong>Unsafe to delegate to the agent</strong>: validating the accuracy of security-relevant findings (e.g. an assessment with a vulnerability) and approving commits (the merge gate). Generating reports, reviewing plan dependencies and file-existence checks are safe to delegate.</li>
-<li><strong>Modernization artifacts</strong> (under <code>.github/upgrades/{scenario}</code>): <code>assessment.md</code> = pre-upgrade analysis (breaking changes), <code>plan.md</code> = strategy, <code>tasks.md</code> = live per-step status including build/test validation. To check each step and test result, read <code>tasks.md</code>.</li>
+<li><strong>Modernization artifacts</strong> (GitHub Copilot upgrade agent, under <code>.github/upgrades/{scenarioId}</code>): <code>assessment.md</code> = pre-upgrade analysis (breaking changes), <code>upgrade-options.md</code> = confirmed decisions, <code>plan.md</code> = strategy, <code>tasks.md</code> = live per-step status including build/test validation. To check each step and test result, read <code>tasks.md</code> (<a href="https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview" target="_blank" rel="noopener">Learn</a>).</li>
 </ul>
 <h3 id="audit-retention-and-automated-evaluation">Audit, retention and automated evaluation</h3>
 <ul>
 <li><strong>Who deleted an artifact, and when</strong> → audit log event <code>artifact.destroy</code> (search filter <code>action:artifact.destroy</code>). <code>repo:</code> filters by repository, <code>action:workflows.run</code> matches run events, <code>checks.delete_logs</code> is a different event family, <code>operation:remove</code> is not a valid filter, and PR text or merge history never records deletions.</li>
-<li><strong>Keep agent-action logs for two years</strong> → <strong>audit log streaming</strong> to your own sink (e.g. Azure Event Hubs); GitHub&#39;s own history is short and has no multi-year retention setting. &quot;Enable Git events&quot; only chooses what is recorded.</li>
+<li><strong>Keep agent-action logs for two years</strong> → <strong>audit log streaming</strong> to your own sink (e.g. Azure Event Hubs); GitHub&#39;s own audit log keeps only the last 180 days (<a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization" target="_blank" rel="noopener">Docs</a>) and has no multi-year retention setting. &quot;Enable Git events&quot; only chooses what is recorded.</li>
 <li><strong>Built-in automated evaluation signals</strong> on an agent PR: <strong>secret scanning</strong> (hardcoded keys/tokens) and <strong>CodeQL</strong> (vulnerabilities). Repo CI lint, Copilot review comments and time-to-merge dashboards are not built-in scanner signals.</li>
 </ul>
 <div class="callout warning"><p>⚠️ <strong>Exam trap pattern:</strong> every wrong option usually drops exactly one requirement (concurrency, isolation, gate, or retention). Underline each requirement in the stem, then eliminate the option that sacrifices one. Also ask &quot;enforced or merely guided?&quot; and &quot;which runtime consumes this credential?&quot; before choosing.</p></div>
-
 </div>
 <div class="section">
 <h2 id="recap-key-takeaways">Recap: Key Takeaways</h2>
@@ -1491,7 +1507,6 @@ jobs:
 <li>The minimum audit trail: goal, plan, bounded changeset, automated evidence, human approval, clear outcome.</li>
 <li>Failures: bounded retries, then escalate with evidence (same required check fails twice → hand off).</li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="hands-on-practice">Hands-On Practice</h2>
@@ -1507,7 +1522,7 @@ jobs:
 <p><strong>Exercise 2 — A planner that can&#39;t edit</strong></p>
 <ol>
 <li>Create <code>.github/agents/planner.agent.md</code> with the read-only planner profile from section 4. Leave out the first <code>&lt;!-- ... --&gt;</code> line: the file must start with <code>---</code> for the frontmatter to be read.</li>
-<li>In VS Code, open the repository, open Copilot Chat, and pick <strong>planner</strong> from the agent dropdown (VS Code detects agents in <code>.github/agents</code>; <a href="https://code.visualstudio.com/docs/copilot/customization/custom-agents" target="_blank" rel="noopener">VS Code docs</a>).</li>
+<li>In VS Code, open the repository, open Copilot Chat, and pick <strong>planner</strong> from the agent dropdown (VS Code detects agents in <code>.github/agents</code>; <a href="https://code.visualstudio.com/docs/agent-customization/custom-agents" target="_blank" rel="noopener">VS Code docs</a>).</li>
 <li>Ask: &quot;Plan how to add a CONTRIBUTING.md file, then create it.&quot;</li>
 </ol>
 <p><em>Expected result:</em> you get a plan under the fixed headings, but no file is created, because the agent has no <code>edit</code> tool. Add <code>&quot;edit&quot;</code> to <code>tools</code>, retry, and notice the difference — then remove it again.</p>
@@ -1528,7 +1543,6 @@ jobs:
 <li><a href="https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/7-agent-operations-controls" target="_blank" rel="noopener">Control and operate agents</a></li>
 <li><a href="https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability" target="_blank" rel="noopener">Identify risks and traceability</a></li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="practice-questions">Practice Questions</h2>
@@ -1572,10 +1586,37 @@ jobs:
 <li>D. Nowhere — agent work isn&#39;t attributable</li>
 </ul>
 <details class="reveal-answer"><summary>Show answer</summary><div class="callout success"><p><strong>✅ Answer:</strong> B — cloud agent commits are co-authored by the requester, signed (&quot;Verified&quot;), and link to the session log; admins also get session logs and audit log events.</p></div></details>
-<div class="nav-links"><a href="index.html">← Home</a><a href="domain-2.html">Domain 2: Tooling &amp; MCP →</a></div>
+</div>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark this page as done</button></div>
+<div class="pager">
+<a class="pager-prev" href="basics.html"><span>← Previous</span><strong>Fundamentals</strong></a>
+<a class="pager-next" href="domain-2.html"><span>Next →</span><strong>D2 · Tools &amp; MCP</strong></a>
 </div>
 </main>
-
 <footer class="site-footer">GH-600 Study Guide (corrected) · Based on official Microsoft Learn modules and GitHub Docs · Not affiliated with GitHub or Microsoft</footer>
+</div>
+<aside class="toc-rail" aria-label="On this page">
+<div class="toc-title">On this page</div><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#1-agent-responsibilities-in-the-sdlc">1. Agent Responsibilities in the SDLC</a>
+<a href="#2-anti-patterns-to-recognize">2. Anti-Patterns to Recognize</a>
+<a href="#3-input-output-success-criteria">3. Input, Output &amp; Success Criteria</a>
+<a href="#4-planning-vs-execution-separation">4. Planning vs Execution Separation</a>
+<a href="#5-autonomy-levels">5. Autonomy Levels</a>
+<a href="#6-task-quality-weak-vs-well-defined">6. Task Quality: Weak vs Well-Defined</a>
+<a href="#the-agentic-sdlc-flow">The Agentic SDLC Flow</a>
+<a href="#7-pr-based-governance">7. PR-Based Governance</a>
+<a href="#8-reliable-workflows">8. Reliable Workflows</a>
+<a href="#9-agent-operations-observability-governance-reliability">9. Agent Operations: Observability, Governance &amp; Reliability</a>
+<a href="#instructor-summary-domain-1-exam-checklist">Instructor Summary — Domain 1 Exam Checklist</a>
+<a href="#video-insight">Video Insight</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav>
+</aside>
+</div>
+<div class="scrim"></div>
+<script src="site.js"></script>
 </body>
 </html>

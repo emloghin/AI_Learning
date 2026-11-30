@@ -203,3 +203,128 @@
 10. **Exam format**: no change reported post-GA; "56 questions + 2 case studies" remains the live community consensus — still marked unverified.
 11. **"From the Practice Exams: Facts to Know" sections recovered**: commit `caab5b6` had added these sections directly to `site/domain-*.html` without a markdown source, so the 2026-10-14 rebuild dropped them. All six sections were converted back to markdown and inserted into `docs/domain-1..6.md` (before "Recap: Key Takeaways"); content verified word-for-word against the committed HTML (0 missing chunks per domain). Site and docs are in sync again — future rebuilds preserve them.
 
+
+# Re-verification round — 2026-11-30
+
+Numbering continues each file's section above. Sources were fetched on 2026-11-30.
+
+## Cross-page
+
+1. **Action versions were mixed (`checkout@v4`/`v6`, `upload-artifact@v4`, `download-artifact@v4`, `dependency-review-action@v4`, `create-pull-request@v6`, `ssh-agent@v0.9.0`)** → all pages now use the current releases: `checkout@v7`, `upload-artifact@v7`, `download-artifact@v8`, `setup-node@v7`, `codeql-action@v4`, `dependency-review-action@v5`, `peter-evans/create-pull-request@v8`, `webfactory/ssh-agent@v0.10.0`. Source: `gh api repos/<owner>/<repo>/releases/latest` for each action.
+2. **Copilot Memory: "deleted after 28 days unused", "public preview"** → entries expire after **90 days without reinforcement** by default. The clock resets only when Copilot upvotes an entry, and org/enterprise owners can set 7–180 days for repository facts. Memory is available on all paid plans. Each page keeps a note that older docs and exam items say 28 days. Fixed in basics, domain-2/3/4, glossary, resources and the Figure 3.1 SVG. Source: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+3. **"Copilot environment" secrets** → dedicated **Agents** secrets and variables at repo or org level, migrated automatically from the old `copilot` environment. `COPILOT_MCP_*` names are exposed only to MCP servers. Source: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables
+4. **Cloud agent "always runs on Actions, 59 min, one repo"** → sessions run in a cloud sandbox or on GitHub Actions. The 59-minute and one-repository limits apply to Actions sessions. One branch and one PR per task apply to both. Source: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+5. **`--allow-tool 'read,search'`** → `search` is not a documented permission kind. The documented kinds are `read`, `write`, `shell(...)`, `url(...)`, `memory` and MCP server names. Practice-exam wording is kept and labeled. Source: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
+6. **Automations are always credited to their creator** → only personal automations are, and the creator can't approve their PRs. Shared automations are credited to Copilot. Source: https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations
+7. **`.copilot/hooks.yaml` / `pre-exec`** → marked *(unverified community info)*. The documented hooks are JSON in `.github/hooks/*.json`, for example `preToolUse`. Source: https://docs.github.com/en/copilot/reference/hooks-reference
+
+## domain-1.md
+
+28. Delegation entry points updated to the documented list, and the redirecting link was replaced (https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github).
+29. The extra-approval ruleset setting for unattributed Copilot PRs is now labeled public preview.
+30. Cloud-agent hooks: only the `bash`/`command` field is honored (`powershell` is ignored), an `http` hook is how to keep output, and `"ask"` is treated as `"deny"`.
+31. `postToolUse` fires only after a successful call; failures fire `postToolUseFailure`. `userPromptSubmitted` output from config hooks is dropped (hooks-reference).
+32. `.copilot/hooks.yaml` is marked unverified (see Cross-page 7).
+33. **`gh agent-task list --status`** → the flag doesn't exist. The real flags are `--limit`, `--json` and `--web` (https://cli.github.com/manual/gh_agent-task_list).
+34. `--allow-tool 'read,search'` → `--allow-tool='read'` (see Cross-page 5).
+35. Secrets location (see Cross-page 3).
+36. **"GitHub's own history is short"** → the org audit log keeps 180 days (https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization).
+37. Modernization artifacts: the path `.github/upgrades/{scenarioId}` was verified, and `upgrade-options.md` was added (https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview).
+38. All 10 official Domain 1 skill bullets and the 15–20% weight match the study guide.
+
+## domain-2.md
+
+35. Cloud agent environments: cloud sandbox (the default), Actions, or a custom environment. `copilot-setup-steps.yml`, larger/self-hosted runners and Windows apply only to Actions (https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes).
+36. Hard limits are now conditional (see Cross-page 4).
+37. The firewall runs inside the agent environment, either an Actions runner or a cloud sandbox, and covers built-in Playwright in sandboxes. The link was updated (https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall).
+38. Rulesets can block Copilot from creating or updating PRs; the fix is to add Copilot as a bypass actor.
+39. Automations attribution (see Cross-page 6).
+40. **"CLI enforces the enterprise allow list fail-closed"** → "Registry only" enforcement is in public preview, matches servers by name or ID, and can be bypassed through local config. `managed-settings.json` `allowedMcpServers`/`deniedMcpServers` is the recommended control and doesn't apply to servers in custom agent profiles (https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist).
+41. `read,search` labeled (see Cross-page 5).
+42. Practice-exam key `user-invokable` → the Docs spell it `user-invocable`.
+43. Copilot Memory lifecycle fact updated (see Cross-page 2).
+
+## domain-3.md
+
+11. Memory retention: 90 days by default, 7–180 configurable; heading renamed to "Retention and Expiry" (see Cross-page 2).
+12. Memory is no longer labeled public preview.
+13. Surfaces that use Memory now also include the Copilot app, Mobile, Slack, Teams and VS Code Local Agent Host (opt-in).
+14. "Only validated facts are used" → Copilot checks citations, which is a judgment, not a guarantee.
+15. Who can delete facts: eligible users with write access. Admins change the setting, and user and repository memory have separate controls. CLI `/memory off` / `--enable-memory` added.
+16. Users can ask Copilot to remember something, and the CLI can bulk-import memories. Entries can't be edited directly.
+17. Cloud agent limits are now conditional (see Cross-page 4).
+18. Cloud-sandbox sessions can be resumed across clients, including the CLI `/resume`.
+19. Secrets location (see Cross-page 3).
+20. `/context` shows context-window token usage; `/usage` shows session totals.
+21. The button is named "Approve and run workflows", and running workflows automatically is configurable.
+22. Session context is defined, and kept distinct from Memory.
+23. Figure 3.1 SVG: the "28 days unused" text was updated (see Cross-page 2).
+
+## domain-4.md
+
+13. Cloud agent limits are now conditional (see Cross-page 4).
+14–16. Memory: you can ask Copilot to remember something but can't edit entries; "forget" only downvotes a memory; expiry is 90 days, 7–180 configurable (see Cross-page 2).
+17. Action versions (see Cross-page 1).
+18. A source was added for "ask Chat about a session".
+19. `operation:remove` is a valid audit-log qualifier, and the audit log keeps 180 days.
+20. An `@copilot` PR comment starts a new session that keeps context from earlier sessions on the PR.
+21. A stuck Actions session times out after 1 hour; the fix is to unassign and reassign Copilot.
+22. `.copilot/hooks.yaml` is marked unverified (see Cross-page 7).
+23. CLI table: plan mode (`/plan`, Shift+Tab, `--plan`), `/clear`, `/context`, `/usage`, `--allow-tool='read'`, and `--deny-tool` blocks without prompting.
+24. Subagent keys: `agents:` applies only to the Local harness, `disable-model-invocation` blocks invocation as a subagent, and `user-invocable: false` only hides the agent from the picker (https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference).
+25. Handoffs work only in the Local harness, and the cloud agent ignores them. The file-stem target is marked unverified.
+26. Secrets location (see Cross-page 3).
+
+## domain-5.md
+
+18. Action versions (see Cross-page 1).
+19. `/fleet` "low-cost model by default" is marked unverified, the `/tasks` `r` key was added, and the dead link was fixed.
+20. Job-level `concurrency` scope is attributed to Learn; GitHub Docs say every concurrency group is repository-wide.
+21. `queue: max` keeps up to 100 pending runs and is invalid together with `cancel-in-progress: true`.
+22. PRs created with `GITHUB_TOKEN` need approval before `pull_request` CI runs.
+23–24. Automations attribution (see Cross-page 6), and "workflows wait for approval on Copilot PRs" is the default but configurable.
+25. The practice snippet's concurrency group was changed to `${{ github.workflow }}-${{ github.ref }}`.
+26. Redirecting links were updated.
+
+## domain-6.md
+
+17. Automations attribution (see Cross-page 6).
+18. Removed the claim that the BYOK and private-registry policies don't apply to cloud agent.
+19. Secrets and runner advice now distinguishes cloud sandbox from Actions.
+20. MCP credentials go in Agents secrets with the `COPILOT_MCP_` prefix.
+21. `preToolUse` is the only deny hook in cloud agent; `permissionRequest` is CLI-only. `postToolUse` fires on success only.
+22. CLI permission kinds documented; deny rules beat allow rules even with `--allow-all`; `--max-autopilot-continues` defaults to 5; plan-mode behavior described.
+23. `.copilot/hooks.yaml` is marked unverified (see Cross-page 7).
+24. Ruleset field `require_extra_approval_for_unattributed_changes` added (https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset).
+
+## index.md
+
+15. The 2-year validity/renewal row now cites the other GitHub certification pages, because the GH-600 page dropped the note.
+16. Official training = course GH-600T00-A, two learning paths covering all six modules (https://learn.microsoft.com/en-us/training/courses/gh-600t00).
+17. Mojibake emoji in "How to Use This Site" fixed. Headerless tables were given headers, because the new layout renders an empty header bar.
+
+## resources.md
+
+16. Section 1 now names course GH-600T00-A and its two learning paths.
+17. The D3 row's Memory expiry was updated (see Cross-page 2).
+18. Renewal facts are re-sourced, and the course and "price based on country/region" were added. All 72 links were checked; the only failures were the LeetCode and Udemy links that were already marked dead.
+
+## glossary.md
+
+15–16. Copilot Memory and Long-Term Memory entries updated (see Cross-page 2).
+17. Agent Firewall scope: it covers Bash tool processes and built-in Playwright in sandboxes, but not other MCP servers or setup-steps processes, and it must be disabled on self-hosted runners and Windows.
+18. Agents Secrets entry corrected (see Cross-page 3).
+19. The MCP allowlist doesn't apply to servers defined in custom agent profiles.
+20. Fleet is also available in the Copilot app.
+
+## basics.md
+
+1. Memory expiry (see Cross-page 2).
+2. Prompt files run in VS Code, Visual Studio, JetBrains and Xcode (https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files).
+3. The `actor:Copilot` audit filter is in the enterprise audit log and covers 180 days.
+4. Copilot reviews don't count toward required approvals unless Copilot approvals are enabled.
+5. Cloud agent runs on Actions or in a cloud sandbox; the 59-minute limit applies to Actions sessions.
+
+## Layout
+
+- gh-600 now uses the build's rich layout through `docs/site.json` (`groups`): a grouped sidebar, an "On this page" rail, dark mode, a reading-progress bar, per-page done tracking, copy buttons on code, and a prev/next pager. `site.js` and the base CSS are shared with ai-fundamentals, and domain cards plus the hero gradient are gh-600-specific. localStorage is namespaced per site (`"store": "gh600"`), so done-state doesn't collide with ai-fundamentals.

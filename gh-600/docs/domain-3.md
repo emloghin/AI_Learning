@@ -10,7 +10,7 @@ Put simply, this domain answers one question: *how does an AI agent keep track o
 
 - **Where an agent's "memory" actually lives** — the current chat session, Copilot Memory, or GitHub records such as issues and pull requests — and how to pick the right one. *Why it matters:* information stored in the wrong place is the most common reason agents "forget" or redo work.
 - **How to keep memory small and relevant** by scoping, expiring, pruning, and resetting it. *Why:* an agent buried in old or irrelevant notes makes worse decisions.
-- **How Copilot Memory works** — what it learns, who can use it, and why unused entries disappear after 28 days. *Why:* the exam loves the difference between learned memory and authored rules.
+- **How Copilot Memory works** — what it learns, who can use it, and why entries that aren't reinforced expire (90 days by default today; 28 days in older docs and exam items). *Why:* the exam loves the difference between learned memory and authored rules.
 - **How to save progress so work can resume** after a pause without repeating steps or changing earlier decisions.
 - **How to spot and fix context drift** — when a long-running agent slowly wanders away from the goal.
 - **How to keep the IDE, CLI, and cloud agent in sync** without contradictory or outdated information.
@@ -79,7 +79,7 @@ The exam skill "Choose between short-term, long-term, and external memory" maps 
 
 *Figure 3.1 — Three-Tier Memory Hierarchy: short-term (session), long-term (curated knowledge, e.g. Copilot Memory), and external (durable artifacts). Information flows upward as it becomes more permanent.*
 
-> **📘 In plain words:** **Short-term memory** is a sticky note on your monitor — handy right now, thrown away at the end of the day. **Long-term memory** (Copilot Memory) is a team wiki page that gets archived automatically if nobody reads it for four weeks. **Durable artifacts** are a signed contract in the filing cabinet — anyone can pull it out years later and it says exactly what was agreed.
+> **📘 In plain words:** **Short-term memory** is a sticky note on your monitor — handy right now, thrown away at the end of the day. **Long-term memory** (Copilot Memory) is a team wiki page that gets archived automatically if nobody confirms it is still useful for a few months. **Durable artifacts** are a signed contract in the filing cabinet — anyone can pull it out years later and it says exactly what was agreed.
 
 ### Tier 1: Short-Term Memory (Session)
 
@@ -96,12 +96,12 @@ Short-term memory is **volatile** — it is not preserved across sessions. Think
 
 **Long-term memory** contains curated knowledge that can be reused across tasks — more stable, typically summarized or structured information such as key decisions, patterns, and reusable knowledge. Repeatable processes belong in repository instructions or reusable skills.
 
-On GitHub, the built-in long-term memory feature is **Copilot Memory** (public preview). It stores two categories of information:
+On GitHub, the built-in long-term memory feature is **Copilot Memory** (available on all paid Copilot plans). It stores two categories of information:
 
-- **Repository-level facts:** Coding conventions, architectural decisions, build commands, and project-specific rules for a repository
-- **User-level preferences:** Implied or stated personal preferences about how a user wants to interact with Copilot (coding style, workflow habits)
+- **Repository-level facts:** Coding conventions, architectural decisions, build and test commands, and project-specific rules for a repository
+- **User-level preferences:** Your clearly stated, non-sensitive preferences, approval requirements, and reusable workflows that apply across your projects
 
-Any Copilot Memory fact or preference that **goes unused for 28 days is automatically deleted**. The 28-day timer may reset whenever Copilot successfully validates and uses the entry. This prevents stale knowledge from lingering.
+Copilot Memory entries **expire after a period without reinforcement — 90 days by default**. The clock starts when the memory is created and resets when Copilot *upvotes* it (validates it as useful); simply retrieving it does not reset it. This prevents stale knowledge from lingering. *(Older docs, and exam items written against them, said "deleted after 28 days unused" — see [Retention and expiry](#retention-and-expiry).)*
 
 ### Tier 3: External / Durable Artifacts
 
@@ -117,7 +117,7 @@ These artifacts are the **source of truth / system of record** — they can be r
 
 > **⚠️ Exam Alert:** The exam will test whether you know which memory tier applies in a given scenario. If the scenario says "the agent needs to remember a preference across sessions" → that's **long-term memory (e.g., Copilot Memory, Tier 2)**. If it says "the agent needs a permanent record of a configuration change" → that's a **durable artifact (Tier 3)**. Don't confuse session memory with long-term memory — session data is not preserved across sessions.
 
-> **⚠️ Common mistake:** Thinking "Copilot Memory" means "Copilot remembers my chat." It doesn't. Chat history is short-term session context. Copilot Memory stores separate, validated repository facts and user preferences, and GitHub explicitly says passing context between Copilot Chat and a cloud agent session is distinct from Copilot Memory.
+> **⚠️ Common mistake:** Thinking "Copilot Memory" means "Copilot remembers my chat." It doesn't. Chat history is short-term session context. Copilot Memory stores separate, citation-backed repository facts and user preferences, and GitHub explicitly says session context is distinct from Copilot Memory.
 
 > **🎯 Exam angle:** Questions usually describe a piece of information and ask where it should live. Apply this rule in order: (1) only needed during this task? → **session context**; (2) a convention Copilot can learn and that may safely expire? → **Copilot Memory**; (3) a rule that must *always* apply and be reviewed by humans? → **custom instructions** (authored, durable); (4) a record of requirements, decisions, or results that must be auditable and permanent? → **durable artifact** (issue, PR, commit).
 
@@ -141,11 +141,11 @@ To see the three tiers working together, follow one realistic task: issue **#57 
 | When | Short-term (session context) | Copilot Memory (long-term, learned) | Durable artifacts (issue / PR / commits / runs) |
 |---|---|---|---|
 | **Day 1 — start** | Issue text, files the agent opened (`src/auth/login.ts`), test output, its draft plan | May learn a repository fact such as "tests run with `npm test`" — used later only if its citations still validate | Issue #57 holds the acceptance criteria; the agent opens PR #58 with its plan; first commits; workflow results in the **Checks** tab |
-| **Day 1 — session ends** | **Gone.** Nothing from the working context carries into the next session | Learned facts remain (deleted if unused for 28 days) | Everything above is still there |
+| **Day 1 — session ends** | **Gone.** Nothing from the working context carries into the next session | Learned facts remain (expire if not reinforced — 90 days by default) | Everything above is still there |
 | **Day 2 — review** | A new session starts with only what it reads | Repository facts can also be applied by Copilot code review on PR #58 | Reviewer comments: "Use the shared Redis store, not an in-memory map." The decision is written into the PR description's **Decisions** block |
 | **Day 3 — resume in the CLI** | A fresh CLI session reads PR #58's description, commits, and checks | The same repository facts are available to Copilot CLI | The agent continues from the **Next step** line in the PR description; new commits land on the same PR |
 
-The lesson: everything that had to be known on Day 3 — the goal, the Redis decision, what was already finished — was written into the issue or PR. Copilot Memory helps with general repository conventions, but you cannot rely on it for task decisions: it is learned rather than authored, validated before use, and deleted after 28 days unused.
+The lesson: everything that had to be known on Day 3 — the goal, the Redis decision, what was already finished — was written into the issue or PR. Copilot Memory helps with general repository conventions, but you cannot rely on it for task decisions: it is learned rather than authored, validated before use, and expires if Copilot stops reinforcing it.
 
 ## 3. Memory Scoping, Expiration, and Pruning
 
@@ -170,7 +170,7 @@ Also define a **single source of truth** per information type: Requirements → 
 
 Memory entries have **time-based expiration**:
 
-- **Copilot Memory:** entries unused for 28 days are automatically deleted (timer may reset on successful validation and use)
+- **Copilot Memory:** entries expire after **90 days** without reinforcement by default (the clock resets when Copilot upvotes the entry); organization/enterprise owners can set **7–180 days** for repository facts ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#retention-and-expiry))
 - **Short-term memory:** ends with the session
 - **Workflow logs and artifacts:** retained for **90 days by default**, then automatically deleted. Retention is configurable at repository, organization, or enterprise level (public repos 1–90 days; private repos up to 400 days). Since **October 1, 2026** the same retention setting also covers checks, workflow runs, and commit statuses (repository **Settings → Actions → General**) ([GitHub Docs: Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-the-retention-period-for-checks-workflow-runs-commit-statuses-artifacts-and-logs-in-your-repository))
 - **Issues, PRs, commits:** persist until deleted
@@ -197,7 +197,7 @@ Sometimes memory needs to be explicitly **reset** to avoid incorrect carryover. 
 
 In practice: update or rewrite the pull request description, close and recreate the PR if needed, and clearly document the new direction before continuing.
 
-> **📘 Teaching Tip — The "Freshness" Concept:** The exam is big on **memory freshness**. Imagine an agent that memorized your database schema 30 days ago. If the schema changed last week, that memory is stale. Copilot Memory addresses this in two ways: repository facts are stored **with citations** that are checked against the current branch before use (only validated facts are used), and unused entries are deleted after 28 days. When you see a question about stale information, the answer usually involves **expiration**, **pruning**, **validation**, or **refreshing** from durable artifacts.
+> **📘 Teaching Tip — The "Freshness" Concept:** The exam is big on **memory freshness**. Imagine an agent that memorized your database schema 30 days ago. If the schema changed last week, that memory is stale. Copilot Memory addresses this in two ways: repository facts are stored **with citations** that Copilot checks against the current branch before use, and entries that stop being reinforced expire (90 days by default). When you see a question about stale information, the answer usually involves **expiration**, **pruning**, **validation**, or **refreshing** from durable artifacts.
 
 > **⚠️ Common mistake:** Believing "more context is always better." A context window stuffed with old logs and abandoned plans leaves less room for what matters and makes it easier for the model to latch onto outdated details. Summarize and link (for example, a PR description plus links to runs) instead of pasting everything.
 
@@ -205,9 +205,9 @@ In practice: update or rewrite the pull request description, close and recreate 
 
 ## 4. Copilot Memory — Repository Facts and User Preferences
 
-Copilot Memory is GitHub's implementation of cross-session long-term memory (currently **public preview**). It is used by **Copilot cloud agent** (formerly "Copilot coding agent"), **Copilot code review**, **Copilot CLI**, and **agentic autofix**. Facts captured by one of these features can be used by another. Here are the exam-relevant details.
+Copilot Memory is GitHub's implementation of cross-session long-term memory, available on all paid Copilot plans. It can be used by **Copilot cloud agent** (formerly "Copilot coding agent"), **Copilot code review**, **Copilot CLI**, **agentic autofix**, the **GitHub Copilot app**, **Copilot in GitHub Mobile**, and **Copilot in Slack / Microsoft Teams**; VS Code can use it for Local Agent Host sessions once you turn on its local setting (off by default). Facts captured by one surface can be used by another. Here are the exam-relevant details.
 
-> **📘 In plain words:** Copilot Memory is like a careful colleague's notebook of project facts, where every note has a footnote pointing to the code that proves it. Before using a note, the colleague checks that the footnote still points at real code on the current branch. Notes nobody uses for four weeks are torn out.
+> **📘 In plain words:** Copilot Memory is like a careful colleague's notebook of project facts, where every note has a footnote pointing to the code that proves it. Before using a note, the colleague checks that the footnote still points at real code on the current branch. Notes that stop proving useful are eventually torn out.
 
 ### Repository-Level Facts
 
@@ -220,11 +220,11 @@ When Copilot works in a repository, Copilot Memory can learn facts about that re
 
 Key rules:
 
-- Facts are stored **with citations** pointing to the supporting code; before use, Copilot checks the citations against the current branch — **only validated facts are used**.
-- Facts are only *created* from actions by users with **write access** who have Copilot Memory enabled; once stored they are available to anyone with Copilot Memory access in that repository.
-- Facts are **repository-scoped** — they can only be used in operations on the same repository. This preserves privacy and security.
-- Repository owners can review and manually delete stored facts — in the repository's **Settings → Copilot → Memory**; you review your own user-level preferences in your personal Copilot settings ([GitHub Docs: Managing Copilot Memory for your personal account](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself)).
-- Copilot code review uses repository-level facts only (not user preferences).
+- Facts are stored **with citations** pointing to the supporting code; before using a fact, Copilot checks its citations against the current branch to judge whether it is still accurate. This is a judgment Copilot makes, not a system-enforced guarantee — so a fact is never a substitute for a rule.
+- Facts are only *created* from work by users with **write (push) access** who have Copilot Memory enabled; once stored they can be used for anyone with read access who is eligible to use repository memories.
+- Facts are **repository-scoped** — they can only be used in operations on the same repository. They are not pooled across an organization's repositories, and forking does not copy them.
+- Users with **write access** (who are eligible to use repository memories) can review and delete stored facts in the repository's **Settings → Copilot → Memory**; only repository administrators can change the repository's Copilot Memory setting. You review your own user-level preferences in your personal Copilot settings ([GitHub Docs: Managing Copilot Memory for an enterprise, organization, or repository](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator#viewing-and-deleting-repository-level-facts), [for your personal account](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself)).
+- Copilot code review and agentic autofix use repository-level facts only (never user preferences).
 
 ### User-Level Preferences
 
@@ -235,32 +235,39 @@ Copilot Memory also stores preferences tied to the **user** (not the repository)
 - **Tooling preferences:** Which linter, formatter, or build system the user prefers
 - **Workflow habits:** Whether the user prefers PRs or direct commits, rebase or merge
 
-Users can view and delete their own preferences. On Copilot Business/Enterprise, preferences are owned by the billing entity (org/enterprise), and admins can export or delete them (in bulk or per user). When building context for a session, Copilot only retrieves preferences owned by the user's **current** active billing entity; users with licenses from several places must pick a default billing entity before preferences are generated ([GitHub Docs: Copilot Memory](https://docs.github.com/copilot/concepts/agents/copilot-memory)).
+Users can view and delete their own preferences. On Copilot Business/Enterprise, preferences are owned by the billing entity (org/enterprise), and admins can export or delete them (in bulk or per user). When building context for a session, Copilot only retrieves preferences owned by the user's **current** active billing entity; Users with licenses from several places must select a default billing entity before new facts or preferences can be created ([GitHub Docs: Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
 
 User preferences are stored with citations that may include direct user quotes; unlike repository facts (checked against the branch), Copilot uses its best judgment to confirm a preference still applies.
 
-Copilot Memory is **enabled per user**, not per repository: on by default for individual plans; for organization/enterprise-managed plans an administrator must enable the policy first, after which users can opt out.
+Copilot Memory has **separate controls for the two memory types**:
 
-### 28-Day Retention
+- **User-level preferences:** enabled by default on Copilot Pro/Pro+/Max; on Copilot Business/Enterprise they stay off until an organization or enterprise owner enables the policy. Users can opt out in their personal settings.
+- **Repository-level facts:** allowed by default (an organization's **Repository memories** setting defaults to **All repositories**); organization owners can restrict them to selected or no repositories, and a repository administrator can turn them off for one repository.
+- **Personal scope choice:** each user picks *User memories allowed*, *Repository memories allowed*, *User and repository memories allowed*, or *Don't use memories* for work they start.
+- **Client settings:** in Copilot CLI, `/memory off` disables memory for interactive sessions on that machine, and non-interactive (`-p`) runs need `--enable-memory`.
 
-This is the single most important Copilot Memory detail for the exam:
+### Retention and Expiry
 
-- Any stored fact or preference that **goes unused for 28 days is automatically deleted**
-- The 28-day timer **may reset whenever Copilot successfully validates and uses** an entry
+This is the single most important Copilot Memory detail for the exam — and it changed after the exam was written:
+
+- **Current GitHub Docs:** stored facts and preferences **expire after 90 days without reinforcement** by default. The clock starts when a memory is created and **resets when Copilot upvotes it** (validates it as useful); simply retrieving a memory does not reset it.
+- Enterprise and organization owners can set the expiry for **repository-level facts** to **7–180 days**; if both set a value, the lower one wins. User-level preferences always use the default.
+- Memories that Copilot downvotes past a threshold are no longer used (and hidden from the settings list), then deleted after a period of disuse.
+- **Older docs and exam items:** "any fact or preference that goes **unused for 28 days** is automatically deleted; the timer may reset when Copilot validates and uses it." If an exam option says "automatically after 28 days," that is the intended answer *(based on community-reported exam items)*.
 - Deleted memories must be re-learned *(no recovery mechanism is documented — unverified community info)*
-- Facts captured from PRs closed without merging only affect behavior if the current codebase still substantiates them (validation step)
+- Facts captured from PRs closed without merging are checked against the current codebase, but GitHub notes this does not guarantee every outdated fact is recognized
 
-This design prevents **knowledge drift** — the risk that the agent acts on outdated information.
+This design prevents **knowledge drift** — the risk that the agent acts on outdated information ([GitHub Docs: Retention and expiry](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#retention-and-expiry)).
 
 ### Copilot Memory vs Custom Instructions vs Session Context
 
-- **Copilot Memory** is *learned* by Copilot; GitHub positions it as reducing repeated prompting and the need for regular manual maintenance of custom instruction files — not replacing them.
-- **Custom instructions** (`.github/copilot-instructions.md`, `*.instructions.md`, `AGENTS.md`) are *authored* by people and are the place for deliberate, reviewable rules.
-- **Session context passing** between Copilot Chat and a Copilot cloud agent session on GitHub.com is scoped to the sessions you're actively working with and is explicitly **distinct from Copilot Memory** ([GitHub Docs: Copilot on GitHub.com](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)).
+- **Copilot Memory** is *learned and curated* by Copilot; GitHub positions it as handling accumulated detail that would otherwise make instruction files long and hard to maintain — not replacing them.
+- **Custom instructions** (`.github/copilot-instructions.md`, `*.instructions.md`, `AGENTS.md`) are *authored* by people and are the place for deliberate, reviewable rules. Neither memories nor instructions guarantee Copilot follows a rule every time, so review its work.
+- **Session context** (the repository, file, issue, PR, or space attached to a Copilot session on GitHub.com) is explicitly **distinct from Copilot Memory** ([GitHub Docs: Copilot on GitHub.com](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#session-context)).
 
-> **⚠️ Critical Exam Detail:** The 28-day retention applies to **Copilot Memory only**, not to durable artifacts. A commit you made 6 months ago is still accessible via Git history. But a preference Copilot learned 6 months ago will have been deleted if it went unused for 28 days. The exam WILL ask: "An agent needs to remember a fact from last year." The answer is NOT Copilot Memory — it's a durable artifact (a commit, a PR, an issue, a file in the repo). Note: default workflow logs/artifacts (90-day retention) would not qualify either.
+> **⚠️ Critical Exam Detail:** Memory expiry applies to **Copilot Memory only**, not to durable artifacts. A commit you made 6 months ago is still accessible via Git history. But a preference Copilot learned 6 months ago will be gone unless Copilot kept reinforcing it (default expiry: 90 days; 28 days in the older docs). The exam WILL ask: "An agent needs to remember a fact from last year." The answer is NOT Copilot Memory — it's a durable artifact (a commit, a PR, an issue, a file in the repo). Note: default workflow logs/artifacts (90-day retention) would not qualify either.
 
-> **⚠️ Common mistake:** Trying to *write* rules into Copilot Memory ("Copilot, remember that we always use tabs"). Copilot Memory is learned and curated by Copilot; people can only view and delete entries. Rules you want to control belong in custom instructions such as `.github/copilot-instructions.md`.
+> **⚠️ Common mistake:** Treating Copilot Memory as a place to *store rules*. You can ask Copilot to remember something (and Copilot CLI can bulk-import prepared memories), but you can't create or edit an entry directly on GitHub.com, Copilot decides whether and when to apply it, and it expires if not reinforced. Rules you want to control belong in custom instructions such as `.github/copilot-instructions.md`.
 
 > **🎯 Exam angle:** Scenarios often contrast Copilot Memory with custom instructions or artifacts. Decision rule: "must *always* apply" → custom instructions; "must be retrievable months later" → durable artifact; "Copilot should pick up conventions over time without manual upkeep" → Copilot Memory. If the scenario involves **code review** ignoring a *personal* preference, remember code review uses repository facts only.
 
@@ -332,7 +339,7 @@ An agent (or a human) resuming on Day 3 reads this block first, then follows Lea
 
 ### Agent Commits as Traceable State
 
-Commits from **Copilot cloud agent** are authored by Copilot with the person who started the task as **co-author**, are signed (shown as **Verified**), and each commit message links to the **session logs** — so any later session, reviewer, or auditor can trace why a change was made ([GitHub Docs: Managing agent sessions](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/track-copilot-sessions)).
+Commits from **Copilot cloud agent** are authored by Copilot with the person who started the task as **co-author**, are signed (shown as **Verified**), and each commit message links to the **session logs** — so any later session, reviewer, or auditor can trace why a change was made ([GitHub Docs: Managing agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents)).
 
 This is the pattern the exam expects: **short-term memory** for the current session, **long-term memory (e.g., Copilot Memory)** for cross-session preferences and facts, and **durable artifacts** for state that must survive everything.
 
@@ -382,7 +389,7 @@ To correct drift, re-align the agent with the source of truth (re-read the issue
 
 ### Steering and Stopping a Cloud Agent Session
 
-For Copilot cloud agent, GitHub provides direct drift-correction controls ([GitHub Docs: Managing agent sessions](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/track-copilot-sessions)):
+For Copilot cloud agent, GitHub provides direct drift-correction controls ([GitHub Docs: Managing agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents)):
 
 - **Steer:** type a follow-up in the prompt box below the session log to redirect the agent *without stopping it*; Copilot applies it after finishing its current tool call. Each steering message consumes AI credits; steering isn't available for third-party coding agents.
 - **Stop session:** ends the underlying GitHub Actions run and **preserves commits already pushed** — use it when the task is obsolete or you want to restart with a new prompt.
@@ -419,7 +426,7 @@ Prevention is better than correction. Best practices include:
 - **Validate before each write:** Re-read the target file immediately before editing
 - **Keep branches up to date** with the base branch before continuing work
 - **Use transactions:** Group related changes so partial failures don't leave inconsistent state
-- **Short task durations:** Shorter tasks are less likely to experience drift than long-running tasks. Copilot cloud agent enforces this anyway: each session has a hard **59-minute** maximum, works on **one branch** and opens **one PR** per task, and can only change the repository the task was started in. GitHub's advice is to break complex work into smaller tasks; you can set a shorter limit with `timeout-minutes` in `copilot-setup-steps.yml` ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent))
+- **Short task durations:** Shorter tasks are less likely to experience drift than long-running tasks. For Copilot cloud agent sessions that run on **GitHub Actions**, this is enforced: each session has a hard **59-minute** maximum that cannot be extended, and it can only change the repository the task was started in (cloud-sandbox sessions in the newer "Copilot in the cloud" experience can span repositories). In both environments Copilot works on **one branch** at a time and opens **one PR** per task. You can set a shorter limit with `timeout-minutes` (max `59`) in `copilot-setup-steps.yml` ([GitHub Docs: Copilot on GitHub.com — limitations](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github#copilot-work-limitations), [Configure the agent environment](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment))
 - **Environment checks:** Verify environment variables, service health, and auth tokens at the start of each task
 - **Required status checks / branch protection:** Ensure workflows pass (and optionally that branches are up to date) before merging
 
@@ -433,7 +440,7 @@ Prevention is better than correction. Best practices include:
 
 Modern agent workflows span multiple tools and environments. An agent might start work in the IDE, continue in the CLI, and complete tasks in a GitHub-hosted environment — all within the same task. The exam tests whether you understand how continuity is maintained across these boundaries: by relying on **durable artifacts and consistent sources of truth rather than temporary session context**.
 
-In plain terms: each tool (VS Code, the CLI, the cloud agent) starts its own fresh session and cannot read another tool's chat. Continuity therefore means "every tool reads the same records."
+In plain terms: a local session in one tool (VS Code, the CLI) generally can't read another tool's chat. The exception is a **cloud-sandbox session** in the newer "Copilot in the cloud" experience, which can be resumed from GitHub.com, GitHub Mobile, the Copilot app, VS Code, or Copilot CLI (`/resume`) with its history intact ([GitHub Docs: Managing agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents#continue-a-session-from-another-client)). Even then, the durable record is the PR — so continuity still means "every tool reads the same records."
 
 > **📘 In plain words:** Continuity is a relay race. The baton is not the runner's memory of the race — it's the PR link. Each new runner (tool) picks up the baton, reads where things stand, and keeps going. Dropping the baton means a new runner starting from the beginning.
 
@@ -443,9 +450,9 @@ Each environment has different capabilities and limitations:
 
 | Environment | Memory Available | Continuity Mechanism |
 |---|---|---|
-| **IDE (VS Code)** | Short-term (chat session) | Copilot Memory is not listed as used by IDE chat; re-anchor to the PR/issue, repository instructions, and commits |
-| **Copilot CLI (`copilot`)** | Short-term (CLI session) + Copilot Memory | CLI sessions are independent; Copilot Memory (repo facts + the initiating user's preferences) provides continuity |
-| **Copilot cloud agent (runs in a GitHub Actions–powered environment)** | Short-term (agent session) + Copilot Memory | PR, commits, and session logs; Copilot Memory shared with code review and CLI |
+| **IDE (VS Code)** | Short-term (chat session); Copilot Memory only for Local Agent Host sessions after you turn on VS Code's memory setting (off by default) | Re-anchor to the PR/issue, repository instructions, and commits |
+| **Copilot CLI (`copilot`)** | Short-term (CLI session) + Copilot Memory (on by default in interactive sessions; `--enable-memory` for `-p` runs) | Local sessions are independent (`/resume` switches between them and also lists your cloud sessions); Copilot Memory (repo facts + the initiating user's preferences) provides continuity |
+| **Copilot cloud agent (GitHub Actions–based or cloud sandbox)** | Short-term (agent session) + Copilot Memory | PR, commits, and session logs; Copilot Memory shared with code review and CLI; cloud-sandbox sessions can be resumed from other clients |
 | **CI (plain GitHub Actions workflows)** | Short-term (workflow run) only | No cross-run memory; relies on durable artifacts (logs, artifacts, git state) |
 | **Codespaces** | Same as the IDE running in it | Workspace persists while the codespace exists; durable artifacts bridge sessions |
 
@@ -462,8 +469,8 @@ Any tool (IDE, CLI, GitHub UI) can open the same PR and reconstruct progress fro
 
 GitHub-native sharing mechanisms worth knowing:
 
-- **Copilot Memory across features:** a fact learned by cloud agent can be applied later by code review, and vice versa (e.g., code review learns two settings files must stay in sync → cloud agent updates both) ([GitHub Docs](https://docs.github.com/copilot/concepts/agents/copilot-memory)).
-- **Session sharing:** cloud agent sessions are **shared by default** (visible in the repository's Agents tab to anyone with repo access); local CLI/IDE sessions are **unshared by default** and can be shared view-only ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/track-copilot-sessions)).
+- **Copilot Memory across features:** a fact learned by cloud agent can be applied later by code review, and vice versa (e.g., code review learns two settings files must stay in sync → cloud agent updates both) ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
+- **Session sharing:** cloud agent sessions are **shared by default** (visible in the repository's Agents tab to anyone with repo access); local CLI/IDE sessions are **unshared by default** and can be shared view-only ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents)).
 - **Chat ↔ cloud agent:** starting a session from Copilot Chat carries the conversation's context in; afterwards Chat can answer "what changed, what was validated, and why" from the session logs.
 
 ### Preventing Conflicting Context
@@ -482,7 +489,7 @@ GitHub-native sharing mechanisms worth knowing:
 - Reviewing the latest commits and workflow runs before making changes (re-run workflows after changes; check the **Checks** tab)
 - Updating issues/PRs when requirements change
 - Letting GitHub enforce it: **required status checks** and branch protection can require branches to be up to date before merging
-- On the memory side, Copilot Memory's citation validation and 28-day expiry keep learned facts from going stale ([GitHub Docs](https://docs.github.com/copilot/concepts/agents/copilot-memory))
+- On the memory side, Copilot Memory's citation checks and expiry of unreinforced entries keep learned facts from going stale ([GitHub Docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory))
 
 ### Other Continuity Patterns
 
@@ -533,7 +540,7 @@ Use this table for a final review: you should be able to explain each row in one
 | Concept | Key Detail | Exam Tip |
 |---|---|---|
 | Short-Term Memory | Session/task-scoped, volatile, not preserved across sessions | Also called "session memory" — do not confuse with Copilot Memory |
-| Long-Term Memory / Copilot Memory | Curated reusable knowledge; Copilot Memory: deleted after 28 days unused, citation-validated, repository facts + user preferences | Tier 2 — remembers preferences and facts across sessions |
+| Long-Term Memory / Copilot Memory | Curated reusable knowledge; Copilot Memory: expires without reinforcement (90-day default; 28 days in older docs/exam items), citation-checked, repository facts + user preferences | Tier 2 — remembers preferences and facts across sessions |
 | External Memory / Durable Artifacts | Issues, PRs, commits, docs, workflow runs (logs/artifacts: 90-day default) | Tier 3 — source of truth; use for anything that must survive |
 | Memory Scoping | Keep only outcome-relevant info; repo facts limited to their repo | Prevents irrelevant data from cluttering the context window |
 | Context Drift | Actions diverge from the original goal or prior decisions | Fix: re-read, re-validate, re-plan — never just retry |
@@ -543,13 +550,13 @@ Use this table for a final review: you should be able to explain each row in one
 
 ## From the Practice Exams: Facts to Know
 
-Facts the practice questions test for this domain that are easy to miss. Skipped here because they are already covered above: the 28-day expiry, the PR as state anchor, and durable references for handoffs.
+Facts the practice questions test for this domain that are easy to miss. Skipped here because they are already covered above: memory expiry, the PR as state anchor, and durable references for handoffs.
 
 ### Copilot Memory: how entries leave and why stale ones are harmless
 
 | Question | Answer | Trap / distractor |
 |---|---|---|
-| Two ways memories are deleted? | **Manual deletion** (repo owners/admins for repository facts; users for their own preferences) and **automatic expiry after 28 days unused** | Archiving the repo, deleting the source code, or merging PRs do **not** delete memories |
+| Two ways memories are deleted? | **Manual deletion** (users with write access for repository facts; users — and on Business/Enterprise, org/enterprise admins — for preferences) and **automatic expiry** (exam key: "after 28 days"; current docs: 90 days without reinforcement by default) | Archiving the repo, deleting the source code, or merging PRs do **not** delete memories |
 | How does Copilot keep old memories from misleading it? | Each fact has **citations**; they are re-checked against the **current branch** before use, and a memory whose code is gone is **ignored** (ignored ≠ deleted) | "Per-user only" (repo facts are shared with everyone who has memory access), "kept forever until an admin deletes" (false), "blocks memory from closed-unmerged PRs" (backwards: they can create memories; validation guards quality) |
 | Agent PR is thin or has the wrong scope from a one-line issue ("Fix the login bug")? | Write a **clear issue**: problem, context, desired outcome, how to verify | Memory (style only), MCP rate limits, `copilot-setup-steps.yml` resources (runner environment) do not supply missing scope |
 
@@ -559,7 +566,7 @@ Facts the practice questions test for this domain that are easy to miss. Skipped
 |---|---|---|
 | Chat answers are skewed by earlier, unrelated troubleshooting | **Start a new chat** (resets history) and **open the related files / close unrelated ones** (curates the working set) | Deleting memories (destroys durable knowledge), deleting one request, switching to agent mode, disabling features |
 | Copilot CLI context is nearly full but you must keep the progress | `/compact` — summarizes the conversation and continues | `/clear` discards history; `/context` only shows what is loaded; `/yolo` only auto-approves tools |
-| Check token consumption in the CLI | `/usage` | `/context` shows scope, not consumption; `/diff` shows changes |
+| Check token consumption in the CLI | `/usage` (session metrics, per-model token totals) | `/context` visualizes current context-window usage (what's loaded), not session totals; `/diff` shows changes |
 | Review the approach before any change in the CLI | **Plan mode**: Copilot writes the plan to `plan.md` and **stops**; implementation only after you approve | It does not create a branch or PR, and does not start implementing on its own; `--allow-all` removes approvals |
 
 ### Durable evidence of an agent run (GitHub as system of record)
@@ -572,7 +579,7 @@ Facts the practice questions test for this domain that are easy to miss. Skipped
 | Passing `trace.json` / `plan.md` from `agent-run` to later `review` and `deploy` jobs | Upload as artifacts in the producer job and `download-artifact` in each consumer — runners are ephemeral and jobs are isolated |
 
 ```yaml
-- uses: actions/upload-artifact@v4
+- uses: actions/upload-artifact@v7
   with:
     name: agent-outputs
     path: |
@@ -591,7 +598,7 @@ To find out *who deleted* an artifact: audit log event `artifact.destroy` (filte
 |---|---|
 | 👀 (eyes) reaction on the issue | Agent **accepted** the task. No reaction at all means it never accepted: check the assignment and permissions |
 | Timeline updates / commits on the branch | Actively working |
-| Draft PR with checks sitting **idle** | Workflows need a human to click **Approve and run** — normal, not a failure |
+| Draft PR with checks sitting **idle** | Workflows need a user with write access to click **Approve and run workflows** (the default; can be configured to run automatically) — normal, not a failure |
 | No progress for ~55 minutes, you want to continue the *same* work (no redo, same approach) | Confirm state with **View session**, then comment `@copilot` on the **pull request** |
 | Session is dead (e.g., log and PR status silent for 70 minutes) and must restart from the issue context | **Unassign and reassign the issue** to Copilot (fresh session, same issue context) |
 | Reviewer iteration applied to the correct session | Reviewer needs **write access** and mentions `@copilot` in the **PR comments** |
@@ -605,20 +612,20 @@ Live-streaming one task from the terminal: `gh agent-task view <id> --log --foll
 
 Local MCP servers (Docker, `/mcp add`) exist only on one machine, so state and tools are lost when you switch to github.com. For consistent tools on any device with no local setup, use a **GitHub-hosted MCP server** and turn MCP on centrally with the **organization Copilot policy (Enable MCP servers)**. Changing chat mode or disabling toolsets does not unify tools.
 
-> ⚠️ **Where credentials live (state that must not leak):** the coding agent runs outside Actions, so an Actions secret is invisible to it. Agent/MCP credentials go in the **Copilot environment** secrets; for MCP, use the `COPILOT_MCP_` name prefix and reference the variable name from the MCP config. Anything committed (instructions file, agent config, plaintext `apiKey`) is readable by every repo reader.
+> ⚠️ **Where credentials live (state that must not leak):** Copilot cloud agent doesn't read your repository's **Actions** secrets. Agent/MCP credentials go in the dedicated **Agents** secrets and variables (repository or organization level; formerly the `copilot` environment, now migrated automatically). For MCP, use the `COPILOT_MCP_` name prefix and reference the variable name from the MCP config ([GitHub Docs: secrets and variables for cloud agent](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables)). Anything committed (instructions file, agent config, plaintext `apiKey`) is readable by every repo reader.
 
 ### Modernization agent files (state across stages)
 
 The app-modernization agent writes its state under `.github/upgrades/{scenario}`: `assessment.md` (analysis: breaking changes, deprecated APIs; written before the upgrade), `plan.md` (strategy), and `tasks.md` (live checklist: each task cycles start, execute, validate (build and test), complete). To verify each upgrade step and test results, read `tasks.md`. The site teaches `tasks.md` here even though the saved exam key lists `assessment.md`, which is frozen before execution and has no step status.
 
-> 🎯 **Exam angle:** Match the question's verb to the mechanism: *remember a fact long-term* → memory or an artifact; *forget* → manual delete or 28 days unused; *stale memory* → citation validation (ignored, not deleted); *too much old chat* → new chat or `/compact`; *nudge a live agent* → `@copilot` in the PR; *restart a dead agent* → unassign/reassign.
+> 🎯 **Exam angle:** Match the question's verb to the mechanism: *remember a fact long-term* → memory or an artifact; *forget* → manual delete or automatic expiry (28 days in exam items); *stale memory* → citation validation (ignored, not deleted); *too much old chat* → new chat or `/compact`; *nudge a live agent* → `@copilot` in the PR; *restart a dead agent* → unassign/reassign.
 
 ## Recap: Key Takeaways
 
 - An agent's working context lives in the **session** and disappears when the session ends.
-- **Copilot Memory** (public preview) stores learned repository facts and user preferences across sessions.
-- Copilot Memory entries unused for **28 days** are deleted; repository facts are used only after their citations validate against the current branch.
-- Copilot Memory is used by cloud agent, code review (repository facts only), Copilot CLI, and agentic autofix.
+- **Copilot Memory** (all paid Copilot plans) stores learned repository facts and user preferences across sessions.
+- Copilot Memory entries expire if Copilot doesn't reinforce them (**90 days** by default today; exam items written against older docs say **28 days** unused); repository facts are checked against their citations on the current branch before use.
+- Copilot Memory is used by cloud agent, code review and agentic autofix (repository facts only), Copilot CLI, the Copilot app, and more.
 - Rules that must always apply go in **custom instructions**, not Copilot Memory.
 - **Issues, PRs, and commits** are the durable source of truth; workflow logs and artifacts expire after **90 days** by default.
 - Use the **PR description** as the state anchor: task, plan, decisions, progress, next step.
@@ -697,12 +704,12 @@ Use a personal repository you can experiment in (a small Node.js or Python proje
 
 **5.** Copilot Memory stored a fact from a PR that was closed without merging, and the code it described was never added. What happens when Copilot later considers using that fact?
 
-- A. It uses the fact because facts are only deleted after 28 days
+- A. It uses the fact because facts only expire after a fixed period
 - B. It checks the fact's citations against the current branch and does not use it if the code doesn't substantiate it
 - C. It asks a repository owner to approve the fact
 - D. It applies the fact only during Copilot code review
 
-> **✅ Answer:** B — Repository facts are citation-validated against the current branch; only validated facts are used.
+> **✅ Answer:** B — Repository facts are checked against their citations on the current branch before use; a fact the code doesn't substantiate is not relied on (though GitHub notes the check isn't guaranteed to catch every outdated fact).
 
 ---
 

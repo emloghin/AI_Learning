@@ -1,0 +1,30 @@
+{
+  "store": "gh600",
+  "groups": [
+    {
+      "title": "Start here",
+      "pages": [
+        ["index", "Home"],
+        ["basics", "Fundamentals"]
+      ]
+    },
+    {
+      "title": "Exam domains",
+      "pages": [
+        ["domain-1", "D1 · Architecture &amp; SDLC"],
+        ["domain-2", "D2 · Tools &amp; MCP"],
+        ["domain-3", "D3 · Memory &amp; State"],
+        ["domain-4", "D4 · Evaluation &amp; Tuning"],
+        ["domain-5", "D5 · Multi-Agent"],
+        ["domain-6", "D6 · Guardrails"]
+      ]
+    },
+    {
+      "title": "Reference",
+      "pages": [
+        ["glossary", "Glossary"],
+        ["resources", "Resources"]
+      ]
+    }
+  ]
+}

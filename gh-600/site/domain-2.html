@@ -1,45 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-store="gh600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Domain 2: Tool Use, MCP & Environment Interaction — GH-600 Study</title>
+<script>try{var t=localStorage.getItem('gh600:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.section td code,.callout code,.diagram-caption code{background:var(--primary-light);color:var(--primary);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:13px}.callout p+p{margin-top:8px}.callout ul{margin:8px 0 0 20px}</style>
 </head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-logo"><span>GH-</span>600</div>
-    <nav class="header-nav">
-      <a href="index.html">Home</a>
-      <a href="basics.html">Start Here</a>
-      <a href="domain-1.html">D1: Architecture</a>
-      <a href="domain-2.html" class="active">D2: Tooling &amp; MCP</a>
-      <a href="domain-3.html">D3: Memory &amp; State</a>
-      <a href="domain-4.html">D4: Evaluation</a>
-      <a href="domain-5.html">D5: Multi-Agent</a>
-      <a href="domain-6.html">D6: Guardrails</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="resources.html">Resources</a>
-    </nav>
-  </div>
+<body data-page="domain-2">
+<div class="read-progress" aria-hidden="true"><div></div></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="header-logo" href="index.html"><span>GH-</span>600</a>
+  <span class="topbar-crumb">Exam domains <b>›</b> D2 · Tools &amp; MCP</span>
+  <span class="topbar-progress" title="Pages you marked as done"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">◐</button>
 </header>
-
+<div class="shell">
+<aside class="sidebar" aria-label="Site navigation">
+<nav>
+<div class="nav-group">
+<div class="nav-group-title">Start here<span class="nav-count"></span></div>
+<a href="index.html" data-page="index">Home</a>
+<a href="basics.html" data-page="basics">Fundamentals</a>
+</div>
+<div class="nav-group current">
+<div class="nav-group-title">Exam domains<span class="nav-count"></span></div>
+<a href="domain-1.html" data-page="domain-1">D1 · Architecture &amp; SDLC</a>
+<a href="domain-2.html" data-page="domain-2" class="active" aria-current="page">D2 · Tools &amp; MCP</a>
+<a href="domain-3.html" data-page="domain-3">D3 · Memory &amp; State</a>
+<a href="domain-4.html" data-page="domain-4">D4 · Evaluation &amp; Tuning</a>
+<a href="domain-5.html" data-page="domain-5">D5 · Multi-Agent</a>
+<a href="domain-6.html" data-page="domain-6">D6 · Guardrails</a>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">Reference<span class="nav-count"></span></div>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+<a href="resources.html" data-page="resources">Resources</a>
+</div>
+</nav>
+</aside>
+<div class="content">
 <section class="hero">
   <div class="hero-badge">Domain 2 · Weight: 20–25% ★ Heaviest</div>
   <h1>Domain 2: Tool Use, MCP &amp; Environment Interaction</h1>
   <p>(official name: <em>Implement tool use and environment interaction</em>)</p>
+  <div class="hero-meta"><span>⏱ about 61 min of reading</span><span>Page 4 of 10</span></div>
 </section>
-
 <main class="main">
+<details class="toc-inline"><summary>On this page</summary><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#0-why-domain-2-matters-most">0. Why Domain 2 Matters Most</a>
+<a href="#1-the-five-core-tools-web-todo-tools">1. The Five Core Tools + Web &amp; Todo Tools</a>
+<a href="#2-agent-profile-configuration">2. Agent Profile Configuration</a>
+<a href="#3-exam-critical-artifact-paths-memorize-these">3. Exam-Critical Artifact Paths (Memorize These)</a>
+<a href="#4-mcp-architecture-servers">4. MCP Architecture &amp; Servers</a>
+<a href="#5-ci-integration-copilot-cli-in-pipelines">5. CI Integration: Copilot CLI in Pipelines</a>
+<a href="#6-execution-contexts">6. Execution Contexts</a>
+<a href="#7-safe-execution-patterns">7. Safe Execution Patterns</a>
+<a href="#8-autonomous-actions-creating-branches-prs">8. Autonomous Actions: Creating Branches &amp; PRs</a>
+<a href="#9-putting-it-all-together-scenario-walkthrough">9. Putting It All Together: Scenario Walkthrough</a>
+<a href="#instructor-summary-domain-2-exam-checklist">Instructor Summary: Domain 2 Exam Checklist</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav></details>
 <div class="section">
 <p>This is the single most important domain on the exam: up to a quarter of your score. Master the core tool aliases, MCP architecture, agent profile configuration, execution contexts, and safe execution patterns. Most scenario questions in this domain test whether you can choose the <em>right tool with the right permission</em> for the job.</p>
 <p>Official module: <a href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/" target="_blank" rel="noopener">Tooling, MCP, and Agent Execution Environments</a></p>
-
 </div>
 <div class="section">
 <h2 id="what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</h2>
@@ -53,7 +83,6 @@
 </ul>
 <p>Why it matters: this is the heaviest domain (20–25%), and most of its questions are &quot;pick the right tool/config with the least permission&quot; scenarios you can reason through once the building blocks are clear.</p>
 <p><strong>Prerequisites:</strong> basic Git (branches, commits, pull requests), what a GitHub Actions workflow is, and the Copilot surfaces (VS Code, Copilot CLI, Copilot cloud agent on GitHub.com). If any are unfamiliar, start with <a href="basics.html">Fundamentals</a>. Domain 1&#39;s ideas on autonomy and governance (<a href="domain-1.html">Domain 1</a>) are assumed here.</p>
-
 </div>
 <div class="section">
 <h2 id="official-skills-measured">Official Skills Measured</h2>
@@ -88,7 +117,6 @@
 <li>Implement escalation paths → see <a href="#escalation-paths">Escalation Paths</a></li>
 <li>Implement traceability and accountability for agent actions → see <a href="#traceability-and-accountability">Traceability and Accountability</a></li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="0-why-domain-2-matters-most">0. Why Domain 2 Matters Most</h2>
@@ -103,7 +131,6 @@
 <li>Safe execution patterns: retries, rollbacks, escalation paths</li>
 </ul>
 <p>Let&#39;s dive in.</p>
-
 </div>
 <div class="section">
 <h2 id="1-the-five-core-tools-web-todo-tools">1. The Five Core Tools + Web &amp; Todo Tools</h2>
@@ -286,14 +313,13 @@
 <div class="diagram-caption">Figure 2.1: Tool Permission Decision Tree. Follow the arrows from top to bottom and pick the least-privileged tool that meets your task&#39;s needs.</div></div>
 <div class="callout warning"><p><strong>⚠️ Exam Alert:</strong> The exam will present scenarios where you must choose between <strong>execute</strong> and <strong>edit</strong>. Example: &quot;The agent needs to add a new function to auth.py.&quot; The correct answer is <strong>edit</strong>, not execute, because you only need to write a file, not run a shell command. If the answer says &quot;use execute to create the file,&quot; that&#39;s a trap. Execute is for running commands, not editing files.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Assuming <code>search</code> lets the agent search GitHub issues or PRs. <code>search</code> only looks through files in the workspace; issues and PRs come from GitHub MCP server tools such as <code>github/search_issues</code>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="2-agent-profile-configuration">2. Agent Profile Configuration</h2>
 <p>A custom agent is defined by an <strong>agent profile</strong>: a Markdown file with YAML frontmatter. At repository level it&#39;s stored at <code>.github/agents/*.agent.md</code>. Profiles can also be defined at organization and enterprise level; on name conflicts, the lowest level wins (repository over organization over enterprise). The profile declares which tools the agent can use, any extra MCP servers, the model, and more. The Markdown body (max 30,000 characters) holds the agent&#39;s instructions.</p>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> An agent profile is a job description card. The top section (the <strong>YAML frontmatter</strong>, between two <code>---</code> lines, written as <code>key: value</code> pairs) is the HR form: title, role summary, which keys they get. The body underneath is the free-text briefing on how to do the job.</p></div>
 <p>Here&#39;s the anatomy of an agent profile:</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 description: &gt;
   My code review assistant that checks for security
   vulnerabilities and suggests fixes.
@@ -319,7 +345,7 @@ disable-model-invocation: false
 # Security Reviewer Agent
 
 This agent reviews pull requests for security issues.
-It checks for OWASP Top 10 patterns and suggests fixes.</div>
+It checks for OWASP Top 10 patterns and suggests fixes.</div></div>
 <ul>
 <li><code>description</code> (required) and <code>name</code> identify the agent.</li>
 <li><code>tools</code> lists three built-in aliases plus <code>vulnerability-db/*</code> — every tool from the MCP server defined just below.</li>
@@ -329,7 +355,7 @@ It checks for OWASP Top 10 patterns and suggests fixes.</div>
 </ul>
 <h3 id="worked-example-an-annotated-beginner-profile">Worked Example: An Annotated Beginner Profile</h3>
 <p>This is a complete, minimal profile for a documentation helper you could use in VS Code. YAML comments (<code>#</code>) explain each field and are ignored by Copilot:</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 # Required. Shown in the agent picker; Copilot also reads it to decide when the agent fits.
 description: Updates Markdown docs under docs/ to match code changes. Never edits code.
 # Optional. Display name; if omitted, the filename (docs-writer) is used.
@@ -345,7 +371,7 @@ disable-model-invocation: true
 You update documentation in docs/ so it matches the current code.
 - Read the relevant source files before editing any doc.
 - Only edit files under docs/.
-- Keep the existing heading structure and tone.</div>
+- Keep the existing heading structure and tone.</div></div>
 <ul>
 <li>Save it as <code>.github/agents/docs-writer.agent.md</code>; VS Code detects agents in that folder (<a href="https://code.visualstudio.com/docs/copilot/customization/custom-agents" target="_blank" rel="noopener">VS Code docs</a>).</li>
 <li><code>tools</code> is the enforced limit; &quot;Only edit files under docs/&quot; in the body is guidance (enforce paths with hooks or rulesets).</li>
@@ -416,19 +442,19 @@ You update documentation in docs/ so it matches the current code.
 <li><strong>Restrict specific shell commands at run time:</strong> in Copilot CLI use <code>--allow-tool=&#39;shell(npm test)&#39;</code> / <code>--deny-tool=&#39;shell(git push)&#39;</code> (deny always wins). In Copilot cloud agent, where tool calls are pre-approved, use a <code>preToolUse</code> hook in <code>.github/hooks/*.json</code> to deny unwanted commands.</li>
 </ul>
 <p>For example, this profile grants <code>execute</code> but can only <em>ask</em> the agent to limit itself to two commands:</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 description: Build and test agent for CI pipelines
 name: ci-builder
 tools: [&quot;read&quot;, &quot;edit&quot;, &quot;execute&quot;]
 ---
 
-Only run `npm test` and `npm run build`. Only modify files under src/ and tests/.</div>
+Only run `npm test` and `npm run build`. Only modify files under src/ and tests/.</div></div>
 <p>The enforcement happens when you launch it. This Copilot CLI command turns those wishes into rules:</p>
-<div class="code-block"># Enforce the command allow-list when running the agent with Copilot CLI
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Enforce the command allow-list when running the agent with Copilot CLI
 copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
   --allow-tool=&#39;shell(npm test)&#39; --allow-tool=&#39;shell(npm run build)&#39; \
   --allow-tool=&#39;write(src/*.ts)&#39; --allow-tool=&#39;write(tests/*.ts)&#39; \
-  --no-ask-user</div>
+  --no-ask-user</div></div>
 <ul>
 <li><code>-p &quot;...&quot;</code> runs one prompt non-interactively and exits; <code>--agent ci-builder</code> selects the profile above.</li>
 <li>Each <code>--allow-tool=&#39;shell(...)&#39;</code> pre-approves one exact command; anything else is denied in <code>-p</code> mode.</li>
@@ -472,7 +498,6 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 </tr>
 </tbody></table></div>
 <p>The runtime matches the prompt against each agent&#39;s <code>name</code> and <code>description</code>, runs the selected sub-agent in an <strong>isolated context</strong> with its own restricted tools, and streams <code>subagent.selected</code> / <code>started</code> / <code>completed</code> / <code>failed</code> events to the parent session. Session-level <code>availableTools</code> (allowlist) and <code>excludedTools</code> (blocklist) apply to everyone first; <code>defaultAgent.excludedTools</code> hides tools only from the main agent so it must delegate.</p>
-
 </div>
 <div class="section">
 <h2 id="3-exam-critical-artifact-paths-memorize-these">3. Exam-Critical Artifact Paths (Memorize These)</h2>
@@ -535,7 +560,7 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 </tr>
 <tr>
 <td><code>.github/workflows/copilot-setup-steps.yml</code></td>
-<td><strong>Copilot cloud agent environment setup.</strong> A special Actions workflow that must contain a single job named <code>copilot-setup-steps</code>. Its steps run in the agent&#39;s ephemeral GitHub Actions environment <strong>before Copilot cloud agent starts working</strong> (preinstall tools/dependencies, pick larger or self-hosted runners). Only <code>steps</code>, <code>permissions</code>, <code>runs-on</code>, <code>services</code>, <code>snapshot</code>, and <code>timeout-minutes</code> (max 59) are honored, and the file must be on the default branch. Copilot gets its own token. This file isn&#39;t a reusable step for your own CI workflows.</td>
+<td><strong>Copilot cloud agent environment setup.</strong> A special Actions workflow that must contain a single job named <code>copilot-setup-steps</code>. It applies only when the session runs on GitHub Actions, not in a cloud sandbox. Its steps run in the agent&#39;s ephemeral Actions environment <strong>before Copilot cloud agent starts working</strong> (preinstall tools/dependencies, pick larger or self-hosted runners). Only <code>steps</code>, <code>permissions</code>, <code>runs-on</code>, <code>services</code>, <code>snapshot</code>, and <code>timeout-minutes</code> (max 59) are honored, and the file must be on the default branch. Copilot gets its own token. This file isn&#39;t a reusable step for your own CI workflows.</td>
 </tr>
 </tbody></table></div>
 <h3 id="group-4-mcp-configuration-how-the-agent-connects-to-servers">Group 4: MCP Configuration (How the Agent Connects to Servers)</h3>
@@ -573,7 +598,6 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 </tbody></table></div>
 <div class="callout warning"><p><strong>⚠️ Critical Path Memorization:</strong> The exam will give you scenarios like &quot;Where do you define reusable prompts?&quot; The answer is <code>.github/prompts/*.prompt.md</code>. Or &quot;Where do you configure MCP servers?&quot; The answer depends on the surface: repository settings (cloud agent / code review), <code>mcp-servers</code> in an agent profile, <code>.mcp.json</code> / <code>.github/mcp.json</code> (Copilot CLI), or <code>.vscode/mcp.json</code> (VS Code). Know the difference between all of them.</p></div>
 <div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Putting a custom agent definition in <code>AGENTS.md</code>, or MCP servers for Copilot CLI in <code>.vscode/mcp.json</code>. <code>AGENTS.md</code> holds instructions, not agent definitions (those go in <code>.github/agents/</code>), and Copilot CLI doesn&#39;t read <code>.vscode/mcp.json</code>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="4-mcp-architecture-servers">4. MCP Architecture &amp; Servers</h2>
@@ -663,7 +687,7 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 <h3 id="how-mcp-servers-work-in-github">How MCP Servers Work in GitHub</h3>
 <p>Each server entry specifies how to connect. Local servers use a <strong>command</strong> (<code>type</code>: <code>local</code> or <code>stdio</code>, with <code>command</code> and <code>args</code>). Remote servers use a <strong>URL</strong> (<code>type</code>: <code>http</code> for Streamable HTTP, or the legacy <code>sse</code>). For Copilot cloud agent, every server also needs a <code>tools</code> list. Secrets must be Agents secrets/variables whose names start with <code>COPILOT_MCP_</code>.</p>
 <p>This JSON, pasted into repository <strong>Settings → Copilot → MCP servers</strong>, defines one local and one remote server:</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;mcpServers&quot;: {
     &quot;vulnerability-db&quot;: {
       &quot;type&quot;: &quot;local&quot;,
@@ -683,7 +707,7 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
       &quot;tools&quot;: [&quot;*&quot;]
     }
   }
-}</div>
+}</div></div>
 <p>Line by line:</p>
 <ul>
 <li><code>&quot;mcpServers&quot;</code> — the top-level object; each key inside is a server name you choose. That name becomes the prefix in tool references (<code>vulnerability-db/&lt;tool&gt;</code>).</li>
@@ -721,11 +745,10 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 <li><strong>MCP Registry URL:</strong> your registry&#39;s base URL</li>
 <li><strong>Restrict MCP access to registry servers:</strong> <strong>Allow all</strong> (any server) or <strong>Registry only</strong> (only servers in the registry; local servers must also be listed, with exactly matching IDs)</li>
 </ul>
-<p>Copilot CLI enforces the enterprise allow list fail-closed (it blocks non-default servers if the policy can&#39;t be verified). Built-in default servers are exempt. Just like tools, MCP servers follow the principle of least privilege.</p>
+<p>Beyond the Learn content, GitHub Docs note that registry-based <strong>Registry only</strong> enforcement is in <strong>public preview</strong>, matches servers by name/ID only, and can be bypassed by editing local config files. With multiple seats, enterprise policy beats org policy and Registry only beats Allow all (<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/mcp-private-registry-enforcement" target="_blank" rel="noopener">Docs</a>). For stricter control, GitHub recommends an <strong>enterprise allowlist/denylist</strong> in the enterprise <code>managed-settings.json</code> (<code>allowedMcpServers</code> / <code>deniedMcpServers</code>). It matches by name, URL or stdio command, users can&#39;t override it, and it doesn&#39;t apply to MCP servers defined in custom agent profiles. A malformed list is treated as an empty allowlist, which blocks everything except built-in default servers (<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist" target="_blank" rel="noopener">Docs</a>). For the exam, the Learn answer stays <strong>Registry only</strong>. Just like tools, MCP servers follow the principle of least privilege.</p>
 <p>Allow list enforcement is tied to the <strong>Copilot seat that governs the user</strong>, and a newly selected policy <strong>applies immediately</strong> to all developers. Remember the division of labor: the <strong>server</strong> exposes tools, the <strong>registry</strong> makes approved servers discoverable, the <strong>allow list</strong> decides which servers are permitted.</p>
 <div class="callout tip"><p><strong>🎯 Exam angle:</strong> MCP governance questions are usually &quot;which knob?&quot; questions. &quot;Developers should <em>find</em> approved servers&quot; → registry. &quot;Developers must <em>only use</em> approved servers&quot; → registry <strong>plus</strong> the <em>Registry only</em> allow list policy. &quot;This one agent needs one extra server&quot; → <code>mcp-servers</code> in its profile. &quot;Cloud agent in this repo needs a server&quot; → repository MCP settings.</p></div>
 <div class="callout tip"><p><strong>📘 Teaching Tip: MCP vs. Direct API.</strong> Why use MCP instead of having the agent call the API directly? Three reasons. (1) <strong>Standardization:</strong> any MCP client can talk to any MCP server, with no custom integration code. (2) <strong>Security:</strong> MCP servers can enforce authentication, rate-limiting, and audit logging, and registries plus allow lists let the organization govern which servers are used. (3) <strong>Discoverability:</strong> agents discover available tools from the server in a structured format. The exam will expect you to know these benefits.</p></div>
-
 </div>
 <div class="section">
 <h2 id="5-ci-integration-copilot-cli-in-pipelines">5. CI Integration: Copilot CLI in Pipelines</h2>
@@ -739,10 +762,10 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Running Copilot CLI in CI is like leaving a contractor alone in the building overnight. Before you leave, you write down exactly which rooms they may enter (<code>--allow-tool</code>), tell them not to wait for you to answer questions (<code>--no-ask-user</code>), and give them a visitor badge that expires when the shift ends (<code>GITHUB_TOKEN</code>).</p></div>
 <h3 id="the-copilot-cli-command">The copilot CLI Command</h3>
 <p>The command you&#39;ll use in CI is:</p>
-<div class="code-block">copilot -p &quot;Review this PR for security vulnerabilities&quot; \
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">copilot -p &quot;Review this PR for security vulnerabilities&quot; \
   --agent security-reviewer \
   --allow-tool=&#39;shell(git:*)&#39; \
-  --no-ask-user</div>
+  --no-ask-user</div></div>
 <p>It runs the <code>security-reviewer</code> agent once, pre-approves any <code>git</code> subcommand (<code>git:*</code>), and never stops to ask questions. Each flag is explained below.</p>
 <h3 id="key-command-line-flags">Key Command-Line Flags</h3>
 <div class="table-wrap"><table>
@@ -776,7 +799,7 @@ copilot -p &quot;Fix the failing build&quot; --agent ci-builder \
 <li><strong>A fine-grained PAT with the &quot;Copilot Requests&quot; permission</strong>, stored as a secret and passed as <code>COPILOT_GITHUB_TOKEN</code>. This separates Copilot&#39;s permissions from the job&#39;s <code>GITHUB_TOKEN</code> and bills a specific user&#39;s seat. <strong>Classic PATs (<code>ghp_</code>) aren&#39;t supported.</strong></li>
 </ul>
 <p>Here&#39;s a complete workflow that reviews every PR with a custom agent:</p>
-<div class="code-block">name: Agent Review
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: Agent Review
 on: [pull_request]
 
 permissions:
@@ -787,7 +810,7 @@ jobs:
   agent-review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Copilot CLI
         run: npm install -g @github/copilot
@@ -800,7 +823,7 @@ jobs:
           copilot -p &quot;Review this PR for security issues&quot; \
             --agent security-reviewer \
             --allow-tool=&#39;shell(git:*)&#39; \
-            --no-ask-user</div>
+            --no-ask-user</div></div>
 <p>Annotated:</p>
 <ul>
 <li><code>on: [pull_request]</code> — runs on every PR event (opened, new commits, reopened).</li>
@@ -840,7 +863,7 @@ jobs:
 </tbody></table></div>
 <p>Agentic workflows <strong>extend</strong> CI/CD (&quot;Continuous AI&quot;), they don&#39;t replace it. Their <a href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/4-execution-context-boundaries" target="_blank" rel="noopener">guardrails</a>: read-only tokens by default, <strong>safe outputs</strong> (the agent proposes; a separate gated step decides what&#39;s written), zero secrets in the agent process, sandboxed containerized execution, network isolation with allowlisted egress, and threat detection that scans proposed outputs before any write.</p>
 <p>A minimal agentic workflow file looks like this:</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 on:
   schedule: daily
 permissions:
@@ -853,7 +876,7 @@ tools:
   github:
 ---
 
-Create a concise daily status report of recent issues, PRs, and commits.</div>
+Create a concise daily status report of recent issues, PRs, and commits.</div></div>
 <ul>
 <li><code>on: schedule: daily</code> — runs once a day.</li>
 <li><code>permissions</code> — read-only: the agent itself can&#39;t write anything.</li>
@@ -861,7 +884,6 @@ Create a concise daily status report of recent issues, PRs, and commits.</div>
 <li><code>tools: github:</code> — gives the agent the GitHub tools it needs to read issues, PRs, and commits.</li>
 <li>The body is the instruction in plain language; it gets compiled into a lock file that Actions runs.</li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="6-execution-contexts">6. Execution Contexts</h2>
@@ -869,18 +891,18 @@ Create a concise daily status report of recent issues, PRs, and commits.</div>
 <div class="callout tip"><p><strong>📘 In plain words:</strong> Execution context answers &quot;which building, which floor, which badge?&quot; The <strong>repository</strong> is the building, the <strong>branch</strong> is the floor the agent is allowed to work on, and the <strong>workflow permissions/token</strong> are the badge that decides which doors open.</p></div>
 <h3 id="repository-scope">Repository Scope</h3>
 <p>Agents always operate within a repository. They can read and modify code only in that repository and interact with its issues, pull requests, and workflows. They <strong>don&#39;t have access to other repositories</strong> unless explicitly granted (for example, a wider-scoped token for the GitHub MCP server). For Copilot cloud agent, you enable and configure this boundary at <strong>Settings → Copilot → Cloud agent</strong>. Custom agents then refine <em>what</em> the agent can do inside that boundary through <code>tools</code> and their instructions.</p>
-<p>GitHub Docs list the hard limits for cloud agent (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener">about cloud agent</a>): it can only change the <strong>one repository</strong> the task was started in, works on <strong>one branch at a time</strong> and opens <strong>one PR per task</strong>, and each session has a <strong>maximum of 59 minutes</strong> — so break big jobs into smaller tasks.</p>
+<p>GitHub Docs list the hard limits for cloud agent (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener">about cloud agent</a>): it works on <strong>one branch at a time</strong> and opens <strong>one PR per task</strong>. On <strong>GitHub Actions</strong> it can only change the <strong>one repository</strong> the task was started in (cloud sandbox sessions can work across multiple repositories), and each session has a <strong>maximum of 59 minutes</strong>, so break big jobs into smaller tasks.</p>
 <h3 id="branch-based-scope">Branch-Based Scope</h3>
 <p>Agents don&#39;t work directly on the default branch. Copilot cloud agent <strong>creates a new branch</strong> from the base branch you select (default branch unless you choose another one when delegating the task), commits its changes there, and the changes reach the base branch only through a <strong>pull request</strong> and review. Branch scope is <strong>enforced by the execution context, not by the custom agent profile</strong>. Custom agents control files, tools, and behavior, but not branch creation, pull request behavior, or isolation. In CI workflows, the workflow run determines the branch the agent works on.</p>
 <p>GitHub Docs add the hard limits (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">risks and mitigations</a>): the agent can push to <strong>only one branch</strong> — a new <code>copilot/</code> branch, or the PR&#39;s own branch when you mention <code>@copilot</code> on an existing PR. It can only perform simple pushes (it can&#39;t run <code>git push</code> or other Git commands directly) and is subject to branch protections and required checks.</p>
 <p>The profile below shows what you <em>can&#39;t</em> do: there&#39;s no branch setting to add.</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 description: Feature-specific refactoring agent
 name: feature-refactor
 tools: [&quot;read&quot;, &quot;edit&quot;]
 # No branch setting exists in the profile: the branch comes from the
 # execution context (cloud agent&#39;s base branch, or the workflow&#39;s ref)
----</div>
+---</div></div>
 <ul>
 <li><code>tools: [&quot;read&quot;, &quot;edit&quot;]</code> controls what the agent can do once it&#39;s working.</li>
 <li>The comment is the lesson: to work against <code>release/2.0</code>, choose that base branch when you start the task (or check out that ref in your workflow).</li>
@@ -896,8 +918,8 @@ tools: [&quot;read&quot;, &quot;edit&quot;]
 </ul>
 <p>This is generally the <strong>safest</strong> execution context for autonomous work, because the runner is isolated and discarded. GitHub still warns that invoking Copilot CLI directly in workflow steps gives it broad access to the workflow environment, so review triggers and permissions carefully. Fork-triggered pull request workflows are particularly at risk.</p>
 <h3 id="environment-specific-constraints">Environment-Specific Constraints</h3>
-<p>Copilot cloud agent runs in an ephemeral, GitHub Actions-powered environment. You adapt it to your environment&#39;s constraints in three places.</p>
-<p><strong>1. Setup steps</strong> (<code>.github/workflows/copilot-setup-steps.yml</code>, <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment" target="_blank" rel="noopener">Docs</a>):</p>
+<p>Copilot cloud agent sessions run in an ephemeral environment: a GitHub-hosted <strong>cloud sandbox</strong> (the default where you can choose), a <strong>GitHub Actions</strong> runner, or a custom environment (<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes" target="_blank" rel="noopener">Docs</a>). You adapt it to your environment&#39;s constraints in three places.</p>
+<p><strong>1. Setup steps</strong> (<code>.github/workflows/copilot-setup-steps.yml</code>, <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment" target="_blank" rel="noopener">Docs</a>). These apply <strong>only when the session runs on GitHub Actions</strong>, so pick Actions when delegating if you need them:</p>
 <ul>
 <li>Deterministically <strong>preinstall tools and dependencies</strong>, especially private ones Copilot can&#39;t discover by trial and error.</li>
 <li>Switch <code>runs-on</code> to <strong>larger runners</strong> (more CPU/memory/disk, Azure private networking) or <strong>self-hosted runners</strong> (access to internal resources; GitHub recommends ephemeral single-use runners, e.g. via ARC).</li>
@@ -907,18 +929,17 @@ tools: [&quot;read&quot;, &quot;edit&quot;]
 <li>If a setup step exits non-zero, Copilot <strong>skips the remaining setup steps and starts working anyway</strong> with the current environment. Any <code>fetch-depth</code> you set on checkout is overridden.</li>
 <li>Copilot code review reuses this file by default, or you can give it its own <code>copilot-code-review.yml</code>.</li>
 </ul>
-<p><strong>2. Firewall</strong> (Settings → Copilot → <strong>Internet access</strong>, <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/customize-the-agent-firewall" target="_blank" rel="noopener">Docs</a>):</p>
+<p><strong>2. Firewall</strong> (Settings → Copilot → <strong>Internet access</strong>, <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall" target="_blank" rel="noopener">Docs</a>):</p>
 <ul>
 <li>On by default to limit data exfiltration. GitHub hosts Copilot needs are always allowed, and a <strong>recommended allowlist</strong> (OS package repos, container registries, language package registries, certificate authorities, Playwright browser hosts) is on by default.</li>
 <li>Org settings: <em>Enable firewall</em> and <em>Recommended allowlist</em> are <strong>Enabled / Disabled / Let repositories decide</strong> (default); <em>Allow repository custom rules</em> is Enabled by default. Org custom rules apply to all repos and can&#39;t be deleted at repo level; org and repo rules combine.</li>
 <li>Custom rules: a <strong>domain</strong> allows that domain and its subdomains; a <strong>URL</strong> allows only that scheme, host, and path (plus descendant paths).</li>
 <li>A blocked request adds a warning (blocked address + command) to the PR body or a comment.</li>
-<li>Limits: applies only to processes the agent starts through its Bash tool, <strong>not to MCP server processes or setup steps</strong>, and only inside the GitHub Actions appliance. It isn&#39;t compatible with <strong>self-hosted runners</strong> (you must disable it) or <strong>Windows</strong>; use your own network controls there.</li>
+<li>Limits: applies only to processes the agent starts through its Bash tool, <strong>not to MCP server processes or setup steps</strong>, and it only operates inside the agent&#39;s environment (Actions runner or cloud sandbox). In cloud sandboxes it also covers the built-in Playwright MCP server and its browsers. It isn&#39;t compatible with <strong>self-hosted runners</strong> (you must disable it) or <strong>Windows</strong>; use your own network controls there.</li>
 </ul>
 <p><strong>3. Secrets and variables:</strong> MCP and environment secrets for the cloud agent are <strong>Agents secrets/variables</strong> (MCP ones prefixed <code>COPILOT_MCP_</code>), not inherited Actions secrets. For deployments, <strong>environments</strong> add approvals, restrict secrets, and control targets.</p>
 <div class="callout warning"><p><strong>⚠️ Exam Trap:</strong> &quot;Copilot needs a package from <code>packages.contoso.corp</code>&quot; → add a firewall <strong>custom allowlist</strong> rule (org or repo), don&#39;t disable the firewall. &quot;Copilot can&#39;t install a private dependency&quot; → preinstall it in <strong>copilot-setup-steps</strong>. &quot;Copilot must reach an internal network&quot; → <strong>self-hosted</strong> or private-networked larger runners, with the integrated firewall disabled and your own controls in place.</p></div>
 <div class="callout"><p><strong>🎓 Teaching Tip: Context Choice.</strong> When the exam asks which execution context is appropriate for a given task, think: <em>Does this agent need the whole repository or just one branch? Does it run in CI (isolated, auditable) or in the IDE (connected to a developer&#39;s local environment)?</em> CI or cloud-agent execution is generally preferred for autonomous actions because of its sandboxed, auditable nature.</p></div>
-
 </div>
 <div class="section">
 <h2 id="7-safe-execution-patterns">7. Safe Execution Patterns</h2>
@@ -933,7 +954,7 @@ tools: [&quot;read&quot;, &quot;edit&quot;]
 </ul>
 <h3 id="retries">Retries</h3>
 <p>Transient failures (network blips, rate limits, temporary service unavailability) should be retried a <strong>bounded</strong> number of times. The standard pattern is <strong>exponential backoff with jitter</strong>:</p>
-<div class="code-block"># Retry with exponential backoff (illustrative pseudocode)
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Python</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Retry with exponential backoff (illustrative pseudocode)
 max_retries = 3
 for attempt in range(max_retries):
     try:
@@ -943,7 +964,7 @@ for attempt in range(max_retries):
         if attempt == max_retries - 1:
             escalate_to_human(error)
             break
-        sleep(2 ** attempt + random.uniform(0, 1))</div>
+        sleep(2 ** attempt + random.uniform(0, 1))</div></div>
 <ul>
 <li><code>max_retries = 3</code> — the retry count is <strong>bounded</strong>; there&#39;s always an end.</li>
 <li>Only <code>TransientError</code> is retried; real failures (bad input, failing tests) shouldn&#39;t be.</li>
@@ -967,19 +988,19 @@ for attempt in range(max_retries):
 <li><strong>Notify maintainers:</strong> require PR review, assign reviewers automatically, or use workflow steps to alert the on-call engineer</li>
 </ol>
 <p>Hooks give you lifecycle visibility. They don&#39;t implement retries or escalation targets themselves. The <code>errorOccurred</code> event fires on errors (its output isn&#39;t processed), so use it for logging. Put the escalation in the workflow. First, the hook file that logs errors:</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;version&quot;: 1,
   &quot;hooks&quot;: {
     &quot;errorOccurred&quot;: [
       { &quot;type&quot;: &quot;command&quot;, &quot;bash&quot;: &quot;./scripts/log-agent-error.sh&quot;, &quot;timeoutSec&quot;: 30 }
     ]
   }
-}</div>
+}</div></div>
 <ul>
 <li>On any agent error, the script runs (up to 30 seconds) and records what happened; it can&#39;t change what the agent does next.</li>
 </ul>
 <p>Then a workflow step that escalates when the job fails:</p>
-<div class="code-block">      - name: Escalate on failure
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">      - name: Escalate on failure
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}   # job needs permissions: issues: write
@@ -987,7 +1008,7 @@ for attempt in range(max_retries):
           gh issue create \
             --title &quot;Agent run failed: ${{ github.workflow }} #${{ github.run_number }}&quot; \
             --body &quot;Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}&quot; \
-            --label agent-escalation --assignee my-oncall-user</div>
+            --label agent-escalation --assignee my-oncall-user</div></div>
 <ul>
 <li><code>if: failure()</code> — runs only when an earlier step in the job failed.</li>
 <li><code>GH_TOKEN</code> — lets the <code>gh</code> CLI authenticate with the run&#39;s token (the job needs <code>issues: write</code>).</li>
@@ -1001,10 +1022,9 @@ for attempt in range(max_retries):
 <ul>
 <li>Commits are authored by Copilot with the <strong>requesting developer as co-author</strong>, and are <strong>signed</strong> (&quot;Verified&quot;).</li>
 <li>Each commit message <strong>links to the session log</strong>; session logs and <strong>audit log events</strong> are available to administrators.</li>
-<li>Work started by an <strong>automation</strong> is attributed to the user who created the automation (who then can&#39;t approve it).</li>
+<li>Work started by a <strong>personal automation</strong> is attributed to the user who created it (who then can&#39;t approve the PR). <strong>Shared automations</strong> are attributed to Copilot and need an additional review (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">Docs</a>).</li>
 </ul>
 <p>Accountability stays with people: the agent prepares changes, but humans review and finalize them.</p>
-
 </div>
 <div class="section">
 <h2 id="8-autonomous-actions-creating-branches-prs">8. Autonomous Actions: Creating Branches &amp; PRs</h2>
@@ -1012,10 +1032,10 @@ for attempt in range(max_retries):
 <div class="callout tip"><p><strong>📘 In plain words:</strong> The agent may draft the contract and put it on your desk (branch + PR), but only a person signs it (review + merge).</p></div>
 <h3 id="creating-a-branch">Creating a Branch</h3>
 <p>With <strong>Copilot cloud agent</strong>, branch creation is done <strong>by the platform</strong>. You enable the agent (Settings → Copilot → Cloud agent) and assign a task from an issue, Copilot Chat, or the agents page. The agent then creates a branch, commits, and pushes, and you get a pull request to review. No <code>execute</code> grant in a custom agent is needed for that. When you drive the CLI yourself (for example in a workflow), the agent can use git through the <strong>execute</strong> tool:</p>
-<div class="code-block"># Agent creates a fix branch via the execute (shell) tool
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Agent creates a fix branch via the execute (shell) tool
 git checkout -b fix/auth-timeout
 git commit -am &quot;Fix auth timeout bug&quot;
-git push origin fix/auth-timeout</div>
+git push origin fix/auth-timeout</div></div>
 <ul>
 <li><code>git checkout -b</code> creates and switches to a new branch.</li>
 <li><code>git commit -am</code> commits all changes to tracked files with a message.</li>
@@ -1027,14 +1047,14 @@ git push origin fix/auth-timeout</div>
 <div class="callout tip"><p><strong>📘 Teaching Tip:</strong> The Learn unit words this as &quot;the agent prepares changes and you decide whether to create a pull request&quot;. Either way the exam point is the same: <strong>a human finalizes</strong> agent work.</p></div>
 <h3 id="creating-a-pull-request">Creating a Pull Request</h3>
 <p>After the agent has made changes on a branch, it can open a PR. Outside cloud agent, the agent can use the <code>gh</code> CLI (via the execute tool) or the GitHub REST API:</p>
-<div class="code-block"># Agent opens a PR via gh CLI
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block"># Agent opens a PR via gh CLI
 gh pr create \
   --title &quot;Fix auth timeout bug&quot; \
   --body &quot;Automated fix by security-reviewer agent&quot; \
   --base main \
   --head fix/auth-timeout \
   --label &quot;auto-pr&quot; \
-  --reviewer my-org/security-team</div>
+  --reviewer my-org/security-team</div></div>
 <ul>
 <li><code>--base main --head fix/auth-timeout</code> — propose merging the fix branch into <code>main</code>.</li>
 <li><code>--label</code> and <code>--reviewer</code> — tag the PR as agent-made and request review automatically; needs <code>pull-requests: write</code>.</li>
@@ -1050,7 +1070,7 @@ gh pr create \
 <li><strong>Environments:</strong> require approvals and restrict secrets before any deployment job runs.</li>
 </ul>
 <p>This repository ruleset protects the default branch:</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;name&quot;: &quot;protect-default-branch&quot;,
   &quot;target&quot;: &quot;branch&quot;,
   &quot;enforcement&quot;: &quot;active&quot;,
@@ -1071,7 +1091,7 @@ gh pr create \
       }
     }
   ]
-}</div>
+}</div></div>
 <p><em>(Repository ruleset as sent to <code>POST /repos/{owner}/{repo}/rulesets</code>, or configured equivalently in <strong>Settings → Rules → Rulesets</strong>.)</em></p>
 <ul>
 <li><code>&quot;target&quot;: &quot;branch&quot;</code> + <code>&quot;~DEFAULT_BRANCH&quot;</code> — applies to whatever the default branch is.</li>
@@ -1079,16 +1099,15 @@ gh pr create \
 <li><code>non_fast_forward</code> blocks force pushes; <code>deletion</code> blocks deleting the branch.</li>
 <li><code>pull_request</code> — changes need a PR with one approval, Code Owner review, and approval of the latest push; new pushes dismiss stale approvals.</li>
 </ul>
-<div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Adding rules that Copilot can&#39;t satisfy and then wondering why the agent is blocked. If a ruleset or branch protection rule is incompatible with cloud agent (for example, one that only allows specific commit authors), access to the agent is blocked; with rulesets, an admin can add Copilot as a <strong>bypass actor</strong> (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener">Docs</a>).</p></div>
+<div class="callout warning"><p><strong>⚠️ Common mistake:</strong> Adding rules that Copilot can&#39;t satisfy and then wondering why the agent is blocked. A ruleset or branch protection rule can prevent Copilot from creating or updating pull requests; with rulesets, an admin can add Copilot as a <strong>bypass actor</strong> (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent" target="_blank" rel="noopener">Docs</a>).</p></div>
 <div class="callout warning"><p><strong>⚠️ Exam Critical: Autonomy Levels.</strong> A useful mnemonic maps autonomy to tool permissions (unverified community info, not an official GitHub taxonomy). <strong>read/search</strong> = advisory only, <strong>edit</strong> = can change files but not run them, <strong>execute</strong> = can run commands and make changes, <strong>agent</strong> = can delegate to other agents. Branch and PR creation isn&#39;t controlled by the custom agent&#39;s <code>tools</code> list. In <strong>Copilot cloud agent</strong> the platform creates the branch and the PR. When you run the CLI yourself, the agent needs <strong>execute</strong> (git/<code>gh</code>) plus a token with <code>contents: write</code> / <code>pull-requests: write</code>.</p></div>
-
 </div>
 <div class="section">
 <h2 id="9-putting-it-all-together-scenario-walkthrough">9. Putting It All Together: Scenario Walkthrough</h2>
 <p>Let&#39;s walk through an exam-style scenario to see how all these concepts connect.</p>
 <div class="callout"><p><strong>🎓 Scenario:</strong> Your team wants a &quot;dependency-updater&quot; agent that scans for outdated dependencies, updates them, runs tests, and creates a PR. How do you configure this agent?</p></div>
 <p><strong>Step 1: Create the agent profile</strong> at <code>.github/agents/dependency-updater.agent.md</code>:</p>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 description: &gt;
   Scans for outdated dependencies, updates them to latest
   compatible versions, runs the test suite, and creates a PR.
@@ -1097,14 +1116,14 @@ tools: [&quot;read&quot;, &quot;search&quot;, &quot;edit&quot;, &quot;execute&qu
 ---
 
 Use `npm outdated` and `npm update`, then run `npm test`.
-Only open a pull request (`gh pr create`) when tests pass.</div>
+Only open a pull request (`gh pr create`) when tests pass.</div></div>
 <ul>
 <li><code>npm-registry/*</code> in <code>tools</code> refers to the MCP server configured in Step 2.</li>
 <li><code>execute</code> is needed here because the agent runs <code>npm</code> and <code>gh</code> itself in a CLI-driven workflow.</li>
 </ul>
 <p>The <code>tools</code> list can&#39;t restrict commands. Enforce the allowed commands with <code>--allow-tool</code> at run time (Step 3) or with a <code>preToolUse</code> hook.</p>
 <p><strong>Step 2: Configure the MCP server.</strong> For Copilot CLI, use <code>.github/mcp.json</code> (for cloud agent you&#39;d put the same JSON in repository Settings → Copilot → MCP servers):</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;mcpServers&quot;: {
     &quot;npm-registry&quot;: {
       &quot;type&quot;: &quot;http&quot;,
@@ -1112,13 +1131,13 @@ Only open a pull request (`gh pr create`) when tests pass.</div>
       &quot;tools&quot;: [&quot;*&quot;]
     }
   }
-}</div>
+}</div></div>
 <p><em>(The URL is a placeholder for whatever npm-registry MCP server your organization approves in its registry.)</em></p>
 <ul>
 <li>The server name <code>npm-registry</code> must match the prefix used in the profile&#39;s <code>tools</code> list.</li>
 </ul>
 <p><strong>Step 3: Create a CI workflow</strong> that runs the agent on a schedule:</p>
-<div class="code-block">name: Dependency Update
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">name: Dependency Update
 on:
   schedule:
     - cron: &#39;0 6 * * 1&#39;  # Every Monday at 6 AM UTC
@@ -1134,7 +1153,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
       - run: npm ci
       - run: npm install -g @github/copilot
@@ -1152,7 +1171,7 @@ jobs:
             --allow-tool=&#39;shell(gh pr create:*)&#39; --allow-tool=write \
             --allow-tool=&#39;npm-registry&#39; \
             --deny-tool=&#39;shell(git push --force:*)&#39; \
-            --no-ask-user</div>
+            --no-ask-user</div></div>
 <ul>
 <li><code>schedule</code> with <code>cron: &#39;0 6 * * 1&#39;</code> — every Monday 06:00 UTC; <code>workflow_dispatch</code> adds a manual button.</li>
 <li><code>permissions</code> — write access for contents, PRs, and issues because this agent pushes a branch, opens a PR, and may file an escalation issue.</li>
@@ -1167,7 +1186,7 @@ jobs:
 <li>Use rulesets to prevent the agent from pushing directly to <code>main</code></li>
 </ul>
 <p><strong>Step 5: Error handling.</strong> Add the <code>if: failure()</code> escalation step from Section 7 to file an issue for the platform team. Optionally add <code>.github/hooks/on-error.json</code> with an <code>errorOccurred</code> hook for logging. In <code>-p</code> mode, repository hooks load only if the folder is trusted, <code>COPILOT_ALLOW_ALL</code> is set, or <code>GITHUB_COPILOT_PROMPT_MODE_REPO_HOOKS=true</code>. The escalation step for this workflow:</p>
-<div class="code-block">      - name: Escalate on failure
+<div class="code-wrap file"><div class="code-head"><span class="code-label">YAML</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">      - name: Escalate on failure
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1175,12 +1194,11 @@ jobs:
           gh issue create \
             --title &quot;dependency-updater failed (run ${{ github.run_number }})&quot; \
             --body &quot;Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}&quot; \
-            --label dependency-update --label agent-failure</div>
+            --label dependency-update --label agent-failure</div></div>
 <ul>
 <li>Same pattern as Section 7: runs only on failure and opens a labelled issue that links to the run logs.</li>
 </ul>
 <div class="callout success"><p><strong>✅ Takeaway:</strong> This scenario touches every concept in Domain 2: tool selection, agent profiles, MCP servers, CI integration, execution context, safe patterns, and autonomous actions. If you can walk through this scenario confidently, you&#39;re well prepared for the exam questions.</p></div>
-
 </div>
 <div class="section">
 <h2 id="instructor-summary-domain-2-exam-checklist">Instructor Summary: Domain 2 Exam Checklist</h2>
@@ -1200,7 +1218,6 @@ jobs:
 </ol>
 <p>If you can confidently answer all ten, you&#39;re ready for Domain 2 questions. This is the heaviest domain. Master it, and you&#39;re a quarter of the way to passing the exam.</p></div>
 <div class="callout"><p><strong>🎓 Video Insight: Read-only planning, scoped execution</strong> (unverified community info). Ari explicitly says: &quot;All of my agents when I&#39;m doing planning, they&#39;re just read.&quot; Planning agents need only read/search tools. Execution agents (coder, designer) get edit/execute. The exam tests whether you can pick the <strong>least privilege</strong> tool for each role. Also: &quot;I would spend a lot of time on this module.&quot; Domain 2 is the heaviest exam domain.</p></div>
-
 </div>
 <div class="section">
 <h2 id="from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</h2>
@@ -1241,11 +1258,11 @@ jobs:
 </tr>
 <tr>
 <td>Which agents does VS Code show?</td>
-<td>Workspace agents come from the <strong>checked-out branch</strong> (<code>.github/agents/*.agent.md</code>): switch to a branch without the file and it disappears. A profile agent with <code>user-invokable: false</code> is hidden and overrides nothing.</td>
+<td>Workspace agents come from the <strong>checked-out branch</strong> (<code>.github/agents/*.agent.md</code>): switch to a branch without the file and it disappears. A profile agent with <code>user-invocable: false</code> (GitHub Docs spelling; practice exams write <code>user-invokable</code>) is hidden and overrides nothing.</td>
 <td>Assuming agents follow you across branches.</td>
 </tr>
 </tbody></table></div>
-<div class="code-block">---
+<div class="code-wrap file"><div class="code-head"><span class="code-label">Markdown</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">---
 description: Plans work, never edits
 tools: [&#39;search&#39;, &#39;read&#39;, &#39;fetch&#39;]
 handoffs:
@@ -1253,7 +1270,7 @@ handoffs:
     agent: implementer
     prompt: Now implement the plan outlined above
     send: false
----</div>
+---</div></div>
 <h3 id="mcp-configuration-secrets">MCP Configuration &amp; Secrets</h3>
 <ul>
 <li><strong>Central, repo-wide MCP for every developer and agent in VS Code:</strong> commit <code>.vscode/mcp.json</code>. Not <code>.agent.md</code> (per-agent persona), not <code>settings.json</code> (per-user), not a <code>.mcp/server.json</code> project file.</li>
@@ -1289,7 +1306,7 @@ handoffs:
 </tr>
 <tr>
 <td>Fast for reads, gated for writes (agent has edit+execute)</td>
-<td><code>--allow-tool &#39;read,search&#39;</code>; unlisted tools stay available but prompt.</td>
+<td><code>--allow-tool &#39;read,search&#39;</code> <em>(practice-exam wording; documented permission kinds are <code>read</code>, <code>write</code>, <code>shell</code>, <code>url</code>, <code>memory</code> and MCP server names, with no <code>search</code> kind)</em>; unlisted tools stay available but prompt.</td>
 <td><code>--allow-all-tools</code> (pre-approves edit/execute), <code>--deny-tool</code> (removes access instead of gating).</td>
 </tr>
 <tr>
@@ -1367,14 +1384,13 @@ handoffs:
 <li><strong>Built-in agent scanners:</strong> secret scanning (hardcoded keys/tokens) and CodeQL. Your CI lint and Copilot review comments are not built-in signals.</li>
 <li><strong>Autonomy level for production secrets / compliance:</strong> human-in-the-loop with required manual approvals for production. Humans must validate security findings and approve commits; generating reports and analyzing dependencies is safe to delegate.</li>
 <li><strong>Audit trail:</strong> who deleted an artifact = audit-log event <code>action:artifact.destroy</code>. GitHub does not offer a 2-year retention setting; to keep agent-action logs that long, <strong>stream the audit log</strong> to your own sink (e.g. Azure Event Hubs).</li>
-<li><strong>Copilot Memory lifecycle:</strong> entries are deleted manually or automatically after <strong>28 days unused</strong>; citations are re-validated against the current branch before use and stale ones are ignored. Archiving, deleting code or merging PRs does not delete them.</li>
+<li><strong>Copilot Memory lifecycle:</strong> entries are deleted manually or expire automatically — <strong>90 days without reinforcement</strong> by default in current docs (exam items written against older docs say <strong>28 days unused</strong>; see <a href="domain-3.html#retention-and-expiry">Domain 3</a>); citations are re-validated against the current branch before use and stale ones are ignored. Archiving, deleting code or merging PRs does not delete them.</li>
 <li><strong>Concurrent agents:</strong> separate branches plus a required overlap-detecting status check. A single concurrency group would serialize them; read-only tools would cripple them.</li>
 <li><strong>Repo-wide Copilot code review guidance:</strong> <code>.github/copilot-instructions.md</code>. <code>.github/instructions/*.instructions.md</code> is path-scoped (<code>applyTo</code>), agent profiles scope one agent, the PR template is for humans.</li>
 <li><strong>App-modernization files</strong> (under <code>.github/upgrades/&lt;scenario&gt;</code>): <code>assessment.md</code> (analysis, breaking changes) → <code>plan.md</code> (strategy) → <code>tasks.md</code> (live per-step status; the file to check step and test results; the official answer key was inconsistent on this one).</li>
 <li><strong>Chat context hygiene (VS Code):</strong> start a new chat to drop unrelated history; keep only relevant files open.</li>
 </ul>
 <div class="callout"><p><strong>Exam habit:</strong> when an option &quot;instructs&quot; the agent to behave (prose) and another <em>enforces</em> it (scoped token, hook, branch protection, environment reviewers, tools list), enforcement wins. Instructions teach goals; they never grant or deny access.</p></div>
-
 </div>
 <div class="section">
 <h2 id="recap-key-takeaways">Recap: Key Takeaways</h2>
@@ -1392,7 +1408,6 @@ handoffs:
 <li>Unblock cloud agent with a firewall allowlist rule and <code>copilot-setup-steps.yml</code> — don&#39;t disable protections.</li>
 <li>Failures: bounded retries → fallback → escalation issue with run links; never infinite retries or <code>continue-on-error</code> to hide them.</li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="hands-on-practice">Hands-On Practice</h2>
@@ -1407,14 +1422,14 @@ handoffs:
 <p><strong>Exercise 2 — Connect the GitHub remote MCP server in VS Code</strong></p>
 <ol>
 <li><p>Create <code>.vscode/mcp.json</code> in your repository with this content (note the VS Code-specific top-level <code>servers</code> key):</p>
-<div class="code-block">{
+<div class="code-wrap file"><div class="code-head"><span class="code-label">JSON</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">{
   &quot;servers&quot;: {
     &quot;github&quot;: {
       &quot;type&quot;: &quot;http&quot;,
       &quot;url&quot;: &quot;https://api.githubcopilot.com/mcp/&quot;
     }
   }
-}</div>
+}</div></div>
 <ul>
 <li><code>&quot;servers&quot;</code> — VS Code&#39;s key (Copilot CLI and cloud agent use <code>mcpServers</code> instead).</li>
 <li><code>&quot;github&quot;</code> — the name you&#39;ll see in the tools list.</li>
@@ -1430,8 +1445,8 @@ handoffs:
 <p><strong>Exercise 3 — See <code>-p</code> mode deny what isn&#39;t pre-approved</strong></p>
 <ol>
 <li><p>In a terminal at the repository root, run:</p>
-<div class="code-block">copilot -p &quot;Run &#39;git status&#39; and then &#39;npm --version&#39;, and report both outputs&quot; \
-  --allow-tool=&#39;shell(git status)&#39; --no-ask-user</div>
+<div class="code-wrap term"><div class="code-head"><span class="code-label">Terminal</span><button class="copy-btn" type="button">Copy</button></div><div class="code-block">copilot -p &quot;Run &#39;git status&#39; and then &#39;npm --version&#39;, and report both outputs&quot; \
+  --allow-tool=&#39;shell(git status)&#39; --no-ask-user</div></div>
 <ul>
 <li><code>--allow-tool=&#39;shell(git status)&#39;</code> pre-approves exactly one command.</li>
 <li><code>--no-ask-user</code> removes the ability to ask you anything.</li>
@@ -1447,7 +1462,6 @@ handoffs:
 <li><a href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/5-agent-execution-limits-protections" target="_blank" rel="noopener">Agent execution limits and protections</a></li>
 <li><a href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/exercise" target="_blank" rel="noopener">Exercise — Automate repository updates with GitHub Agentic Workflows</a></li>
 </ul>
-
 </div>
 <div class="section">
 <h2 id="practice-questions">Practice Questions</h2>
@@ -1491,10 +1505,36 @@ handoffs:
 <li>D. Cloud agent always works on the default branch</li>
 </ul>
 <details class="reveal-answer"><summary>Show answer</summary><div class="callout success"><p><strong>✅ Answer:</strong> B — custom agents control tools and behavior, not branch creation; the agent branches from the base branch selected at delegation.</p></div></details>
-<div class="nav-links"><a href="domain-1.html">← Domain 1: Architecture</a><a href="index.html">Home</a><a href="domain-3.html">Domain 3: Memory &amp; State →</a></div>
+</div>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark this page as done</button></div>
+<div class="pager">
+<a class="pager-prev" href="domain-1.html"><span>← Previous</span><strong>D1 · Architecture &amp; SDLC</strong></a>
+<a class="pager-next" href="domain-3.html"><span>Next →</span><strong>D3 · Memory &amp; State</strong></a>
 </div>
 </main>
-
 <footer class="site-footer">GH-600 Study Guide (corrected) · Based on official Microsoft Learn modules and GitHub Docs · Not affiliated with GitHub or Microsoft</footer>
+</div>
+<aside class="toc-rail" aria-label="On this page">
+<div class="toc-title">On this page</div><nav><a href="#what-youll-learn-why-it-matters">What You&#39;ll Learn &amp; Why It Matters</a>
+<a href="#official-skills-measured">Official Skills Measured</a>
+<a href="#0-why-domain-2-matters-most">0. Why Domain 2 Matters Most</a>
+<a href="#1-the-five-core-tools-web-todo-tools">1. The Five Core Tools + Web &amp; Todo Tools</a>
+<a href="#2-agent-profile-configuration">2. Agent Profile Configuration</a>
+<a href="#3-exam-critical-artifact-paths-memorize-these">3. Exam-Critical Artifact Paths (Memorize These)</a>
+<a href="#4-mcp-architecture-servers">4. MCP Architecture &amp; Servers</a>
+<a href="#5-ci-integration-copilot-cli-in-pipelines">5. CI Integration: Copilot CLI in Pipelines</a>
+<a href="#6-execution-contexts">6. Execution Contexts</a>
+<a href="#7-safe-execution-patterns">7. Safe Execution Patterns</a>
+<a href="#8-autonomous-actions-creating-branches-prs">8. Autonomous Actions: Creating Branches &amp; PRs</a>
+<a href="#9-putting-it-all-together-scenario-walkthrough">9. Putting It All Together: Scenario Walkthrough</a>
+<a href="#instructor-summary-domain-2-exam-checklist">Instructor Summary: Domain 2 Exam Checklist</a>
+<a href="#from-the-practice-exams-facts-to-know">From the Practice Exams: Facts to Know</a>
+<a href="#recap-key-takeaways">Recap: Key Takeaways</a>
+<a href="#hands-on-practice">Hands-On Practice</a>
+<a href="#practice-questions">Practice Questions</a></nav>
+</aside>
+</div>
+<div class="scrim"></div>
+<script src="site.js"></script>
 </body>
 </html>

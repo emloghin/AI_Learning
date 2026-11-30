@@ -181,7 +181,7 @@ What each part does:
 | `bypass_actors` | The bypass list. Here one team (ID `1234567` is a placeholder) may bypass, and with `bypass_mode: "pull_request"` only through a PR, not by direct push. `always` allows any bypass; `exempt` skips the rules without creating a bypass audit entry. |
 | `conditions.ref_name` | Which branches the ruleset targets; `~DEFAULT_BRANCH` follows whatever the default branch is (`~ALL` = every branch). |
 | `deletion`, `non_fast_forward` | Nobody outside the bypass list can delete the branch or force-push to it. |
-| `pull_request` | Changes must arrive by PR with 1 approval. `require_code_owner_review` makes CODEOWNERS approval mandatory; `require_last_push_approval` means the latest push must be approved by someone other than the person who pushed it; `dismiss_stale_reviews_on_push` drops old approvals when new commits arrive. |
+| `pull_request` | Changes must arrive by PR with 1 approval. `require_code_owner_review` makes CODEOWNERS approval mandatory; `require_last_push_approval` means the latest push must be approved by someone other than the person who pushed it; `dismiss_stale_reviews_on_push` drops old approvals when new commits arrive. The optional `require_extra_approval_for_unattributed_changes` adds one more required approval for PRs not attributed to a person (e.g., Copilot under its own app identity). |
 | `required_status_checks` | The `test` and `CodeQL` checks must pass; `strict_required_status_checks_policy: true` also requires the PR to be tested with the latest base-branch code. |
 
 Together these block every "shortcut" an agent might take: direct pushes, force-pushes, self-approved merges, and merges with failing checks.
@@ -270,7 +270,7 @@ Learn also suggests **guardrail workflows** as defense in depth — e.g., fail a
 
 ### Worked Example: A `preToolUse` Deny Hook
 
-A **hook** is a script Copilot runs at a fixed point in a session; a `preToolUse` hook runs **before every tool call** and can allow, deny, or modify it ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-configuration)). Think of it as a guard who checks each command at the door.
+A **hook** is a script Copilot runs at a fixed point in a session; a `preToolUse` hook runs **before every tool call** and can allow, deny, or modify it ([hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)). Think of it as a guard who checks each command at the door.
 
 Step 1 — save this configuration as `.github/hooks/guardrails.json`. For Copilot cloud agent it must be on the **default branch**; Copilot CLI also loads it from the repository ([use hooks](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-hooks)):
 
@@ -290,7 +290,7 @@ Step 1 — save this configuration as `.github/hooks/guardrails.json`. For Copil
 }
 ```
 
-`version: 1` is required. `matcher` is a regular expression matched against the whole tool name, so this hook only fires for the `bash` (shell) tool. Cloud agent runs hooks in a Linux sandbox and honors only the `bash` (or cross-platform `command`) field.
+`version: 1` is required. `matcher` is a regular expression matched against the whole tool name (anchored as `^(?:PATTERN)$`), so this hook only fires for the `bash` (shell) tool. Cloud agent runs hooks in a Linux sandbox and honors only the `bash` (or cross-platform `command`) field.
 
 Step 2 — add the script `scripts/deny-destructive.sh` and make it executable (`chmod +x`). It receives the tool call as JSON on standard input and prints **one** JSON decision:
 
@@ -315,7 +315,7 @@ What happens at runtime:
 3. The script matches the pattern and prints `{"permissionDecision":"deny","permissionDecisionReason":"destructive_operation_detected: …"}`. The reason is **required** for a deny and is shown to the agent.
 4. The command never runs. Per Learn, the agent should hand off to a human rather than retry ([failure recovery](https://learn.microsoft.com/en-us/training/modules/multi-agent-systems-orchestration/7-scale-failure-recovery)).
 
-Behaviors worth knowing (all from the [hooks reference](https://docs.github.com/en/copilot/reference/hooks-configuration)):
+Behaviors worth knowing (all from the [hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)):
 
 - Command `preToolUse` hooks **fail closed**: a crash or non-zero exit denies the tool call. **Timeouts fail open** (the call proceeds), so keep hooks fast.
 - If several `preToolUse` hooks run and **any** returns `deny`, the tool is blocked.
@@ -376,7 +376,7 @@ jobs:
       # Environment protection rules require manual approval
       # configured in Settings > Environments
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
         run: ./deploy.sh
 ```
@@ -408,7 +408,7 @@ To avoid **governance fatigue**: require evidence (tests, scans, artifacts) so r
 An approval is worth adding only if it materially reduces risk. Learn's guidance ([HITL unit](https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/4-design-human-workflows), [autonomy unit](https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/2-define-risk-based-autonomy)):
 
 - **Gate decisions, not steps:** approvals at merge, deploy, and secret access; none for analysis, formatting, or routine checks.
-- **Gate tools by consequence:** auto-allow read/search (e.g., `--allow-tool 'read,search'`, or `--allow-tool 'shell(git)'` for a read-only commit summary) while edit/execute still prompt at time of use.
+- **Gate tools by consequence:** auto-allow read/search (e.g., `--allow-tool 'read,search'`, or `--allow-tool 'shell(git)'` for a read-only commit summary) while edit/execute still prompt at time of use. (`read,search` is Learn's example; the Copilot CLI reference documents the permission kinds `read`, `write`, `shell(...)`, `url(...)`, `memory`, and MCP server names, and deny rules always win over allow rules — [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#tool-permission-patterns).)
 - **Let reversibility decide:** low-risk, reversible work (docs, formatting) runs fully automated; route by a machine-readable risk value so low-risk plans skip the approval environment.
 - **Relax gradually:** progressive autonomy expands what agents may do only after they prove reliable.
 - **Serialize instead of approving twice:** `concurrency: group: production` with `cancel-in-progress: true` prevents overlapping production deploys without adding another human gate.
@@ -548,7 +548,7 @@ Learn notes that agents don't carry responsibility for outcomes, so a human must
 | Data exfiltration | Internet access restricted by a **firewall** (customizable). |
 | Prompt injection | Hidden characters are filtered, e.g., HTML comments in issues/PR comments aren't passed to the agent. |
 | Loss of oversight | Commits authored by Copilot, co-authored by the requester, signed ("Verified"), with a session-log link; session logs and audit log events available to admins. |
-| Automations | Work attributed to the automation's creator (who then can't approve it); you choose which tools an automation may use; events from users without write access ignored by default. |
+| Automations | Shared automations are attributed to Copilot (an additional review is required when reviews are required); personal automations are attributed to their creator, who then can't approve the resulting PRs. You choose which tools an automation may use and what it may change; events from users without write access are ignored by default. |
 
 ### Audit Trail Facts for Accountability
 
@@ -559,10 +559,10 @@ Learn notes that agents don't carry responsibility for outcomes, so a human must
 
 From [Building guardrails for Copilot cloud agent](https://docs.github.com/copilot/tutorials/cloud-agent/build-guardrails):
 
-- **Policies:** set an enterprise baseline that orgs can restrict further; decide which orgs/repos get the agent and which MCP servers it may use. The *custom models* (BYOK) and *private MCP registries* policies don't apply to cloud agent.
+- **Policies:** set an enterprise baseline that orgs can restrict further; decide which orgs/repos get the agent and which MCP servers it may use.
 - **Rulesets:** Copilot is subject to rulesets like any developer; tag agent-enabled repos with a custom property to target them; protect Copilot and MCP configuration files with CODEOWNERS + "Require review from Code Owners".
-- **Secrets:** Actions secrets/variables are **not** visible to Copilot; give it only what it needs through **Agents** secrets and variables.
-- **Runners:** prefer GitHub-hosted runners (fresh VM per session) or ephemeral self-hosted runners; org owners can pin the agent to a runner label.
+- **Secrets:** Actions secrets/variables are **not** visible to Copilot; give it only what it needs through **Agents** secrets and variables (org or repo level). In a cloud sandbox session only Agents *secrets* are available, not variables.
+- **Runners:** sessions run either in a cloud sandbox or on GitHub Actions; for Actions, prefer GitHub-hosted runners (fresh VM per session) or ephemeral self-hosted runners; org owners can pin the agent to a runner label.
 - **Token:** the enterprise default `GITHUB_TOKEN` policy doesn't change Copilot's session token, but it does apply to `copilot-setup-steps.yml`, so keep `permissions` minimal there.
 
 > **⚠️ Exam Trap:** "The agent must not see the production database password" means keep it as an **Actions** secret (or environment secret). Only **Agents** secrets/variables reach Copilot cloud agent.
@@ -596,26 +596,26 @@ Exact names, defaults, and decision rules that the practice questions for this d
 
 | Hook | Fires | Use it for |
 |---|---|---|
-| `preToolUse` | Before a tool/command runs | The only one that can **block** (`permissionDecision: "deny"`): auto-allow safe commands, deny `sudo`, `rm -rf /`, `curl … \| bash` |
-| `postToolUse` | After each tool call completes | Logging, follow-up checks; cannot undo or break the call |
+| `preToolUse` | Before a tool/command runs | The hook that can **deny a tool call** (`permissionDecision: "deny"`); under cloud agent it is the only one (`permissionRequest` is CLI-only): auto-allow safe commands, deny `sudo`, `rm -rf /`, `curl … \| bash` |
+| `postToolUse` | After each tool call completes successfully (failures fire `postToolUseFailure`) | Logging, follow-up checks, adding context or rewriting the result; cannot undo or block the call |
 | `errorOccurred` | When an agent execution fails | Run a command (page on-call, alert) **only on failure** |
 | `userPromptSubmitted` | When a prompt is sent | Prompt logging; useless for gating commands |
 | `sessionStart` / `sessionEnd` | Once per session | Banners, setup, teardown; `sessionEnd` runs whatever the outcome |
 
 - Repository-scoped hooks live in `.github/hooks/*.json`.
 - **Read the break point:** if a live agent log fails exactly at a tool call, before any result, a `preToolUse` hook denied it. `postToolUse` cannot break a call, an app-installation policy fails at install time, and a firewall block looks like a network error.
-- A different guardrail-file format appeared in one question: a `.copilot/hooks.yaml` with an event of `pre-exec` (validate before the command runs; a script exits nonzero to veto, e.g., reject `..` or absolute paths). Rules: validate **before** execution (`post-exec` is too late), and the file must be the harness file, never a path under `.github/workflows/`.
+- A different guardrail-file format appeared in one question: a `.copilot/hooks.yaml` with an event of `pre-exec` (validate before the command runs; a script exits nonzero to veto, e.g., reject `..` or absolute paths). This is not a format documented by GitHub Docs, whose hooks are JSON files in `.github/hooks/` *(unverified community info)*. Rules: validate **before** execution (`post-exec` is too late), and the file must be the harness file, never a path under `.github/workflows/`.
 
 ### Copilot CLI autonomy flags and modes
 
 | Flag / command | Effect |
 |---|---|
-| `--allow-tool 'read,search'` | Pre-approves only those tools: no prompts for safe work; unlisted tools (edit, execute) stay **available but still prompt** |
-| `--deny-tool 'edit,execute'` | Removes the tools entirely; they cannot run even with approval, so "remain available but approval-gated" is not met |
-| `--allow-all-tools` / `--allow-all` / `--yolo` | Pre-approves everything: maximum speed, no approval gate |
-| `--autopilot` | Keep working without asking |
-| `--max-autopilot-continues N` | Hard cap on autonomous rounds: the brake against runaway loops |
-| Plan mode | Investigates, writes the plan to `plan.md`, then **stops**; nothing changes (no branch, PR, or implementation) until you approve |
+| `--allow-tool 'read,search'` | Pre-approves only those tools: no prompts for safe work; unlisted tools (edit, execute) stay **available but still prompt** (Learn's/exam syntax; the CLI reference's permission kinds are `read`, `write`, `shell(...)`, `url(...)`, `memory`, MCP server names) |
+| `--deny-tool 'edit,execute'` | Removes the tools entirely; they cannot run even with approval (deny beats allow, even with `--allow-all`), so "remain available but approval-gated" is not met |
+| `--allow-all-tools` / `--allow-all` / `--yolo` | Pre-approves everything (`--allow-all` = `--yolo` = all tools, paths, and URLs): maximum speed, no approval gate |
+| `--autopilot` | Keep working until the task is complete without asking |
+| `--max-autopilot-continues N` | Hard cap on automatic continuations (default 5): the brake against runaway loops |
+| Plan mode (`/plan`, `--plan`) | Investigates and drafts a plan file for you to review, then **stops**; project files are protected from edits (no branch, PR, or implementation) until you approve |
 
 > ⚠️ **Exam Trap:** `copilot --autopilot --yolo --max-autopilot-continues 10` prevents runaway loops (cap) and allows all tools (yolo), but offers **no** human intervention points: nothing ever asks. "Review and agree on the approach before changes" = plan mode, never `--allow-all`.
 
@@ -633,7 +633,7 @@ jobs:
 ```
 
 - Set a read-only default at workflow top level and widen **per job**. `read-all` is not the least-privilege default asked for; `issues: write` is irrelevant unless issues are touched; `pull-requests: read` cannot create or approve PRs.
-- **MCP credentials for the cloud agent:** store them as secrets in the Copilot environment with a `COPILOT_MCP_` name prefix, then reference the variable name from the MCP config. Wrong homes: Actions secrets (`${{ secrets.X }}`), Codespaces secrets, and any file committed to git (plaintext `apiKey`, instructions file, agent config) all fail or leak.
+- **MCP credentials for the cloud agent:** store them as repository- or organization-level **Agents** secrets with a `COPILOT_MCP_` name prefix (these are passed only to MCP servers), then reference the variable name from the MCP config. Secrets in the old `copilot` Actions environment were migrated automatically to Agents secrets. Wrong homes: Actions secrets (`${{ secrets.X }}`), Codespaces secrets, and any file committed to git (plaintext `apiKey`, instructions file, agent config) all fail or leak.
 - Remote MCP over HTTP with a GitHub PAT: `type: http` plus `Authorization: Bearer <token>` (read the token from an environment variable, never inline).
 - **Enforced vs wished scope:** an agent that wandered into other repositories is fixed at the credential layer (a fine-grained PAT limited to the one repository, so other repos fail authentication). A prose instruction is not enforced, a workflow `permissions:` block scopes `GITHUB_TOKEN` (not the agent session credential), and a ruleset blocking one bot's pushes leaves reads open.
 

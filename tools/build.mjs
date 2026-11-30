@@ -167,13 +167,14 @@ ${g.pages.map(([p, label]) => `<a href="${p}.html" data-page="${p}"${p === name 
 ${prev ? `<a class="pager-prev" href="${prev[0]}.html"><span>← Previous</span><strong>${prev[1]}</strong></a>` : '<span></span>'}
 ${next ? `<a class="pager-next" href="${next[0]}.html"><span>Next →</span><strong>${next[1]}</strong></a>` : '<span></span>'}
 </div>`;
+  const store = cfg.store || 'ailearn';
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${cfg.store ? ` data-store="${store}"` : ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${plain} — ${cfg.titleSuffix}</title>
-<script>try{var t=localStorage.getItem('ailearn:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('${store}:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">

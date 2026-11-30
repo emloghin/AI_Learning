@@ -103,7 +103,7 @@ GitHub's [implementation planner](https://docs.github.com/copilot/tutorials/cust
 - **Considerations** — **Assumptions**, **Constraints**, **Risks**
 - **Not Included** — items deferred to later versions
 
-Platform constraints are also operational constraints: a Copilot cloud agent session can only change the repository it was started in, works on one branch and opens one PR per task, and stops after **59 minutes** ([GitHub Docs](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)).
+Platform constraints are also operational constraints: a Copilot cloud agent session that runs on GitHub Actions can only change the repository it was started in, works on one branch and opens one PR per task, and stops after **59 minutes** (a hard limit that can't be extended). Sessions in the newer Copilot in the cloud *cloud sandbox* environment can work across repositories in one organization ([GitHub Docs: Copilot on GitHub.com](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)).
 
 ### Qualitative vs Quantitative Signals
 
@@ -145,7 +145,7 @@ Useful categories of evaluation signals:
 
 On GitHub these surface as **status checks**, **workflow runs**, and results in the PR's **Checks** tab, and are enforced with **required status checks** in branch protection rules (optionally requiring branches to be up to date before merging).
 
-> **🎓 Teaching Tip — The "So What?" Test:** For every success criterion you define, ask: *"If this criterion passes, does that actually mean the agent succeeded?"* If "tests pass" is your only criterion, the agent could delete all tests (making them pass vacuously) or write trivial tests that assert nothing. Strong criteria are **specific, quantitative, and hard to game**.
+> **📘 Teaching Tip — The "So What?" Test:** For every success criterion you define, ask: *"If this criterion passes, does that actually mean the agent succeeded?"* If "tests pass" is your only criterion, the agent could delete all tests (making them pass vacuously) or write trivial tests that assert nothing. Strong criteria are **specific, quantitative, and hard to game**.
 
 > **⚠️ Common mistake:** Writing criteria *after* the agent finishes, based on what it produced. That grades the agent against its own output. Criteria belong in the issue before the work starts, so they reflect intent.
 
@@ -230,7 +230,7 @@ Here's a structured decision framework:
 | Symptom | Likely Root Cause | Fix |
 |---|---|---|
 | Agent produces incorrect code (wrong logic, wrong API calls) | **Reasoning error / instructions too vague** — agent lacks specific behavioral guidelines or acceptance criteria | Clarify acceptance criteria in the issue; add task-specific instructions in `.github/instructions/*.instructions.md` (with `applyTo`) or improve the prompt |
-| Agent can't find the right files or functions | **Context issue — missing context** — agent doesn't know the codebase structure | Provide file path hints in the task; document structure in `.github/copilot-instructions.md`/`AGENTS.md` (Copilot Memory can also learn repo facts over time, but isn't manually edited) |
+| Agent can't find the right files or functions | **Context issue — missing context** — agent doesn't know the codebase structure | Provide file path hints in the task; document structure in `.github/copilot-instructions.md`/`AGENTS.md` (Copilot Memory learns repo facts over time; you can ask Copilot to remember a fact, but you can't edit entries directly) |
 | Agent tries to use a tool it doesn't have access to | **Tool misconfiguration in agent profile** — the `tools` list in `.github/agents/*.agent.md` doesn't include the required tool | Add the missing tool (or alias) to the profile's `tools` list (omitting `tools` enables all tools), or reassign the task to an agent with the right tools |
 | Agent's MCP calls fail | **MCP server misconfiguration** — server not defined, wrong command/URL, missing `tools` allowlist, or authentication issues | Verify MCP config where the agent reads it: cloud agent → repository **Settings → Copilot → MCP servers** (secrets as `COPILOT_MCP_*` Agents secrets) or the profile's `mcp-servers`; Copilot CLI → `.mcp.json` / `.github/mcp.json` / `~/.copilot/mcp-config.json`; VS Code → `.vscode/mcp.json`. Check the "Start MCP Servers" step in the session logs |
 | Agent makes changes to wrong files or scope | **Context drift or insufficient scoping** — agent's mental model of which files are in scope is wrong | Re-read files before editing; add explicit scope constraints to task instructions; use `applyTo` patterns for path-specific instructions |
@@ -277,13 +277,13 @@ When evaluation reveals that an agent isn't performing as expected, you have **t
 - Update issues or pull requests with clearer decisions
 - Remove outdated or conflicting context
 - Ensure a single source of truth is maintained
-- Review/delete incorrect Copilot Memory entries (repository owners and users can delete stored facts/preferences)
+- Review/delete incorrect Copilot Memory entries (users with write access can delete repository facts in the repository settings; users delete their own preferences in personal settings). Asking Copilot to "forget" only downvotes a memory; it doesn't delete it
 
 Refining memory usage in practice:
 
 - **Summarize instead of hoarding:** put final decisions in the PR description and link to commits/workflow runs rather than copying full logs ([Learn: state & drift](https://learn.microsoft.com/en-us/training/modules/memory-state-evaluation/3-agent-state-context-drift))
 - **Reset when assumptions change:** rewrite the PR description, or close and recreate the PR, and document the new direction before continuing
-- **Move durable rules out of learned memory:** Copilot Memory entries expire after 28 days unused and are applied only after validation, so a rule that must *always* apply belongs in custom instructions ([GitHub Docs: Copilot Memory](https://docs.github.com/copilot/concepts/agents/copilot-memory))
+- **Move durable rules out of learned memory:** Copilot Memory entries expire after a period without reinforcement (default **90 days**; enterprise/organization owners can set **7–180 days** for repository facts), and Copilot checks each memory's citations before using it, so a rule that must *always* apply belongs in custom instructions ([GitHub Docs: Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory))
 - **Know where memory applies:** Copilot code review uses repository facts only (no user preferences); Copilot CLI uses repository facts plus the initiating user's preferences
 
 ### Lever 2: Tools
@@ -326,7 +326,7 @@ Refining memory usage in practice:
 - Configure the **MCP allow list** policy for security control
 - Point to an organization **MCP registry** URL for server discovery
 
-> **🎓 Teaching Tip — The Lever Priority:** Start with instructions (cheapest, lowest risk), then memory/state cleanup, then tools (still low risk), then environment (medium risk), then MCP (highest risk, widest blast radius). The exam will test whether you choose the **minimal effective change**. Don't reconfigure MCP servers when a better instruction file would fix the problem. *(Ordering is this site's heuristic — unverified community info.)*
+> **📘 Teaching Tip — The Lever Priority:** Start with instructions (cheapest, lowest risk), then memory/state cleanup, then tools (still low risk), then environment (medium risk), then MCP (highest risk, widest blast radius). The exam will test whether you choose the **minimal effective change**. Don't reconfigure MCP servers when a better instruction file would fix the problem. *(Ordering is this site's heuristic — unverified community info.)*
 
 > **⚠️ Common mistake:** Giving the agent *more* tools or MCP servers when it misbehaves. More access rarely fixes a misunderstanding and widens the blast radius (how much damage a mistake can do). Usually the fix is clearer instructions or removing an unneeded tool.
 
@@ -353,7 +353,7 @@ Per [GitHub Docs: Managing agent sessions](https://docs.github.com/en/copilot/ho
 
 - Session logs show Copilot's **internal reasoning and the tools it used** to understand the repo, make changes, and validate them (it runs tests and linters in its own ephemeral environment before pushing); the session overview also shows progress, token usage, and session length.
 - **Trace commits to logs:** every cloud agent commit message links to its session logs — the trace from a line of code back to the reasoning behind it.
-- **Ask Chat about a session:** on a Copilot-created PR, Copilot Chat can explain what changed, what was validated, and why, using the session logs.
+- **Ask Chat about a session:** on a Copilot-created PR, Copilot Chat can explain what changed, what was validated, and why, using the session logs ([GitHub Docs: Explore pull requests](https://docs.github.com/en/copilot/tutorials/explore-pull-requests)).
 - **Query past sessions** in natural language (e.g., "sessions where the agent struggled or I had to correct it multiple times") across synced CLI, cloud agent, and code review sessions — only sessions you started, and only if session syncing is enabled/allowed by policy.
 - **Plans** are evidence too: compare the plan (PR description or a planner agent's markdown plan) with what the commits actually did to spot reasoning errors.
 
@@ -399,11 +399,11 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm test -- --coverage
       - run: npm run lint
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: coverage/
@@ -559,7 +559,7 @@ Use this table for a final review: you should be able to explain each row in one
 | Root Cause Analysis | Reasoning errors, tool misuse, context/environment issues | Trace symptom back to config, instructions, context, or tools |
 | Evaluation Methods | Session logs (debugging), Artifacts (evidence), PR Review (human gate) | Business logic errors → PR Review (not automated tools) |
 
-> **🎓 Video Insight — Planning documents as feedback loops:** Ari recommends creating a planning document (markdown file) and updating it as the agent iterates. "I have my agent constantly do those checkpoints where it understands I got to update the plan because we're changing direction or maybe we have more information." Evaluation feeds back into the plan — it's a cycle, not a one-time check. *(unverified community info — video source not checked; compare GitHub's implementation-planner custom agent example, which writes structured markdown plans with success criteria)*
+> **📘 Video Insight — Planning documents as feedback loops:** Ari recommends creating a planning document (markdown file) and updating it as the agent iterates. "I have my agent constantly do those checkpoints where it understands I got to update the plan because we're changing direction or maybe we have more information." Evaluation feeds back into the plan — it's a cycle, not a one-time check. *(unverified community info — video source not checked; compare GitHub's implementation-planner custom agent example, which writes structured markdown plans with success criteria)*
 
 ## From the Practice Exams: Facts to Know
 
@@ -583,10 +583,10 @@ jobs:
       contents: write       # only the writer job
       pull-requests: write  # explicit PR create/approve
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm test
-      - uses: github/codeql-action/init@v3
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/init@v4
+      - uses: github/codeql-action/analyze@v4
 ```
 
 > ⚠️ **Exam Trap:** To make branch protection require *designated* reviewers for `.github/workflows/*` and `/infra/*`, you need **branch protection (or ruleset) + a `CODEOWNERS` file**. `.copilotignore`, `agents.md`, and `copilot-instructions.md` cannot force human approval.
@@ -605,7 +605,7 @@ jobs:
 
 **Reading raw logs literally:** trust exact fields and verbs. `Passing 1 MCP server(s) to SDK: [github]` proves that server reached the session (a nearby `CLIMCPServerEnabled=false` only gates extra CLI-side servers). `isolationEnabled: false` with no worktree path means isolation never engaged. Sessions are counted by distinct `isNewSession: true` IDs, not by request lines. `message 0 returned` means the model call produced **zero messages**; `[panel/editAgent]` is a UI panel tag, not a file edit; only verbs with paths (read, edit, search) prove repository work.
 
-**Audit trail:** to learn *who* deleted a workflow artifact and *when*, filter the audit log with `action:artifact.destroy` (`repo:` filters by repository, `action:workflows.run` matches runs, `operation:remove` is not valid; `checks.delete_logs` concerns check-run logs). GitHub keeps audit history only briefly and has no multi-year retention setting, so **retention of two years = audit log streaming** to your own sink such as Azure Event Hubs.
+**Audit trail:** to learn *who* deleted a workflow artifact and *when*, filter the audit log with `action:artifact.destroy` (`repo:` filters by repository, `action:workflows.run` matches runs, `operation:remove` is valid but matches *every* kind of removal; `checks.delete_logs` concerns check-run logs). The organization audit log only covers the last **180 days** and has no multi-year retention setting, so **retention of two years = audit log streaming** to your own sink such as Azure Event Hubs ([GitHub Docs: Reviewing the audit log](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)).
 
 ### Monitoring and steering agent sessions
 
@@ -614,8 +614,8 @@ jobs:
 | Eyes reaction on the issue | Copilot accepted the task. No reaction and no branch after ~10 minutes: check assignment/permissions |
 | PR timeline updates / status in PR body | Agent is actively working |
 | Draft PR with **idle checks** | Not a failure: workflows await a human to click **Approve and run workflows** |
-| Status silent for ~55 minutes, session maybe stuck | Open **View session** to confirm, then comment `@copilot` on the PR (commenter needs **write access**): same session, completed steps and approach kept |
-| Session dead (no log updates for ~70 minutes) and must restart from the issue | **Unassign, then reassign** the issue to Copilot (fresh session, same issue context). Not waiting, not merging the draft, not Approve-and-run |
+| Status silent for ~55 minutes, session maybe stuck | Open **View session** to confirm, then comment `@copilot` on the PR (commenter needs **write access**): Copilot starts a new session that remembers context from previous sessions on that PR ([GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)) |
+| Session dead (no log updates for ~70 minutes) and must restart from the issue | **Unassign, then reassign** the issue to Copilot (fresh session, same issue context; a stuck GitHub Actions-based session times out after an hour anyway — [GitHub Docs: Troubleshooting](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent)). Not waiting, not merging the draft, not Approve-and-run |
 | Reviewer feedback ignored or applied to stale requirements | Comment `@copilot` in the **PR** (not `@github`, not in a new Chat task, not reassigning) |
 | Live-stream one task's log from a terminal | `gh agent-task view <id> --log --follow` (like `tail -f`). `--jq` is a static JSON snapshot; `list` only enumerates; `--web` opens a browser |
 | Durable evidence reviewers can inspect later | `actions/upload-artifact` (with `retention-days`) + PR body/timeline for decisions + View session for the live log |
@@ -632,22 +632,22 @@ jobs:
 |---|---|
 | Run a script only when an agent execution fails | `errorOccurred` hook (not `postToolUse`, `sessionEnd`, `agentStop`) |
 | Auto-allow safe Bash, block `sudo`, `rm -rf /`, `curl ... \| bash` | `preToolUse` hook in `.github/hooks/*.json` returning `permissionDecision: "deny"` (`userPromptSubmitted` only sees prompts, `sessionStart` is a one-time banner) |
-| Validate each generated command *before* it runs | Event `pre-exec` in the harness file `.copilot/hooks.yaml`; `post-exec` is too late and a file under `.github/workflows/` is never read by the CLI |
-| Review the approach before any change | Switch to **plan mode**; it writes the plan to `plan.md` and stops (does not branch, open a PR, or implement). `--allow-all` removes approvals; `/compact` only shrinks context |
-| Context window nearly full, keep progress | `/compact` (summarizes). `/clear` discards history, `/context` only shows what is loaded |
-| Check token usage | `/usage` (`/context` shows scope, `/diff` shows changes) |
-| Pre-approve read-only tools, keep edit/execute available but prompting | `--allow-tool 'read,search'`. `--deny-tool` removes tools entirely; `--allow-all-tools` removes every gate |
+| Validate each generated command *before* it runs | Event `pre-exec` in the harness file `.copilot/hooks.yaml`; `post-exec` is too late and a file under `.github/workflows/` is never read by the CLI. *(Practice-exam scenario with a custom harness — unverified community info. In GitHub Copilot CLI the equivalent is a `preToolUse` hook in `.github/hooks/*.json`.)* |
+| Review the approach before any change | Switch to **plan mode** (`/plan`, <kbd>Shift</kbd>+<kbd>Tab</kbd>, or `--plan`): Copilot drafts a plan file in its private planning workspace and is blocked from editing project files until you approve the plan. `--allow-all` removes approvals; `/compact` only shrinks context |
+| Context window nearly full, keep progress | `/compact` (summarizes). `/clear` starts a new conversation (discards history), `/context` only shows context-window token usage |
+| Check token usage | `/usage` (session usage metrics and statistics); `/context` shows the context window's token usage, `/diff` shows changes |
+| Pre-approve read-only tools, keep edit/execute available but prompting | `--allow-tool='read'` (permission kinds are `read`, `write`, `shell`, `url`, `memory`, or an MCP server name; practice exams may write this as `'read,search'`). `--deny-tool` blocks tools without prompting; `--allow-all-tools` removes every gate |
 | Unattended script flags | `--autopilot --yolo --max-autopilot-continues 10`: the cap prevents runaway loops, `--yolo` allows all tools, but there is **no** targeted human intervention point |
 
 ### Tuning-lever details the exams test
 
 - **Instruction scope:** repo-wide review/agent guidance = `.github/copilot-instructions.md`; `.github/instructions/*.instructions.md` applies only to `applyTo` matches; `.agent.md` shapes one agent; `pull_request_template.md` coaches human authors. Prose in instructions or a profile never grants tool access and cannot hard-enforce compliance, so it steers but does not guarantee.
 - **Tools:** `tools` in a profile is an enforced allow-list. Omitting it (deleting the line) restores all tools; `tools: []` disables everything; a read-only planner uses `[search, read, fetch]` (add `edit`, `execute`, commit/push/publish and it can write).
-- **Subagent registries:** the orchestrator's `agents:` list is the machine call graph (a subagent must be listed there to be invoked); `handoffs` only create chat buttons; `tools` holds tools, not agents. If siblings run but one subagent does not, diff its frontmatter: `disable-model-invocation: true` blocks model calls, `user-invocable: false` only blocks humans.
-- **Handoffs:** `agent:` is the target's **file-name stem** (`implementer.agent.md` resolves as `implementer`), not its frontmatter `name`. `send: false` (default) leaves a button a human fires after approving the plan; `send: true` auto-submits immediately.
-- **Environment secrets:** an agent's credential lives in the **Copilot environment** (secrets prefixed `COPILOT_MCP_` for MCP), referenced by variable name from the MCP config. Actions secrets, Codespaces secrets, and anything committed (instructions file, agent config, plaintext `apiKey`) are wrong or leak.
+- **Subagent registries (VS Code Local harness):** the orchestrator's `agents:` list (with the `agent` tool) restricts which subagents it may call — omit it or use `['*']` to allow all, `[]` to allow none; `handoffs` only create chat buttons; `tools` holds tools, not agents. If siblings run but one subagent does not, diff its frontmatter: `disable-model-invocation: true` stops other agents from invoking it as a subagent (unless the orchestrator lists it explicitly in `agents`), while `user-invocable: false` only hides it from the human agent picker ([VS Code: Custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)).
+- **Handoffs (VS Code Local harness only; ignored by Copilot cloud agent):** `agent:` is the target agent identifier — practice exams treat it as the target's **file-name stem** (`implementer.agent.md` resolves as `implementer`), not its frontmatter `name` *(unverified community info)*. `send: false` (default) leaves a button a human fires after approving the plan; `send: true` auto-submits immediately.
+- **Environment secrets:** an agent's credential lives in Copilot cloud agent's **Agents secrets** (formerly the `copilot` Actions environment, now auto-migrated; secrets prefixed `COPILOT_MCP_` are passed only to MCP servers), referenced by variable name from the MCP config ([GitHub Docs: Agents secrets and variables](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables)). Actions secrets, Codespaces secrets, and anything committed (instructions file, agent config, plaintext `apiKey`) are wrong or leak.
 - **MCP:** a committed `.vscode/mcp.json` configures every developer centrally (not `settings.json`, `.agent.md`, or per-user config). Hosted servers use `type: http` with `Authorization: Bearer ${env:...}` style PAT headers (`stdio` spawns a local process). A configured server's **tools** are callable autonomously and new server-side tools appear automatically; its *resources* and *prompts* are separate surfaces that are not usable just because tools were configured. GitHub-hosted MCP plus the org Copilot MCP policy gives the same tools in VS Code and on github.com without local setup (local/Docker servers and `/mcp add` do not travel).
-- **Memory:** two deletion paths only: **manual deletion** and **auto-expiry after 28 days unused** (archiving, deleting code, and merging PRs do not delete). Before use, citations are re-validated against the current branch and stale entries are ignored, not deleted. Repo facts are shared, closed-unmerged PRs can create memories.
+- **Memory:** deletion paths: **manual deletion** (in repository or personal settings) and **auto-expiry after a period without reinforcement** (default 90 days; repository facts configurable 7–180 days; the clock resets only when Copilot upvotes a memory, not when it merely retrieves it). Archiving, deleting code, merging PRs, or asking Copilot to "forget" (it only downvotes) do not delete. Before use, citations are checked against the current branch and stale entries are downvoted/ignored, not deleted immediately. Repo facts are shared, closed-unmerged PRs can create memories ([GitHub Docs: Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)).
 - **Chat context pollution:** start a **new chat** and keep only relevant files open. Do not delete memories or switch modes to fix a history problem.
 - **Modernization artifacts** under `.github/upgrades/{scenario}`: `assessment.md` (analysis, written before execution), `plan.md` (strategy), `tasks.md` (live per-step status including build/test validation). To verify each step and test result, read `tasks.md`. Note the official quiz key lists `assessment.md` for this question; the upgrade docs describe `tasks.md` as the live tracker.
 
@@ -663,7 +663,7 @@ jobs:
 - Find failures with session logs, workflow logs, artifacts, and the PR; compare **intent** with **results**.
 - Root causes: **reasoning error**, **tool misuse**, or **context issue**.
 - Tune with the smallest effective lever: **instructions**, **memory/state**, or **tools** (incl. environment and MCP).
-- Rules that must always apply belong in custom instructions; Copilot Memory entries expire after 28 days unused.
+- Rules that must always apply belong in custom instructions; Copilot Memory entries expire without reinforcement (90 days by default).
 - Close the loop: re-run, and keep every change traceable in the PR.
 
 ## Hands-On Practice
@@ -691,9 +691,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Dependency Review
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
 ```
 
 It runs on every PR with read-only repository permissions and compares the dependency changes against the GitHub Advisory Database. You can add `with: fail-on-severity: high` to fail only on high and critical issues.
@@ -733,7 +733,7 @@ It runs on every PR with read-only repository permissions and compares the depen
 **2.** Copilot cloud agent opened a PR, but no workflow checks appear on it. Nothing is misconfigured in the workflow files. What is the most likely reason?
 
 - A. Code scanning default setup is disabled
-- B. The 28-day Copilot Memory timer expired
+- B. The Copilot Memory retention period expired
 - C. Workflows on Copilot's pushes require someone to click **Approve and run workflows** by default
 - D. Agent PRs never run GitHub Actions
 
@@ -757,14 +757,14 @@ It runs on every PR with read-only repository permissions and compares the depen
 
 > **✅ Answer:** C — Incorrect commands/scripts and misconfigured workflows are tool misuse; fix the workflow or tool configuration.
 
-**5.** Copilot keeps forgetting a mandatory license-header rule after a few quiet weeks in a repository. What is the best fix?
+**5.** Copilot keeps forgetting a mandatory license-header rule after a few quiet months in a repository. What is the best fix?
 
 - A. Ask Copilot to remember the rule again each month
 - B. Put the rule in the repository's custom instructions
 - C. Extend workflow artifact retention to 400 days
 - D. Enable user-level preferences for every developer
 
-> **✅ Answer:** B — Copilot Memory entries unused for 28 days are deleted; rules that must always apply belong in authored instructions.
+> **✅ Answer:** B — Copilot Memory entries expire if they aren't reinforced within the retention period (90 days by default); rules that must always apply belong in authored instructions.
 
 ---
 
